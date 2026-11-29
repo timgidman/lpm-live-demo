@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "note": "LPM shared music library. Add a playlist here; every LPM product opens it with player/?p=ID. Songs play on LPM's own pages, never Suno.",
+ "playlists": [
+  {
+   "id": "hmh",
+   "name": "Hear My Heart (HMH)",
+   "access": "free",
+   "songs": [
+    {
+     "title": "God Walks Beside Us",
+     "file": "album/01.mp3"
+    },
+    {
+     "title": "My God Is Always There",
+     "file": "album/02.mp3"
+    },
+    {
+     "title": "Unshaken",
+     "file": "album/03.mp3"
+    },
+    {
+     "title": "His Love, Our Salvation",
+     "file": "album/04.mp3"
+    },
+    {
+     "title": "Teach Me Your Ways",
+     "file": "album/05.mp3"
+    },
+    {
+     "title": "A Prodigal No More (I Am a Child of the King)",
+     "file": "album/06.mp3"
+    },
+    {
+     "title": "Psalms 23 Blessings and More",
+     "file": "album/07.mp3"
+    },
+    {
+     "title": "Day by Day",
+     "file": "album/08.mp3"
+    },
+    {
+     "title": "He Is a Healer",
+     "file": "album/09.mp3"
+    },
+    {
+     "title": "God's Works Thru Our Past",
+     "file": "album/10.mp3"
+    },
+    {
+     "title": "God Provides",
+     "file": "album/11.mp3"
+    },
+    {
+     "title": "Caught in the Storm",
+     "file": "album/12.mp3"
+    },
+    {
+     "title": "Better Choices",
+     "file": "album/13.mp3"
+    },
+    {
+     "title": "Choices",
+     "file": "album/14.mp3"
+    },
+    {
+     "title": "Faith, Not Just Belief",
+     "file": "album/15.mp3"
+    },
+    {
+     "title": "Hope",
+     "file": "album/16.mp3"
+    },
+    {
+     "title": "Unshaken Grace",
+     "file": "album/17.mp3"
+    },
+    {
+     "title": "Green Pastures",
+     "file": "album/18.mp3"
+    },
+    {
+     "title": "You Are Always There (Remastered)",
+     "file": "album/19.mp3"
+    },
+    {
+     "title": "Proverbs 3:4-5-6",
+     "file": "album/20.mp3"
+    },
+    {
+     "title": "I Choose Freedom",
+     "file": "album/21.mp3"
+    },
+    {
+     "title": "The Shepherd's Path",
+     "file": "album/23.mp3"
+    },
+    {
+     "title": "Never Alone",
+     "file": "album/24.mp3"
+    },
+    {
+     "title": "I Choose To Be Free",
+     "file": "album/27.mp3"
+    },
+    {
+     "title": "I Choose a New Day",
+     "file": "album/28.mp3"
+    }
+   ]
+  },
+  {
+   "id": "hgh",
+   "name": "Hear God's Heart (HGH) - spoken responses",
+   "access": "free",
+   "songs": [
+    {
+     "title": "Who You Are to Me",
+     "file": "hgh/03.mp3"
+    },
+    {
+     "title": "A Father Who Runs",
+     "file": "hgh/04.mp3"
+    },
+    {
+     "title": "Near the Broken",
+     "file": "hgh/05.mp3"
+    },
+    {
+     "title": "Lay It on Me",
+     "file": "hgh/06.mp3"
+    },
+    {
+     "title": "One Day at a Time",
+     "file": "hgh/08.mp3"
+    },
+    {
+     "title": "Trust and Obey",
+     "file": "hgh/09.mp3"
+    },
+    {
+     "title": "What You Need",
+     "file": "hgh/11.mp3"
+    },
+    {
+     "title": "Fear Meets Faith",
+     "file": "hgh/12.mp3"
+    },
+    {
+     "title": "Paid in Full",
+     "file": "hgh/14.mp3"
+    },
+    {
+     "title": "Anchor, Joy and Peace",
+     "file": "hgh/15.mp3"
+    },
+    {
+     "title": "A Way Out",
+     "file": "hgh/17.mp3"
+    },
+    {
+     "title": "Still Here in the Dark",
+     "file": "hgh/24.mp3"
+    },
+    {
+     "title": "By His Stripes",
+     "file": "hgh/25.mp3"
+    },
+    {
+     "title": "Teach Me, Draw Me Closer",
+     "file": "hgh/26.mp3"
+    }
+   ]
+  }
+ ]
+}
