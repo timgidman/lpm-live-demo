@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v6</title>
+<title>LPM Radio v7</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -46,11 +46,15 @@ audio{width:100%}
 .lyr{background:#fff8e0;color:#2a1706;border:2px solid #8c6a22;border-radius:10px;margin:0 12px 6px;padding:10px;font:600 19px/1.6 Georgia,serif;max-height:190px;overflow-y:auto;text-align:center}
 .brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.fbk{background:#F2C230;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:2px 10px;text-decoration:none}
 .arow{display:flex;gap:6px;align-items:center}#auHold{flex:1;min-width:0}.arow .fbk{flex:none;white-space:nowrap}
+.chips{gap:18px;padding:10px 14px}
+.chip{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:6px 14px;min-width:150px;color:#000;border:2px solid #000}
+.chip .cnt{font:600 18px Inter;color:#000}
+.chip.on{border:4px solid #000;box-shadow:0 0 0 3px #fff,0 0 0 5px #000}
 </style></head><body>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v6</div>
+ <div class="ver">v7</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="chips" id="albums"></div>
@@ -75,12 +79,12 @@ audio{width:100%}
 const CONFIG={
  feedbackUrl:"https://form.jotform.com/263194064157055",
  albums:[
-  {name:"Hear My Heart (HMH)",
+  {name:"Hear My Heart (HMH)",color:"#8FD0E8",count:25,
    json:"https://timgidman.github.io/lpm-live-demo/music/album.json",
    base:"https://timgidman.github.io/lpm-live-demo/music/",
    lyr:"https://timgidman.github.io/lpm-live-demo/music/lyrics/",
    links:[] /* optional: [{label:"Lesson plans",url:"https://..."}] */},
-  {name:"Hear God's Heart (HGH)",
+  {name:"Hear God's Heart (HGH)",color:"#A8DDA0",
    base:"https://timgidman.github.io/lpm-live-demo/music/hgh/",
    lyr:"https://timgidman.github.io/lpm-live-demo/music/hgh/",
    songs:[{"title": "Who You Are to Me", "file": "03.mp3"}, {"title": "A Father Who Runs", "file": "04.mp3"}, {"title": "Near the Broken", "file": "05.mp3"}, {"title": "Lay It on Me", "file": "06.mp3"}, {"title": "One Day at a Time", "file": "08.mp3"}, {"title": "Trust and Obey", "file": "09.mp3"}, {"title": "What You Need", "file": "11.mp3"}, {"title": "Fear Meets Faith", "file": "12.mp3"}, {"title": "Paid in Full", "file": "14.mp3"}, {"title": "Anchor, Joy and Peace", "file": "15.mp3"}, {"title": "A Way Out", "file": "17.mp3"}, {"title": "Still Here in the Dark", "file": "24.mp3"}, {"title": "By His Stripes", "file": "25.mp3"}, {"title": "Teach Me, Draw Me Closer", "file": "26.mp3"}],
@@ -107,7 +111,7 @@ const npTitle=np.querySelector('#nowTitle');np.querySelector('#fbk').href=CONFIG
 function load(i){
  const a=CONFIG.albums[i];curAlb=i;cur=-1;au.pause();ly.hidden=true;
  document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));
- const set=arr=>{songs=arr.map(x=>({title:x.title,file:x.file,url:a.base+x.file}));$('note').textContent=songs.length?songs.length+' songs on this station':'No songs yet in this album.';render()};
+ const set=arr=>{$('cnt'+i).textContent=arr.length+' songs';songs=arr.map(x=>({title:x.title,file:x.file,url:a.base+x.file}));$('note').textContent=songs.length?songs.length+' songs on this station':'No songs yet in this album.';render()};
  $('note').textContent='Loading songs...';
  if(a.songs){set(a.songs)}else fetch(a.json).then(r=>r.json()).then(j=>set(j.songs)).catch(()=>set(FALLBACK));
  const m=$('more');m.innerHTML='';
@@ -156,7 +160,7 @@ au.addEventListener('play',()=>{if(cur>=0&&ly.hidden){ly.hidden=false;if(!tl)loa
 au.addEventListener('pause',()=>setTimeout(()=>{if(cur<0||!au.paused||au.ended||au.readyState===0)return;ly.hidden=true;render()},60));
 np.querySelector('#next').onclick=nextSong;np.querySelector('#prev').onclick=()=>play(cur-1);
 np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.classList.toggle('off',!shuffle)};
-$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" onclick="load('+i+')">'+a.name+'</button>').join('');
+$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" id="chip'+i+'" style="background:'+a.color+'" onclick="load('+i+')"><b>'+a.name+'</b><span class="cnt" id="cnt'+i+'">'+(a.songs?a.songs.length:a.count)+' songs</span></button>').join('');
 $('shareBtn').onclick=function(){const b=this,old=b.textContent;
  const t=COPY_VAULT.share();
  const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
