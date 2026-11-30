@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LPM Playlist Player v1</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#16212F;color:#fff;font:700 20px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 16px 6px}
+h1{margin:0;font-size:24px}
+.ver{float:right;border:2px solid #fff;border-radius:999px;padding:2px 10px;font-size:14px}
+.sub{color:#A5B3C5;font-weight:400;font-size:16px;margin-top:2px}
+.stage{position:relative;margin:8px 12px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+#yt{position:absolute;inset:0;width:100%;height:100%}
+.shield{position:absolute;left:0;right:0;z-index:2}
+.top{top:0;height:22%}
+.bot{bottom:0;height:16%}
+.now{margin:6px 16px 0;font-size:22px;min-height:58px}
+.now small{display:block;color:#A5B3C5;font-weight:400;font-size:16px}
+.bar{margin:4px 16px;height:8px;border-radius:4px;background:#2B3B50;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#E8B86B}
+.btns{display:flex;gap:10px;justify-content:center;margin:12px 12px 0}
+button{font:inherit;border:0;border-radius:14px;padding:14px 18px;background:#2B3B50;color:#fff;min-width:78px}
+button.go{background:#3B7DDD;min-width:150px}
+.done{position:fixed;inset:0;background:#16212F;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+.done.on{display:flex}
+.done h2{margin:0;font-size:28px}
+.done a,.done button{background:#E8B86B;color:#16212F;text-decoration:none;border-radius:14px;padding:16px 26px;font-weight:800}
+.start{position:absolute;inset:0;z-index:3;background:#16212Fcc;display:flex;align-items:center;justify-content:center}
+.start button{font-size:26px;padding:18px 30px}
+</style></head><body>
+<header><span class="ver">v1</span><h1 id="pname">Music</h1><div class="sub" id="psub">Tap Play to listen</div></header>
+<div class="stage">
+  <div id="yt"></div>
+  <div class="shield top"></div><div class="shield bot"></div>
+  <div class="start" id="start"><button class="go" id="startBtn">▶ Play</button></div>
+</div>
+<div class="now" id="now">&nbsp;</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="btns">
+  <button id="prev">⏮</button><button class="go" id="pp">⏸ Pause</button><button id="next">⏭</button>
+</div>
+<div class="done" id="done">
+  <h2>🙏 Thank you for listening</h2>
+  <div id="doneMsg" style="font-weight:400">That was the whole playlist.</div>
+  <button id="again">▶ Play again</button>
+  <a id="back" href="#">Back</a>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+var LIST=q.get('l')||'PLzpRmNrmEjhVAp4Ulf4MtEWDXf0SJBRbr';
+var NAME=q.get('n')||'Living Pages Music';
+var BACK=q.get('back')||'https://timgidman.github.io/lpm-live-demo/radio/index.html';
+var $=function(i){return document.getElementById(i)};
+$('pname').textContent=NAME; $('back').href=BACK;
+var P,tick,started=false;
+var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+window.onYouTubeIframeAPIReady=function(){
+  P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:LIST,controls:0,modestbranding:1,rel:0,iv_load_policy:3,fs:0,disablekb:1,playsinline:1},
+    events:{onReady:function(){},onStateChange:st,onError:function(){try{P.nextVideo()}catch(e){}}}});
+};
+function info(){
+  try{var n=P.getPlaylist()||[],i=P.getPlaylistIndex(),d=P.getVideoData();
+    $('now').innerHTML=(d&&d.title?d.title:'&nbsp;')+'<small>Song '+(i+1)+' of '+n.length+'</small>';
+    $('psub').textContent=n.length+' songs';}catch(e){}
+}
+function st(e){
+  if(e.data===YT.PlayerState.PLAYING){$('pp').textContent='⏸ Pause';info();clearInterval(tick);
+    tick=setInterval(function(){try{var d=P.getDuration();if(d)$('prog').style.width=(P.getCurrentTime()/d*100)+'%'}catch(x){}},500);}
+  else if(e.data===YT.PlayerState.PAUSED){$('pp').textContent='▶ Play'}
+  else if(e.data===YT.PlayerState.ENDED){
+    var n=P.getPlaylist()||[],i=P.getPlaylistIndex();
+    if(!n.length||i>=n.length-1){clearInterval(tick);$('done').classList.add('on')}
+  }
+}
+$('startBtn').onclick=function(){$('start').style.display='none';started=true;P.playVideo();};
+$('pp').onclick=function(){if(!P)return;var s=P.getPlayerState();s===1?P.pauseVideo():P.playVideo();};
+$('next').onclick=function(){if(!P)return;var n=P.getPlaylist()||[];if(P.getPlaylistIndex()>=n.length-1)$('done').classList.add('on');else P.nextVideo();};
+$('prev').onclick=function(){if(P)P.previousVideo();};
+$('again').onclick=function(){$('done').classList.remove('on');P.playVideoAt(0);};
+</script></body></html>
