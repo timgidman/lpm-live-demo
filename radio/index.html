@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v4</title>
+<title>LPM Radio v5</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -40,16 +40,17 @@ audio{width:100%}
 #nowTitle{font:700 18px Inter;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .np audio{width:100%;height:36px}
 .np .row{margin-top:4px;gap:6px;justify-content:flex-start}
-.np .btn{font-size:18px;padding:2px 10px}
+.np .btn{font-size:18px;padding:2px 8px}.np .row{flex-wrap:nowrap}.np .fbk{padding:2px 8px}
 .ll{padding:3px 6px;border-radius:8px;color:#3b1d05;font-weight:700}
 .ll.now{background:#ffd23f;color:#000;font-weight:900;font-size:21px;border:2px solid #3b1d05}
 .lyr{background:#fff8e0;color:#2a1706;border:2px solid #8c6a22;border-radius:10px;margin:0 12px 6px;padding:10px;font:600 19px/1.6 Georgia,serif;max-height:190px;overflow-y:auto;text-align:center}
 .brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.fbk{background:#F2C230;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:2px 10px;text-decoration:none}
+.arow{display:flex;gap:6px;align-items:center}#auHold{flex:1;min-width:0}.arow .fbk{flex:none;white-space:nowrap}
 </style></head><body>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v4</div>
+ <div class="ver">v5</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="chips" id="albums"></div>
@@ -93,10 +94,10 @@ const $=id=>document.getElementById(id);
 /* persistent pieces */
 const au=document.createElement('audio');au.controls=true;au.preload='none';
 const np=document.createElement('div');np.className='np';
-np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf">Shuffle: off</button></div>';
+np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf" aria-label="Shuffle">&#128256;</button><a class="fbk" id="fbk" target="_blank">Free song? Feedback</a></div>';
 np.querySelector('#auHold').appendChild(au);
 const ly=document.createElement('div');ly.className='lyr';
-const npTitle=np.querySelector('#nowTitle');
+const npTitle=np.querySelector('#nowTitle');np.querySelector('#fbk').href=CONFIG.feedbackUrl;
 function load(i){
  const a=CONFIG.albums[i];cur=-1;au.pause();
  document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));
@@ -114,7 +115,6 @@ function render(){
   c.innerHTML='<div class="num">'+(k+1)+'</div><div><h3></h3><p class="sb"></p><div class="brow"><button class="btn">'+(k===cur&&!au.paused?'Stop':'Play')+'</button></div></div>';
   c.querySelector('h3').textContent=s.title;c.querySelector('.sb').textContent=SOUNDBYTES[k%SOUNDBYTES.length](s.title);
   c.querySelector('.btn').onclick=()=>tap(k);
-  if(k===cur){const f=document.createElement('a');f.className='fbk';f.target='_blank';f.href=CONFIG.feedbackUrl;f.textContent='Free song? Feedback';c.querySelector('.brow').appendChild(f)}
   if(k===cur)w.appendChild(np);w.appendChild(c);if(k===cur&&!ly.hidden)w.appendChild(ly);
   L.appendChild(w)});
  if(cur<0)$('npHome').appendChild(np);
@@ -149,7 +149,7 @@ au.addEventListener('timeupdate',sync);
 au.addEventListener('play',()=>{if(cur>=0&&ly.hidden){ly.hidden=false;if(!tl)loadLyrics(songs[cur])}render()});
 au.addEventListener('pause',()=>setTimeout(()=>{if(cur<0||!au.paused||au.ended||au.readyState===0)return;ly.hidden=true;render()},60));
 np.querySelector('#next').onclick=nextSong;np.querySelector('#prev').onclick=()=>play(cur-1);
-np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.textContent='Shuffle: '+(shuffle?'on':'off');this.classList.toggle('off',!shuffle)};
+np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.classList.toggle('off',!shuffle)};
 $('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" onclick="load('+i+')">'+a.name+'</button>').join('');
 $('shareBtn').onclick=function(){const b=this,old=b.textContent;
  const t=COPY_VAULT.share();
