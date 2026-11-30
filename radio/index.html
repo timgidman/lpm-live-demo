@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v9</title>
+<title>LPM Radio v10</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ audio{width:100%}
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v9</div>
+ <div class="ver">v10</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="chips" id="albums"></div>
@@ -88,7 +88,14 @@ const CONFIG={
    base:"https://timgidman.github.io/lpm-live-demo/music/hgh/",
    lyr:"https://timgidman.github.io/lpm-live-demo/music/hgh/",
    songs:[{"title": "Who You Are to Me", "file": "03.mp3"}, {"title": "A Father Who Runs", "file": "04.mp3"}, {"title": "Near the Broken", "file": "05.mp3"}, {"title": "Lay It on Me", "file": "06.mp3"}, {"title": "One Day at a Time", "file": "08.mp3"}, {"title": "Trust and Obey", "file": "09.mp3"}, {"title": "What You Need", "file": "11.mp3"}, {"title": "Fear Meets Faith", "file": "12.mp3"}, {"title": "Paid in Full", "file": "14.mp3"}, {"title": "Anchor, Joy and Peace", "file": "15.mp3"}, {"title": "A Way Out", "file": "17.mp3"}, {"title": "Still Here in the Dark", "file": "24.mp3"}, {"title": "By His Stripes", "file": "25.mp3"}, {"title": "Teach Me, Draw Me Closer", "file": "26.mp3"}],
-   links:[]}
+   links:[]},
+  {name:"Foundations",color:"#E8B86B",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "God's Character", "file": "09.mp3"}, {"title": "The Trinity", "file": "10.mp3"}, {"title": "Creation, In the Beginning", "file": "11.mp3"}, {"title": "Sin and the Fall", "file": "12.mp3"}, {"title": "Salvation", "file": "13.mp3"}, {"title": "Grace, Undeserved Mercy", "file": "14.mp3"}, {"title": "Repentance", "file": "15.mp3"}, {"title": "Forgiveness", "file": "16.mp3"}, {"title": "Eternal Life, Forever with the Lord", "file": "17.mp3"}],links:[]},
+  {name:"Fruit of the Spirit",color:"#F2A5C0",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "Joy, Fruit of the Spirit (Remastered)", "file": "06.mp3"}, {"title": "Joy, Fruit of the Spirit", "file": "07.mp3"}, {"title": "Love, Fruit of the Spirit", "file": "08.mp3"}, {"title": "Joy, The Fruit of the Spirit", "file": "42.mp3"}],links:[]},
+  {name:"Healing & Brokenness",color:"#C4A8E8",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "By His Stripes (Version 2)", "file": "02.mp3"}, {"title": "By His Stripes We Are Healed", "file": "24.mp3"}, {"title": "By His Stripes", "file": "25.mp3"}, {"title": "He Heals Me, He Saw Every Broken Piece", "file": "31.mp3"}, {"title": "He Is Close to the Brokenhearted", "file": "32.mp3"}, {"title": "He Will Help You", "file": "33.mp3"}, {"title": "He's Already There", "file": "34.mp3"}, {"title": "Healing Through Hard Times", "file": "35.mp3"}, {"title": "Healing, From the Hand of Heaven", "file": "36.mp3"}],links:[]},
+  {name:"Recovery & Letting Go",color:"#F0D060",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "Certainly! Celebrate Recovery", "file": "03.mp3"}, {"title": "Can I Quit on My Own", "file": "26.mp3"}, {"title": "Can I Stop on My Own", "file": "27.mp3"}, {"title": "Certainly! Celebrate Recovery (Version 2)", "file": "28.mp3"}, {"title": "Lay It Down at Last", "file": "43.mp3"}, {"title": "Letting Go (Grief and Release)", "file": "45.mp3"}, {"title": "Letting Go of the Wheel", "file": "46.mp3"}, {"title": "Lord, I've Tried to Earn It", "file": "50.mp3"}],links:[]},
+  {name:"Who I Am",color:"#7FD6C2",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "Does Anybody See Me", "file": "22.mp3"}, {"title": "Written on My Heart", "file": "23.mp3"}, {"title": "I Know Who I Am", "file": "37.mp3"}, {"title": "I Am More Than What I've Done", "file": "38.mp3"}, {"title": "Who I Am in Christ (Child)", "file": "51.mp3"}, {"title": "Who I Am in Christ (Version 2)", "file": "52.mp3"}, {"title": "Who I Am in Christ (Youth)", "file": "53.mp3"}, {"title": "Made by God, Needing God", "file": "54.mp3"}],links:[]},
+  {name:"Hope & Faith",color:"#F29B7B",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "Look Unto the Hills", "file": "01.mp3"}, {"title": "In the Quiet of the Moment", "file": "05.mp3"}, {"title": "Joy in the Morning", "file": "18.mp3"}, {"title": "There's a Light on the Horizon", "file": "19.mp3"}, {"title": "Draw Me Closer", "file": "29.mp3"}, {"title": "Faith Over Fear", "file": "30.mp3"}, {"title": "In the Darkness, Still You're Here", "file": "41.mp3"}, {"title": "Look to the Hills (Version 2)", "file": "47.mp3"}, {"title": "Look to the Hills", "file": "48.mp3"}, {"title": "Look Unto the Hills, For There Is Joy", "file": "49.mp3"}, {"title": "My Faith Is Shaken", "file": "55.mp3"}, {"title": "Through the Storm I'm Searching", "file": "58.mp3"}, {"title": "You Are Always There (Remastered)", "file": "59.mp3"}],links:[]},
+  {name:"Road & Heart",color:"#B8C8D8",base:"https://timgidman.github.io/lpm-live-demo/music/more/",lyr:"https://timgidman.github.io/lpm-live-demo/music/more/",songs:[{"title": "I've Walked This Lonesome Highway (Searching)", "file": "04.mp3"}, {"title": "Country Mile", "file": "20.mp3"}, {"title": "70 Times 7, Scripture Lessons", "file": "21.mp3"}, {"title": "I've Walked This Lonesome Highway", "file": "39.mp3"}, {"title": "I've Walked This Road With Heavy Chains", "file": "40.mp3"}, {"title": "Let Me Tell You About My Father", "file": "44.mp3"}, {"title": "Sticky Notes Said Words I Can't Take Back", "file": "56.mp3"}, {"title": "The Soil We Trod", "file": "57.mp3"}],links:[]}
  ]
 };
 const COPY_VAULT={share:()=>location.href};
