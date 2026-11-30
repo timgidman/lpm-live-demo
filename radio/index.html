@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v1</title>
+<title>LPM Radio v2</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -39,7 +39,7 @@ audio{width:100%}
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v1</div>
+ <div class="ver">v2</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="chips" id="albums"></div>
@@ -104,15 +104,16 @@ async function load(i){
  if(a.links&&a.links.length){m.style.display='block';m.innerHTML='<b>More from this album:</b><br>'+a.links.map(l=>'<a target="_blank" href="'+l.url+'">'+l.label+'</a>').join('')}else m.style.display='none';
 }
 function render(){
- $('list').innerHTML=songs.map((s,k)=>'<div class="card song'+(k===cur?' active':'')+'" id="s'+k+'"><div class="num">'+(k+1)+'</div><div><h3>'+s.title+'</h3><p class="sb">'+SOUNDBYTES[k%SOUNDBYTES.length](s.title)+'</p><button class="btn" onclick="play('+k+')">'+(k===cur?'Playing':'Play')+'</button></div></div>').join('');
+ $('list').innerHTML=songs.map((s,k)=>'<div class="card song'+(k===cur?' active':'')+'" id="s'+k+'"><div class="num">'+(k+1)+'</div><div><h3>'+s.title+'</h3><p class="sb">'+SOUNDBYTES[k%SOUNDBYTES.length](s.title)+'</p><button class="btn" onclick="tap('+k+')">'+(k===cur&&!au.paused?'Stop':'Play')+'</button></div></div>').join('');
 }
+function tap(k){if(k===cur){if(au.paused)au.play().catch(()=>{});else au.pause()}else play(k)}
 function play(k){
  if(!songs.length)return;cur=(k+songs.length)%songs.length;
  au.src=songs[cur].url;au.play().catch(()=>{});
  $('nowTitle').textContent='Now playing: '+songs[cur].title;render();
 }
 function nextSong(){play(shuffle?Math.floor(Math.random()*songs.length):cur+1)}
-au.addEventListener('ended',nextSong);
+au.addEventListener('ended',nextSong);au.addEventListener('pause',render);au.addEventListener('play',render);
 $('next').onclick=nextSong;$('prev').onclick=()=>play(cur-1);
 $('shuf').onclick=function(){shuffle=!shuffle;this.textContent='Shuffle: '+(shuffle?'on':'off');this.classList.toggle('off',!shuffle)};
 $('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" onclick="load('+i+')">'+a.name+'</button>').join('');
