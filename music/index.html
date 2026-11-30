@@ -132,7 +132,7 @@ body.fence #bt{display:none}
 #base .float{position:static!important;bottom:auto!important;right:auto!important;writing-mode:vertical-rl;flex:1 1 0;width:auto!important;max-width:60px;height:118px!important;padding:6px 0!important;font:900 14px system-ui,sans-serif!important;border:3px solid #000!important;border-radius:6px!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.6)!important;white-space:nowrap;display:flex;align-items:center;justify-content:center;transform:none}
 </style></head><body>
 <div class="wrap">
-<header><div class="eyebrow">Living Pages Ministry</div><h1 id="album">Loading…</h1><div class="sub">Hear My Heart</div><span class="ver">Version 41</span></header>
+<header><div class="eyebrow">Living Pages Ministry</div><h1 id="album">Loading…</h1><div class="sub">Hear My Heart</div><span class="ver">Version 42</span></header>
 <div id="tw"><div id="tp" hidden></div><div id="tbar" hidden></div></div>
 <ol id="songs"></ol>
 <p class="msg" id="msg" hidden></p>
@@ -238,6 +238,8 @@ function play(i){
   if(rows[i].show)rows[i].show();rows[i].k=-2;
   tryPlay();mark()}
 A.addEventListener("play",mark);A.addEventListener("pause",mark);
+A.addEventListener("pause",function(){setTimeout(function(){if(cur<0||!A.paused||A.ended||A.readyState===0)return;var r=rows[cur];if(r&&r.ly&&!r.ly.hidden){r.ly.hidden=true;r.lb.className="lbtn";upd()}},60)});
+A.addEventListener("play",function(){if(cur<0)return;var r=rows[cur];if(r&&r.ly&&r.ly.hidden&&r.show)r.show()});
 A.addEventListener("ended",function(){if(cur>=0&&cur<DATA.songs.length-1)play(cur+1);else mark()});
 A.addEventListener("error",function(){$("msg").hidden=false;$("msg").textContent="This song could not load. Tap another song."});
 function lyrSync(){if(cur<0)return;var r=rows[cur],q=r.ly;if(!q||q.hidden||!r.tl)return;var t=A.currentTime,k=-1;for(var j=0;j<r.tl.length;j++){if(r.tl[j].t<=t+0.3)k=j;else break}
