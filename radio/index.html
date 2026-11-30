@@ -123,7 +123,7 @@ const npTitle=np.querySelector('#nowTitle');np.querySelector('#fbk').href=CONFIG
 function load(i,go){
  const a=CONFIG.albums[i];curAlb=i;cur=-1;au.pause();ly.hidden=true;
  document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));
- const set=arr=>{$('cnt'+i).textContent=arr.length+' songs';songs=arr.map(x=>({title:x.title,file:x.file,url:a.base+x.file+(a.ver?'?v='+a.ver:'')}));$('note').textContent=songs.length?songs.length+' songs on this station':'No songs yet in this album.';render()};
+ const set=arr=>{$('cnt'+i).textContent=arr.length+' songs';songs=arr.map(x=>({title:x.title,file:x.file,url:a.base+x.file+(a.ver?'?v='+a.ver:'')}));$('note').textContent=songs.length?a.name+' \u00B7 '+songs.length+' songs':'No songs yet in this album.';render()};
  $('note').textContent='Loading songs...';
  if(a.songs){set(a.songs)}else fetch(a.json).then(r=>r.json()).then(j=>set(j.songs)).catch(()=>set(FALLBACK));
  if(go){$('toShelf').style.display='block'}
