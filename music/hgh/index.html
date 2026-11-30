@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HMH + HGH Jukebox v11</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HMH + HGH Jukebox v12</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:16px 10px 40px;background:radial-gradient(ellipse at 50% 0,#4a2411 0,#1e0e06 70%);background-attachment:fixed;color:#f6e7c1;font:16px/1.3 system-ui,sans-serif}
 .wrap{max-width:560px;margin:0 auto;background:linear-gradient(90deg,#5a2c12,#7a3f1b 12%,#5a2c12 50%,#7a3f1b 88%,#5a2c12);border:7px solid #d9b25a;outline:3px solid #8c6a22;border-radius:110px 110px 22px 22px/80px 80px 22px 22px;padding:30px 10px 20px;box-shadow:0 0 0 4px #2b1408,0 14px 40px #000}
@@ -60,6 +60,7 @@ A.addEventListener("play",function(){var i=btns.indexOf(cur);if(i<0){lyOff();ret
  fetch(u).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(t){if(LY!==d)return;d.textContent="";t.trim().split("\n").forEach(function(l){var e=document.createElement("div");e.className="ll";var m=l.match(/^\[(\d+):(\d\d(?:\.\d)?)\]\s*(.*)$/);if(m){e.textContent=m[3];LYT.push({t:(+m[1])*60+parseFloat(m[2]),e:e})}else e.textContent=l||"\u00a0";d.appendChild(e)})}).catch(function(){if(LY===d){d.remove();LY=null}})});
 A.addEventListener("timeupdate",function(){if(!LY||!LYT.length)return;var k=-1;for(var j=0;j<LYT.length;j++){if(LYT[j].t<=A.currentTime+0.3)k=j;else break}LYT.forEach(function(x,j){x.e.classList.toggle("cur",j===k)});if(k>=0){var e=LYT[k].e;LY.style.scrollBehavior="auto";LY.scrollTop=e.offsetTop-LY.clientHeight/2+e.offsetHeight/2}});
 A.addEventListener("ended",function(){lyOff()});
+A.addEventListener("pause",function(){lyOff();LYKEY=null});
 var sm=document.getElementById("sm"),secs=[].slice.call(document.querySelectorAll("li.sec"));
 secs.forEach(function(h){var b=document.createElement("button");b.textContent=h.textContent;b.onclick=function(){sm.style.display="none";h.scrollIntoView({behavior:"smooth",block:"start"})};sm.appendChild(b)});
 document.getElementById("nser").onclick=function(){sm.style.display=sm.style.display==="block"?"none":"block"};
