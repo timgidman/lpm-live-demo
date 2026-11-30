@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v3</title>
+<title>LPM Radio v4</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F9F5EC;color:#000;font:600 18px/1.45 Inter,Georgia,sans-serif;padding-bottom:170px}
+body{margin:0;background:#F9F5EC;color:#000;font:600 18px/1.45 Inter,Georgia,sans-serif;padding-bottom:90px}
 header{text-align:center;padding:22px 14px 8px}
 h1{font:700 30px Cinzel,serif;margin:0}
 .ver{font-size:18px;color:#3A1800}
@@ -35,7 +35,7 @@ audio{width:100%}
 #guide{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;padding:20px;overflow:auto}
 #guide .card{margin:30px auto;max-width:560px}
 #closeG{background:#F28C28;color:#000;font:700 18px Inter;border:2px solid #000;border-radius:8px;padding:6px 16px}
-.wrap{position:relative}
+.wrap{position:relative;scroll-margin-top:46px}
 .np{position:sticky;top:46px;z-index:50;background:#fff;border:2px solid #000;border-radius:10px;margin:10px 12px 0;padding:6px 8px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
 #nowTitle{font:700 18px Inter;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .np audio{width:100%;height:36px}
@@ -44,11 +44,12 @@ audio{width:100%}
 .ll{padding:3px 6px;border-radius:8px;color:#3b1d05;font-weight:700}
 .ll.now{background:#ffd23f;color:#000;font-weight:900;font-size:21px;border:2px solid #3b1d05}
 .lyr{background:#fff8e0;color:#2a1706;border:2px solid #8c6a22;border-radius:10px;margin:0 12px 6px;padding:10px;font:600 19px/1.6 Georgia,serif;max-height:190px;overflow-y:auto;text-align:center}
+.brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.fbk{background:#F2C230;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:2px 10px;text-decoration:none}
 </style></head><body>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v3</div>
+ <div class="ver">v4</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="chips" id="albums"></div>
@@ -63,7 +64,6 @@ audio{width:100%}
  <div class="row" style="justify-content:flex-start"><button class="btn" data-key="share" id="shareBtn">Copy this radio link to share</button></div>
 </div>
 <div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div>
-<a id="fb" href="https://form.jotform.com/263194064157055" target="_blank">Free song? Give feedback</a>
 
 <div id="guide"><div class="card"><h2>? Guide</h2>
 <p>1. Tap a station name at the top.<br>2. Tap a song to play it. Songs play one after another.<br>3. Like a song? It is FREE when you tell us how it could help others. Tap the yellow button.<br>4. Tap "Copy this radio link" to share the station with a friend.</p>
@@ -111,9 +111,10 @@ function render(){
  songs.forEach((s,k)=>{
   const w=document.createElement('div');w.className='wrap';
   const c=document.createElement('div');c.className='card song'+(k===cur?' active':'');
-  c.innerHTML='<div class="num">'+(k+1)+'</div><div><h3></h3><p class="sb"></p><button class="btn">'+(k===cur&&!au.paused?'Stop':'Play')+'</button></div>';
+  c.innerHTML='<div class="num">'+(k+1)+'</div><div><h3></h3><p class="sb"></p><div class="brow"><button class="btn">'+(k===cur&&!au.paused?'Stop':'Play')+'</button></div></div>';
   c.querySelector('h3').textContent=s.title;c.querySelector('.sb').textContent=SOUNDBYTES[k%SOUNDBYTES.length](s.title);
   c.querySelector('.btn').onclick=()=>tap(k);
+  if(k===cur){const f=document.createElement('a');f.className='fbk';f.target='_blank';f.href=CONFIG.feedbackUrl;f.textContent='Free song? Feedback';c.querySelector('.brow').appendChild(f)}
   if(k===cur)w.appendChild(np);w.appendChild(c);if(k===cur&&!ly.hidden)w.appendChild(ly);
   L.appendChild(w)});
  if(cur<0)$('npHome').appendChild(np);
@@ -157,6 +158,5 @@ $('shareBtn').onclick=function(){const b=this,old=b.textContent;
  function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}};
 $('guideBtn').onclick=()=>$('guide').style.display='block';
 $('closeG').onclick=()=>$('guide').style.display='none';
-$('fb').href=CONFIG.feedbackUrl;
 load(0);
 </script></body></html>
