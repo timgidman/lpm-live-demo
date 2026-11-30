@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LPM Radio v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F9F5EC;color:#000;font:600 18px/1.45 Inter,Georgia,sans-serif;padding-bottom:170px}
+header{text-align:center;padding:22px 14px 8px}
+h1{font:700 30px Cinzel,serif;margin:0}
+.ver{font-size:18px;color:#3A1800}
+.tag{font:700 20px 'Cormorant Garamond',Georgia,serif;color:#3A1800;margin:4px 0}
+#guideBtn{position:fixed;top:8px;right:8px;z-index:200;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:6px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 12px}
+.chip{background:#fff;border:2px solid #000;border-radius:20px;padding:6px 14px;font:700 18px Inter;color:#000}
+.chip.on{background:#4CA8C9}
+.card{background:#fff;border:.75px solid #000;border-radius:10px;margin:10px 12px;padding:12px}
+#now{text-align:center}
+#nowTitle{font:700 22px Inter;margin:0 0 6px}
+audio{width:100%}
+.row{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.btn{background:#4CA8C9;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:6px 14px}
+.btn.off{background:#fff}
+.song{display:flex;gap:10px;align-items:flex-start}
+.song.active{background:#FFE9A8;border:2px solid #000}
+.num{font:700 20px Inter;min-width:30px}
+.song h3{margin:0;font:700 19px Inter}
+.sb{margin:4px 0 0;color:#3A1800;font-weight:600}
+.links a{display:inline-block;margin:4px 10px 4px 0;color:#0B4F8A;font-weight:700}
+#fb{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:100;background:#F2C230;border:2px solid #000;border-radius:24px;padding:8px 20px;font:700 18px Inter;color:#000;text-decoration:none}
+#note{text-align:center;padding:6px 14px;color:#3A1800}
+.stmt h2{font:700 22px Cinzel,serif;margin:0 0 6px}
+.sig{text-align:center;font-family:Garamond,Georgia,serif;margin:20px 12px;color:#000}
+.sig i{display:block;margin:4px 0}
+#guide{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;padding:20px;overflow:auto}
+#guide .card{margin:30px auto;max-width:560px}
+#closeG{background:#F28C28;color:#000;font:700 18px Inter;border:2px solid #000;border-radius:8px;padding:6px 16px}
+</style></head><body>
+<button id="guideBtn">? Guide</button>
+<header>
+ <h1>LPM Radio</h1>
+ <div class="ver">v1</div>
+ <div class="tag">Songs from Living Pages Ministry</div>
+</header>
+<div class="chips" id="albums"></div>
+<div class="card" id="now">
+ <p id="nowTitle">Tap PLAY to start the radio</p>
+ <audio id="au" controls preload="none"></audio>
+ <div class="row">
+  <button class="btn" id="prev">Back</button>
+  <button class="btn" id="next">Next</button>
+  <button class="btn off" id="shuf">Shuffle: off</button>
+ </div>
+</div>
+<div id="note"></div>
+<div id="list"></div>
+<div class="card links" id="more" style="display:none"></div>
+<div class="card stmt">
+ <h2>About Our Website</h2>
+ <p>Living Pages Ministry is a digital ministry that shares songs, Bible lessons, videos and simple tools to help people hear God's heart and grow in Him. Much of it is free. Visit us to see everything we provide, and tell us how it can help others.</p>
+ <p><a id="wwp" href="https://claude.ai/artifact/WNpkLe5pgus5hYc5qxMksN" target="_blank" style="color:#0B4F8A;font-weight:700">See What We Provide</a></p>
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-key="share" id="shareBtn">Copy this radio link to share</button></div>
+</div>
+<div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div>
+<a id="fb" href="https://form.jotform.com/263194064157055" target="_blank">Free song? Give feedback</a>
+
+<div id="guide"><div class="card"><h2>? Guide</h2>
+<p>1. Tap a station name at the top.<br>2. Tap a song to play it. Songs play one after another.<br>3. Like a song? It is FREE when you tell us how it could help others. Tap the yellow button.<br>4. Tap "Copy this radio link" to share the station with a friend.</p>
+<button id="closeG">Close</button></div></div>
+
+<script>
+/* ===== CONFIG: add albums here. Songs = every .mp3 in the folder. Nothing else changes. ===== */
+const CONFIG={
+ feedbackUrl:"https://form.jotform.com/263194064157055",
+ albums:[
+  {name:"Hear My Heart (HMH)",
+   json:"../music/album.json",
+   base:"../music/",
+   links:[] /* optional: [{label:"Lesson plans",url:"https://..."}] */}
+ ]
+};
+const COPY_VAULT={share:()=>location.href};
+const SOUNDBYTES=[
+ t=>"A song for the road and the heart: \""+t+"\" is yours FREE. Just tell us how it could help someone else.",
+ t=>"Hear \""+t+"\" now - free when you share how it could bless others.",
+ t=>"\""+t+"\" is on us. Your feedback on how it could be used for others is the only price.",
+ t=>"Press play on \""+t+"\" - it's free if you tell us who else it could help."
+];
+let songs=[],cur=-1,shuffle=false,albIdx=0;
+const $=id=>document.getElementById(id),au=$('au');
+function pretty(f){return decodeURIComponent(f).replace(/\.mp3$/i,'').replace(/^\d+[\s._-]*/,'').replace(/[_-]+/g,' ').trim()}
+async function load(i){
+ albIdx=i;const a=CONFIG.albums[i];songs=[];cur=-1;
+ document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));
+ $('note').textContent="Loading songs...";
+ try{
+  const r=await fetch(a.json);const j=await r.json();
+  songs=j.songs.map(x=>({title:x.title,url:a.base+x.file}));
+  $('note').textContent=songs.length?songs.length+" songs on this station":"No songs yet in this album.";
+ }catch(e){$('note').textContent="Songs could not load right now. Please try again."}
+ render();
+ const m=$('more');m.innerHTML='';
+ if(a.links&&a.links.length){m.style.display='block';m.innerHTML='<b>More from this album:</b><br>'+a.links.map(l=>'<a target="_blank" href="'+l.url+'">'+l.label+'</a>').join('')}else m.style.display='none';
+}
+function render(){
+ $('list').innerHTML=songs.map((s,k)=>'<div class="card song'+(k===cur?' active':'')+'" id="s'+k+'"><div class="num">'+(k+1)+'</div><div><h3>'+s.title+'</h3><p class="sb">'+SOUNDBYTES[k%SOUNDBYTES.length](s.title)+'</p><button class="btn" onclick="play('+k+')">'+(k===cur?'Playing':'Play')+'</button></div></div>').join('');
+}
+function play(k){
+ if(!songs.length)return;cur=(k+songs.length)%songs.length;
+ au.src=songs[cur].url;au.play().catch(()=>{});
+ $('nowTitle').textContent='Now playing: '+songs[cur].title;render();
+}
+function nextSong(){play(shuffle?Math.floor(Math.random()*songs.length):cur+1)}
+au.addEventListener('ended',nextSong);
+$('next').onclick=nextSong;$('prev').onclick=()=>play(cur-1);
+$('shuf').onclick=function(){shuffle=!shuffle;this.textContent='Shuffle: '+(shuffle?'on':'off');this.classList.toggle('off',!shuffle)};
+$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" onclick="load('+i+')">'+a.name+'</button>').join('');
+$('shareBtn').onclick=function(){const b=this,old=b.textContent;
+ const t=COPY_VAULT.share();
+ const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();
+ function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}};
+$('guideBtn').onclick=()=>$('guide').style.display='block';
+$('closeG').onclick=()=>$('guide').style.display='none';
+$('fb').href=CONFIG.feedbackUrl;
+load(0);
+</script></body></html>
