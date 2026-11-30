@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v10</title>
+<title>LPM Radio v11</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -46,18 +46,23 @@ audio{width:100%}
 .lyr{background:#fff8e0;color:#2a1706;border:2px solid #8c6a22;border-radius:10px;margin:0 12px 6px;padding:10px;font:600 19px/1.6 Georgia,serif;max-height:190px;overflow-y:auto;text-align:center}
 .brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.fbk{background:#F2C230;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:2px 10px;text-decoration:none}
 .arow{display:flex;gap:6px;align-items:center}#auHold{flex:1;min-width:0}.arow .fbk{flex:none;white-space:nowrap}
-.chips{gap:18px;padding:10px 14px}
-.chip{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:6px 14px;min-width:150px;color:#000;border:2px solid #000}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 14px 10px}
+.chip{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;padding:12px 6px;min-width:0;color:#000;border:2px solid #000;font:700 17px/1.2 Inter;text-align:center}
+.chip .ico{font-size:34px;line-height:1.1}.chip b{margin:2px 0}.chip.play::after{content:'\266A Playing';font:700 14px Inter;background:#000;color:#fff;border-radius:10px;padding:1px 8px;margin-top:4px}
+.shelf{text-align:center;font:700 22px 'Cormorant Garamond',Georgia,serif;color:#3A1800;margin:8px 12px 0}.shelf small{display:block;font:600 16px Inter;color:#3A1800}
+#toShelf{display:none;position:fixed;right:10px;bottom:70px;z-index:150;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:18px;font:700 16px Inter;padding:6px 12px}
 .chip .cnt{font:600 18px Inter;color:#000}
 .chip.on{border:4px solid #000;box-shadow:0 0 0 3px #fff,0 0 0 5px #000}
 </style></head><body>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v10</div>
+ <div class="ver">v11</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
+<div class="shelf" id="shelf"></div>
 <div class="chips" id="albums"></div>
+<button id="toShelf">&#9650; All albums</button>
 <div id="note"></div>
 <div id="npHome"></div>
 <div id="list"></div>
@@ -115,12 +120,14 @@ np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div
 np.querySelector('#auHold').appendChild(au);
 const ly=document.createElement('div');ly.className='lyr';
 const npTitle=np.querySelector('#nowTitle');np.querySelector('#fbk').href=CONFIG.feedbackUrl;
-function load(i){
+function load(i,go){
  const a=CONFIG.albums[i];curAlb=i;cur=-1;au.pause();ly.hidden=true;
  document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));
  const set=arr=>{$('cnt'+i).textContent=arr.length+' songs';songs=arr.map(x=>({title:x.title,file:x.file,url:a.base+x.file+(a.ver?'?v='+a.ver:'')}));$('note').textContent=songs.length?songs.length+' songs on this station':'No songs yet in this album.';render()};
  $('note').textContent='Loading songs...';
  if(a.songs){set(a.songs)}else fetch(a.json).then(r=>r.json()).then(j=>set(j.songs)).catch(()=>set(FALLBACK));
+ if(go){$('toShelf').style.display='block'}
+ if(go)setTimeout(()=>$('note').scrollIntoView({behavior:'smooth',block:'start'}),50);
  const m=$('more');m.innerHTML='';
  if(a.links&&a.links.length){m.style.display='block';m.innerHTML='<b>More from this album:</b><br>'+a.links.map(l=>'<a target="_blank" href="'+l.url+'">'+l.label+'</a>').join('')}else m.style.display='none';
 }
@@ -156,7 +163,7 @@ function tap(k){if(k===cur){if(au.paused)au.play().catch(()=>{});else au.pause()
 function play(k){
  if(!songs.length)return;cur=(k+songs.length)%songs.length;
  au.src=songs[cur].url;au.play().catch(()=>{});
- npTitle.textContent='Now playing: '+songs[cur].title;
+ npTitle.textContent='Now playing: '+songs[cur].title;document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('play',k===curAlb));
  ly.hidden=false;loadLyrics(songs[cur]);render();
  const w=document.querySelectorAll('.wrap')[cur];if(w)w.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -167,7 +174,8 @@ au.addEventListener('play',()=>{if(cur>=0&&ly.hidden){ly.hidden=false;if(!tl)loa
 au.addEventListener('pause',()=>setTimeout(()=>{if(cur<0||!au.paused||au.ended||au.readyState===0)return;ly.hidden=true;render()},60));
 np.querySelector('#next').onclick=nextSong;np.querySelector('#prev').onclick=()=>play(cur-1);
 np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.classList.toggle('off',!shuffle)};
-$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" id="chip'+i+'" style="background:'+a.color+'" onclick="load('+i+')"><b>'+a.name+'</b><span class="cnt" id="cnt'+i+'">'+(a.songs?a.songs.length:a.count)+' songs</span></button>').join('');
+const ICONS=['\u2764\uFE0F','\uD83D\uDD4A\uFE0F','\uD83D\uDCD6','\uD83C\uDF47','\uD83E\uDE79','\uD83D\uDD25','\uD83C\uDF1F','\u26F0\uFE0F','\uD83D\uDEE3\uFE0F'];
+$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" id="chip'+i+'" style="background:'+a.color+'" onclick="load('+i+',1)"><span class="ico">'+ICONS[i%ICONS.length]+'</span><b>'+a.name+'</b><span class="cnt" id="cnt'+i+'">'+(a.songs?a.songs.length:a.count)+' songs</span></button>').join('');
 $('shareBtn').onclick=function(){const b=this,old=b.textContent;
  const t=COPY_VAULT.share();
  const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
@@ -175,5 +183,7 @@ $('shareBtn').onclick=function(){const b=this,old=b.textContent;
  function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}};
 $('guideBtn').onclick=()=>$('guide').style.display='block';
 $('closeG').onclick=()=>$('guide').style.display='none';
+$('toShelf').onclick=()=>$('shelf').scrollIntoView({behavior:'smooth',block:'start'});
+function tot(){const n=CONFIG.albums.reduce((s,a)=>s+(a.songs?a.songs.length:a.count),0);$('shelf').innerHTML='Pick an album<small>'+CONFIG.albums.length+' albums \u00B7 '+n+' songs</small>'}tot();
 load(0);
 </script></body></html>
