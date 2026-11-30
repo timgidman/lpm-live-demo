@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Radio v2</title>
+<title>LPM Radio v3</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -35,24 +35,25 @@ audio{width:100%}
 #guide{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;padding:20px;overflow:auto}
 #guide .card{margin:30px auto;max-width:560px}
 #closeG{background:#F28C28;color:#000;font:700 18px Inter;border:2px solid #000;border-radius:8px;padding:6px 16px}
+.wrap{position:relative}
+.np{position:sticky;top:46px;z-index:50;background:#fff;border:2px solid #000;border-radius:10px;margin:10px 12px 0;padding:6px 8px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+#nowTitle{font:700 18px Inter;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np audio{width:100%;height:36px}
+.np .row{margin-top:4px;gap:6px;justify-content:flex-start}
+.np .btn{font-size:18px;padding:2px 10px}
+.ll{padding:3px 6px;border-radius:8px;color:#3b1d05;font-weight:700}
+.ll.now{background:#ffd23f;color:#000;font-weight:900;font-size:21px;border:2px solid #3b1d05}
+.lyr{background:#fff8e0;color:#2a1706;border:2px solid #8c6a22;border-radius:10px;margin:0 12px 6px;padding:10px;font:600 19px/1.6 Georgia,serif;max-height:190px;overflow-y:auto;text-align:center}
 </style></head><body>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v2</div>
+ <div class="ver">v3</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="chips" id="albums"></div>
-<div class="card" id="now">
- <p id="nowTitle">Tap PLAY to start the radio</p>
- <audio id="au" controls preload="none"></audio>
- <div class="row">
-  <button class="btn" id="prev">Back</button>
-  <button class="btn" id="next">Next</button>
-  <button class="btn off" id="shuf">Shuffle: off</button>
- </div>
-</div>
 <div id="note"></div>
+<div id="npHome"></div>
 <div id="list"></div>
 <div class="card links" id="more" style="display:none"></div>
 <div class="card stmt">
@@ -79,7 +80,6 @@ const CONFIG={
    links:[] /* optional: [{label:"Lesson plans",url:"https://..."}] */}
  ]
 };
-const FALLBACK=[{"title": "God Walks Beside Us", "file": "album/01.mp3"}, {"title": "My God Is Always There", "file": "album/02.mp3"}, {"title": "Unshaken", "file": "album/03.mp3"}, {"title": "His Love, Our Salvation", "file": "album/04.mp3"}, {"title": "Teach Me Your Ways", "file": "album/05.mp3"}, {"title": "A Prodigal No More (I Am a Child of the King)", "file": "album/06.mp3"}, {"title": "Psalms 23 Blessings and More", "file": "album/07.mp3"}, {"title": "Day by Day", "file": "album/08.mp3"}, {"title": "He Is a Healer", "file": "album/09.mp3"}, {"title": "God's Works Thru Our Past", "file": "album/10.mp3"}, {"title": "God Provides", "file": "album/11.mp3"}, {"title": "Caught in the Storm", "file": "album/12.mp3"}, {"title": "Better Choices", "file": "album/13.mp3"}, {"title": "Choices", "file": "album/14.mp3"}, {"title": "Faith, Not Just Belief", "file": "album/15.mp3"}, {"title": "Hope", "file": "album/16.mp3"}, {"title": "Unshaken Grace", "file": "album/17.mp3"}, {"title": "Green Pastures", "file": "album/18.mp3"}, {"title": "You Are Always There (Remastered)", "file": "album/19.mp3"}, {"title": "Proverbs 3:4-5-6", "file": "album/20.mp3"}, {"title": "I Choose Freedom", "file": "album/21.mp3"}, {"title": "The Shepherd's Path", "file": "album/23.mp3"}, {"title": "Never Alone", "file": "album/24.mp3"}, {"title": "I Choose To Be Free", "file": "album/27.mp3"}, {"title": "I Choose a New Day", "file": "album/28.mp3"}];
 const COPY_VAULT={share:()=>location.href};
 const SOUNDBYTES=[
  t=>"A song for the road and the heart: \""+t+"\" is yours FREE. Just tell us how it could help someone else.",
@@ -87,35 +87,68 @@ const SOUNDBYTES=[
  t=>"\""+t+"\" is on us. Your feedback on how it could be used for others is the only price.",
  t=>"Press play on \""+t+"\" - it's free if you tell us who else it could help."
 ];
-let songs=[],cur=-1,shuffle=false,albIdx=0;
-const $=id=>document.getElementById(id),au=$('au');
-function pretty(f){return decodeURIComponent(f).replace(/\.mp3$/i,'').replace(/^\d+[\s._-]*/,'').replace(/[_-]+/g,' ').trim()}
-async function load(i){
- albIdx=i;const a=CONFIG.albums[i];songs=[];cur=-1;
+const FALLBACK=[{"title": "God Walks Beside Us", "file": "album/01.mp3"}, {"title": "My God Is Always There", "file": "album/02.mp3"}, {"title": "Unshaken", "file": "album/03.mp3"}, {"title": "His Love, Our Salvation", "file": "album/04.mp3"}, {"title": "Teach Me Your Ways", "file": "album/05.mp3"}, {"title": "A Prodigal No More (I Am a Child of the King)", "file": "album/06.mp3"}, {"title": "Psalms 23 Blessings and More", "file": "album/07.mp3"}, {"title": "Day by Day", "file": "album/08.mp3"}, {"title": "He Is a Healer", "file": "album/09.mp3"}, {"title": "God's Works Thru Our Past", "file": "album/10.mp3"}, {"title": "God Provides", "file": "album/11.mp3"}, {"title": "Caught in the Storm", "file": "album/12.mp3"}, {"title": "Better Choices", "file": "album/13.mp3"}, {"title": "Choices", "file": "album/14.mp3"}, {"title": "Faith, Not Just Belief", "file": "album/15.mp3"}, {"title": "Hope", "file": "album/16.mp3"}, {"title": "Unshaken Grace", "file": "album/17.mp3"}, {"title": "Green Pastures", "file": "album/18.mp3"}, {"title": "You Are Always There (Remastered)", "file": "album/19.mp3"}, {"title": "Proverbs 3:4-5-6", "file": "album/20.mp3"}, {"title": "I Choose Freedom", "file": "album/21.mp3"}, {"title": "The Shepherd's Path", "file": "album/23.mp3"}, {"title": "Never Alone", "file": "album/24.mp3"}, {"title": "I Choose To Be Free", "file": "album/27.mp3"}, {"title": "I Choose a New Day", "file": "album/28.mp3"}];
+let songs=[],cur=-1,shuffle=false,tl=null,lk=-2;
+const $=id=>document.getElementById(id);
+/* persistent pieces */
+const au=document.createElement('audio');au.controls=true;au.preload='none';
+const np=document.createElement('div');np.className='np';
+np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf">Shuffle: off</button></div>';
+np.querySelector('#auHold').appendChild(au);
+const ly=document.createElement('div');ly.className='lyr';
+const npTitle=np.querySelector('#nowTitle');
+function load(i){
+ const a=CONFIG.albums[i];cur=-1;au.pause();
  document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));
- $('note').textContent="Loading songs...";
- try{
-  const r=await fetch(a.json);const j=await r.json();
-  songs=j.songs.map(x=>({title:x.title,url:a.base+x.file}));
-  $('note').textContent=songs.length?songs.length+" songs on this station":"No songs yet in this album.";
- }catch(e){songs=FALLBACK.map(x=>({title:x.title,url:a.base+x.file}));$('note').textContent=songs.length+" songs on this station"}
- render();
+ const set=arr=>{songs=arr.map(x=>({title:x.title,file:x.file,url:a.base+x.file}));$('note').textContent=songs.length?songs.length+' songs on this station':'No songs yet in this album.';render()};
+ $('note').textContent='Loading songs...';
+ fetch(a.json).then(r=>r.json()).then(j=>set(j.songs)).catch(()=>set(FALLBACK));
  const m=$('more');m.innerHTML='';
  if(a.links&&a.links.length){m.style.display='block';m.innerHTML='<b>More from this album:</b><br>'+a.links.map(l=>'<a target="_blank" href="'+l.url+'">'+l.label+'</a>').join('')}else m.style.display='none';
 }
 function render(){
- $('list').innerHTML=songs.map((s,k)=>'<div class="card song'+(k===cur?' active':'')+'" id="s'+k+'"><div class="num">'+(k+1)+'</div><div><h3>'+s.title+'</h3><p class="sb">'+SOUNDBYTES[k%SOUNDBYTES.length](s.title)+'</p><button class="btn" onclick="tap('+k+')">'+(k===cur&&!au.paused?'Stop':'Play')+'</button></div></div>').join('');
+ const L=$('list');L.textContent='';
+ songs.forEach((s,k)=>{
+  const w=document.createElement('div');w.className='wrap';
+  const c=document.createElement('div');c.className='card song'+(k===cur?' active':'');
+  c.innerHTML='<div class="num">'+(k+1)+'</div><div><h3></h3><p class="sb"></p><button class="btn">'+(k===cur&&!au.paused?'Stop':'Play')+'</button></div>';
+  c.querySelector('h3').textContent=s.title;c.querySelector('.sb').textContent=SOUNDBYTES[k%SOUNDBYTES.length](s.title);
+  c.querySelector('.btn').onclick=()=>tap(k);
+  if(k===cur)w.appendChild(np);w.appendChild(c);if(k===cur&&!ly.hidden)w.appendChild(ly);
+  L.appendChild(w)});
+ if(cur<0)$('npHome').appendChild(np);
 }
+function loadLyrics(s){
+ tl=null;lk=-2;ly.textContent='Loading lyrics...';ly.scrollTop=0;
+ const base=s.file.replace(/^.*\//,'').replace(/\.mp3$/i,'');
+ fetch(CONFIG.albums[0].base+'lyrics/'+encodeURIComponent(base)+'.txt?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  t=t.trim();if(!t)throw 0;ly.textContent='';tl=[];let ix=0;
+  t.split('\n').forEach(l=>{const d=document.createElement('div');d.className='ll';const m=l.match(/^\[(\d+):(\d\d(?:\.\d)?)\]\s*(.*)$/);
+   if(m){d.textContent=m[3];d.dataset.i=ix;tl.push((+m[1])*60+parseFloat(m[2]));ix++}else d.textContent=l||'\u00a0';ly.appendChild(d)});
+  if(!tl.length)tl=null;lk=-2;sync()}).catch(()=>{ly.textContent='Lyrics for this song are coming soon.'});
+}
+function sync(){
+ if(!tl||ly.hidden)return;const t=au.currentTime;let k=-1;
+ for(let j=0;j<tl.length;j++){if(tl[j]<=t+0.3)k=j;else break}
+ if(k===lk)return;lk=k;
+ ly.querySelectorAll('.ll[data-i]').forEach(e=>e.className=(+e.dataset.i===k)?'ll now':'ll');
+ const el=k>=0?ly.querySelector('.ll[data-i="'+k+'"]'):null;
+ if(el)ly.scrollTop=el.offsetTop-ly.clientHeight/2+el.offsetHeight/2}
 function tap(k){if(k===cur){if(au.paused)au.play().catch(()=>{});else au.pause()}else play(k)}
 function play(k){
  if(!songs.length)return;cur=(k+songs.length)%songs.length;
  au.src=songs[cur].url;au.play().catch(()=>{});
- $('nowTitle').textContent='Now playing: '+songs[cur].title;render();
+ npTitle.textContent='Now playing: '+songs[cur].title;
+ ly.hidden=false;loadLyrics(songs[cur]);render();
+ const w=document.querySelectorAll('.wrap')[cur];if(w)w.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function nextSong(){play(shuffle?Math.floor(Math.random()*songs.length):cur+1)}
-au.addEventListener('ended',nextSong);au.addEventListener('pause',render);au.addEventListener('play',render);
-$('next').onclick=nextSong;$('prev').onclick=()=>play(cur-1);
-$('shuf').onclick=function(){shuffle=!shuffle;this.textContent='Shuffle: '+(shuffle?'on':'off');this.classList.toggle('off',!shuffle)};
+au.addEventListener('ended',nextSong);
+au.addEventListener('timeupdate',sync);
+au.addEventListener('play',()=>{if(cur>=0&&ly.hidden){ly.hidden=false;if(!tl)loadLyrics(songs[cur])}render()});
+au.addEventListener('pause',()=>setTimeout(()=>{if(cur<0||!au.paused||au.ended||au.readyState===0)return;ly.hidden=true;render()},60));
+np.querySelector('#next').onclick=nextSong;np.querySelector('#prev').onclick=()=>play(cur-1);
+np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.textContent='Shuffle: '+(shuffle?'on':'off');this.classList.toggle('off',!shuffle)};
 $('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" onclick="load('+i+')">'+a.name+'</button>').join('');
 $('shareBtn').onclick=function(){const b=this,old=b.textContent;
  const t=COPY_VAULT.share();
