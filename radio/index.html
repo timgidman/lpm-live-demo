@@ -10,6 +10,7 @@ header{text-align:center;padding:22px 14px 8px}
 h1{font:700 30px Cinzel,serif;margin:0}
 .ver{font-size:18px;color:#3A1800}
 .tag{font:700 20px 'Cormorant Garamond',Georgia,serif;color:#3A1800;margin:4px 0}
+#shareTop{position:fixed;top:8px;left:8px;z-index:200;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:6px 12px}
 #guideBtn{position:fixed;top:8px;right:8px;z-index:200;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:8px;font:700 18px Inter;padding:6px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 12px}
 .chip{background:#fff;border:2px solid #000;border-radius:20px;padding:6px 14px;font:700 18px Inter;color:#000}
@@ -54,10 +55,11 @@ audio{width:100%}
 .chip .cnt{font:600 18px Inter;color:#000}
 .chip.on{border:4px solid #000;box-shadow:0 0 0 3px #fff,0 0 0 5px #000}
 </style></head><body>
+<button id="shareTop">Share</button>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v11</div>
+ <div class="ver">v12</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="shelf" id="shelf"></div>
@@ -76,7 +78,7 @@ audio{width:100%}
 <div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div>
 
 <div id="guide"><div class="card"><h2>? Guide</h2>
-<p>1. Tap a station name at the top.<br>2. Tap a song to play it. Songs play one after another.<br>3. Like a song? It is FREE when you tell us how it could help others. Tap the yellow button.<br>4. Tap "Copy this radio link" to share the station with a friend.</p>
+<p>1. Tap a station name at the top.<br>2. Tap a song to play it. Songs play one after another.<br>3. Like a song? It is FREE when you tell us how it could help others. Tap the yellow button.<br>4. Tap "Share" at the top left, or "Copy this radio link" to share the station with a friend.</p>
 <button id="closeG">Close</button></div></div>
 
 <script>
@@ -176,11 +178,12 @@ np.querySelector('#next').onclick=nextSong;np.querySelector('#prev').onclick=()=
 np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.classList.toggle('off',!shuffle)};
 const ICONS=['\u2764\uFE0F','\uD83D\uDD4A\uFE0F','\uD83D\uDCD6','\uD83C\uDF47','\uD83E\uDE79','\uD83D\uDD25','\uD83C\uDF1F','\u26F0\uFE0F','\uD83D\uDEE3\uFE0F'];
 $('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" id="chip'+i+'" style="background:'+a.color+'" onclick="load('+i+',1)"><span class="ico">'+ICONS[i%ICONS.length]+'</span><b>'+a.name+'</b><span class="cnt" id="cnt'+i+'">'+(a.songs?a.songs.length:a.count)+' songs</span></button>').join('');
-$('shareBtn').onclick=function(){const b=this,old=b.textContent;
+const shareFn=function(){const b=this,old=b.textContent;
  const t=COPY_VAULT.share();
  const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();
  function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}};
+$('shareBtn').onclick=shareFn;$('shareTop').onclick=shareFn;
 $('guideBtn').onclick=()=>$('guide').style.display='block';
 $('closeG').onclick=()=>$('guide').style.display='none';
 $('toShelf').onclick=()=>$('shelf').scrollIntoView({behavior:'smooth',block:'start'});
