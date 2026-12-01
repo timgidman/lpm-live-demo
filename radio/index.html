@@ -31,7 +31,7 @@ audio{width:100%}
 #fb{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:100;background:#F2C230;border:2px solid #000;border-radius:24px;padding:8px 20px;font:700 18px Inter;color:#000;text-decoration:none}
 #note{text-align:center;padding:6px 14px;color:#3A1800}
 #noteRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px}#noteRow #note{flex:1;padding:6px 4px}
-#shareAlb{flex:0 0 auto;max-width:44%;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:10px;font:700 15px/1.2 Inter;padding:8px 10px}
+#shareAlb{display:none;flex:0 0 auto;max-width:44%;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:10px;font:700 15px/1.2 Inter;padding:8px 10px}
 .stmt h2{font:700 22px Cinzel,serif;margin:0 0 6px}
 .sig{text-align:center;font-family:Garamond,Georgia,serif;margin:20px 12px;color:#000}
 .sig i{display:block;margin:4px 0}
@@ -55,13 +55,14 @@ audio{width:100%}
 .shelf{text-align:center;font:700 22px 'Cormorant Garamond',Georgia,serif;color:#3A1800;margin:8px 12px 0}.shelf small{display:block;font:600 16px Inter;color:#3A1800}
 #toShelf{display:none;position:fixed;right:10px;bottom:70px;z-index:150;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:18px;font:700 16px Inter;padding:6px 12px}
 .chip .cnt{font:600 18px Inter;color:#000}
+.chip{position:relative;padding-bottom:38px}.shc{position:absolute;right:6px;bottom:6px;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:8px;font:700 13px/1.2 Inter;padding:3px 8px}
 .chip.on{border:4px solid #000;box-shadow:0 0 0 3px #fff,0 0 0 5px #000}
 </style></head><body>
 <button id="shareTop">Share</button>
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v14</div>
+ <div class="ver">v15</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="shelf" id="shelf"></div>
@@ -120,7 +121,7 @@ const $=id=>document.getElementById(id);
 /* persistent pieces */
 const au=document.createElement('audio');au.controls=true;au.preload='none';
 const np=document.createElement('div');np.className='np';
-np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf" aria-label="Shuffle">&#128256;</button><a class="fbk" id="fbk" target="_blank">Free song? Feedback</a><button class="btn" id="shr">Share</button></div>';
+np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf" aria-label="Shuffle">&#128256;</button></div><div class="row"><a class="fbk" id="fbk" target="_blank">Free song? Feedback</a><button class="btn" id="shr">Share this link</button></div>';
 np.querySelector('#auHold').appendChild(au);
 const ly=document.createElement('div');ly.className='lyr';
 const npTitle=np.querySelector('#nowTitle');np.querySelector('#fbk').href=CONFIG.feedbackUrl;
@@ -179,7 +180,7 @@ au.addEventListener('pause',()=>setTimeout(()=>{if(cur<0||!au.paused||au.ended||
 np.querySelector('#next').onclick=nextSong;np.querySelector('#prev').onclick=()=>play(cur-1);
 np.querySelector('#shuf').onclick=function(){shuffle=!shuffle;this.classList.toggle('off',!shuffle)};
 const ICONS=['\u2764\uFE0F','\uD83D\uDD4A\uFE0F','\uD83D\uDCD6','\uD83C\uDF47','\uD83E\uDE79','\uD83D\uDD25','\uD83C\uDF1F','\u26F0\uFE0F','\uD83D\uDEE3\uFE0F'];
-$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" id="chip'+i+'" style="background:'+a.color+'" onclick="load('+i+',1)"><span class="ico">'+ICONS[i%ICONS.length]+'</span><b>'+a.name+'</b><span class="cnt" id="cnt'+i+'">'+(a.songs?a.songs.length:a.count)+' songs</span></button>').join('');
+$('albums').innerHTML=CONFIG.albums.map((a,i)=>'<button class="chip" id="chip'+i+'" style="background:'+a.color+'" onclick="load('+i+',1)"><span class="ico">'+ICONS[i%ICONS.length]+'</span><b>'+a.name+'</b><span class="cnt" id="cnt'+i+'">'+(a.songs?a.songs.length:a.count)+' songs</span><span class="shc" role="button" tabindex="0" onclick="event.stopPropagation();shareAlbum('+i+',this)">Share this link</span></button>').join('');
 const shareFn=function(){const b=this,old=b.textContent;
  const t=COPY_VAULT.share();
  const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
@@ -194,7 +195,11 @@ $('shareAlb').onclick=function(){const b=this,old=b.textContent,t=location.href.
  const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
  const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(fb);else fb()};
-np.querySelector('#shr').onclick=$('shareAlb').onclick;
+function shareAlbum(i,b){const old=b.textContent,t=location.href.split('#')[0]+'#a'+i;
+ const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
+ const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(fb);else fb()}
+np.querySelector('#shr').onclick=function(){shareAlbum(curAlb,this)};
 const mh=location.hash.match(/^#a(\d+)$/);
 if(mh&&CONFIG.albums[+mh[1]])load(+mh[1],1);else load(0);
 </script></body></html>
