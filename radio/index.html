@@ -43,7 +43,7 @@ audio{width:100%}
 #nowTitle{font:700 18px Inter;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .np audio{width:100%;height:36px}
 .np .row{margin-top:4px;gap:6px;justify-content:flex-start}
-.np .btn{font-size:18px;padding:2px 8px}.np .row{flex-wrap:nowrap}.np .fbk{padding:2px 8px}
+.np .btn{font-size:16px;padding:2px 6px}.np .fbk{font-size:16px}.np .row{gap:4px}.np .row{flex-wrap:nowrap}.np .fbk{padding:2px 8px}
 .ll{padding:3px 6px;border-radius:8px;color:#3b1d05;font-weight:700}
 .ll.now{background:#ffd23f;color:#000;font-weight:900;font-size:21px;border:2px solid #3b1d05}
 .lyr{background:#fff8e0;color:#2a1706;border:2px solid #8c6a22;border-radius:10px;margin:0 12px 6px;padding:10px;font:600 19px/1.6 Georgia,serif;max-height:190px;overflow-y:auto;text-align:center}
@@ -61,7 +61,7 @@ audio{width:100%}
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v13</div>
+ <div class="ver">v14</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="shelf" id="shelf"></div>
@@ -120,7 +120,7 @@ const $=id=>document.getElementById(id);
 /* persistent pieces */
 const au=document.createElement('audio');au.controls=true;au.preload='none';
 const np=document.createElement('div');np.className='np';
-np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf" aria-label="Shuffle">&#128256;</button><a class="fbk" id="fbk" target="_blank">Free song? Feedback</a></div>';
+np.innerHTML='<p id="nowTitle">Tap Play on a song</p><div id="auHold"></div><div class="row"><button class="btn" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn off" id="shuf" aria-label="Shuffle">&#128256;</button><a class="fbk" id="fbk" target="_blank">Free song? Feedback</a><button class="btn" id="shr">Share</button></div>';
 np.querySelector('#auHold').appendChild(au);
 const ly=document.createElement('div');ly.className='lyr';
 const npTitle=np.querySelector('#nowTitle');np.querySelector('#fbk').href=CONFIG.feedbackUrl;
@@ -194,6 +194,7 @@ $('shareAlb').onclick=function(){const b=this,old=b.textContent,t=location.href.
  const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
  const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(fb);else fb()};
+np.querySelector('#shr').onclick=$('shareAlb').onclick;
 const mh=location.hash.match(/^#a(\d+)$/);
 if(mh&&CONFIG.albums[+mh[1]])load(+mh[1],1);else load(0);
 </script></body></html>
