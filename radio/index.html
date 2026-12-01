@@ -30,6 +30,8 @@ audio{width:100%}
 .links a{display:inline-block;margin:4px 10px 4px 0;color:#0B4F8A;font-weight:700}
 #fb{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:100;background:#F2C230;border:2px solid #000;border-radius:24px;padding:8px 20px;font:700 18px Inter;color:#000;text-decoration:none}
 #note{text-align:center;padding:6px 14px;color:#3A1800}
+#noteRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px}#noteRow #note{flex:1;padding:6px 4px}
+#shareAlb{flex:0 0 auto;max-width:44%;background:#4CA8C9;color:#000;border:2px solid #000;border-radius:10px;font:700 15px/1.2 Inter;padding:8px 10px}
 .stmt h2{font:700 22px Cinzel,serif;margin:0 0 6px}
 .sig{text-align:center;font-family:Garamond,Georgia,serif;margin:20px 12px;color:#000}
 .sig i{display:block;margin:4px 0}
@@ -59,13 +61,13 @@ audio{width:100%}
 <button id="guideBtn">? Guide</button>
 <header>
  <h1>LPM Radio</h1>
- <div class="ver">v12</div>
+ <div class="ver">v13</div>
  <div class="tag">Songs from Living Pages Ministry</div>
 </header>
 <div class="shelf" id="shelf"></div>
 <div class="chips" id="albums"></div>
 <button id="toShelf">&#9650; All albums</button>
-<div id="note"></div>
+<div id="noteRow"><div id="note"></div><button id="shareAlb">Share this Album player</button></div>
 <div id="npHome"></div>
 <div id="list"></div>
 <div class="card links" id="more" style="display:none"></div>
@@ -188,5 +190,10 @@ $('guideBtn').onclick=()=>$('guide').style.display='block';
 $('closeG').onclick=()=>$('guide').style.display='none';
 $('toShelf').onclick=()=>$('shelf').scrollIntoView({behavior:'smooth',block:'start'});
 function tot(){const n=CONFIG.albums.reduce((s,a)=>s+(a.songs?a.songs.length:a.count),0);$('shelf').innerHTML='Pick an album<small>'+CONFIG.albums.length+' albums \u00B7 '+n+' songs</small>'}tot();
-load(0);
+$('shareAlb').onclick=function(){const b=this,old=b.textContent,t=location.href.split('#')[0]+'#a'+curAlb;
+ const done=()=>{b.textContent='COPIED!';setTimeout(()=>b.textContent=old,2500)};
+ const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(fb);else fb()};
+const mh=location.hash.match(/^#a(\d+)$/);
+if(mh&&CONFIG.albums[+mh[1]])load(+mh[1],1);else load(0);
 </script></body></html>
