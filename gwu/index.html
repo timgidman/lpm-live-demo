@@ -18,7 +18,7 @@ h2{color:#f5deb3;font-size:20px;margin:10px 0 4px}
 .ly.open{display:block}.ly p{margin:3px 0;color:#d8d8d8}.ly p.cur{color:#FFD700;font-weight:700}
 .go{display:block;margin:18px auto 0;width:92%;text-align:center;background:#f28c28;color:#000;border:3px solid #000;border-radius:10px;padding:12px;text-decoration:none}
 .sig{margin-top:22px;text-align:center;color:#f5deb3}.sig i{display:block;margin:4px 0}
-</style></head><body><div class="wrap"><div class="ver">LPM-GWU v10</div>
+</style></head><body><div class="wrap"><div class="ver">LPM-GWU v11</div>
 <div class="juke"><div class="arch"><h1>God With Us</h1><p>Old country gospel music</p></div>
 <h2>Songs - 75</h2><div id="list"></div>
 <a class="go" href="https://form.jotform.com/263354245877063">Feedback, Donate for Ministry, or Request a Topic</a></div><div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div></div>
@@ -52,4 +52,12 @@ function loadLy(n){LY=[];ly.innerHTML='';
 a.addEventListener('timeupdate',function(){if(!LY.length)return;var k=-1;for(var j=0;j<LY.length;j++){if(LY[j].t<=a.currentTime+0.3)k=j;else break}
  LY.forEach(function(x,j){x.e.classList.toggle('cur',j===k)});if(k>=0&&LY[k].e.offsetParent){ly.scrollTop=LY[k].e.offsetTop-ly.offsetTop-60}});
 a.addEventListener('ended',function(){if(cur+1<SONGS.length)pick(cur+1)});
+if('mediaSession' in navigator){
+ var ms=navigator.mediaSession;
+ function go(d){var n=cur+d;if(n>=0&&n<SONGS.length)pick(n)}
+ function meta(){try{ms.metadata=new MediaMetadata({title:SONGS[cur].t,artist:'Living Pages Ministry',album:'God With Us'})}catch(e){}}
+ a.addEventListener('play',function(){if(cur>=0)meta();ms.playbackState='playing'});
+ a.addEventListener('pause',function(){ms.playbackState='paused'});
+ try{ms.setActionHandler('play',function(){a.play()});ms.setActionHandler('pause',function(){a.pause()});
+ ms.setActionHandler('nexttrack',function(){go(1)});ms.setActionHandler('previoustrack',function(){go(-1)})}catch(e){}}
 </script></body></html>
