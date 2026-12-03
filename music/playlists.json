@@ -171,6 +171,28 @@
      "file": "hgh/26.mp3"
     }
    ]
+  },
+  {
+   "id": "mws",
+   "name": "Music Worth Sharing (MWS)",
+   "access": "free",
+   "songs": [
+    {
+     "title": "Letting Go of the Wheel",
+     "file": "mws/letting-go-of-the-wheel.mp3"
+    }
+   ]
+  },
+  {
+   "id": "mws-letting-go-of-the-wheel",
+   "name": "Letting Go of the Wheel",
+   "access": "free",
+   "songs": [
+    {
+     "title": "Letting Go of the Wheel",
+     "file": "mws/letting-go-of-the-wheel.mp3"
+    }
+   ]
   }
  ]
 }
