@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM Song Maker v1</title>
+<title>LPM Song Maker v2</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e;--bad:#a00}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c;--bad:#ff8a8a}}
@@ -25,23 +25,47 @@ iframe{width:100%;height:560px;border:2px solid var(--line);border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <h1>LPM Song Maker</h1>
-<div class="v">Version 1</div>
+<div class="v">Version 2</div>
 
 <label for="name">Song name</label>
-<input type="text" id="name" value="LPM-AIM-01 Soft Answer">
+<input type="text" id="name" value="God Walks Beside Us">
 <label for="style">Style</label>
-<textarea id="style">gentle gospel folk, acoustic guitar, warm male vocal, slow 76 bpm</textarea>
+<textarea id="style">gentle country gospel, acoustic guitar, warm male vocal, slow tempo</textarea>
 <label for="lyrics">Lyrics</label>
-<textarea id="lyrics">[Verse]
-Words came in like thunder,
-My heart began to burn,
-But I heard a whisper, Lord,
-It's mine to wait and learn.
-[Chorus]
-A soft answer, a soft answer,
-Turns the storm away.
-Lord, put a gentle word in me
-For what I have to say.</textarea>
+<textarea id="lyrics">If you never felt pain,
+how would you know I'm a healer?
+If you never experienced any difficulty,
+how would you know I'm a deliverer?
+If you never endured a trial,
+how could you be one who overcomes?
+If you never felt sadness,
+how would you know I'm a comforter?
+If you never made a mistake,
+how would you know I'm forgiven?
+If you never were in trouble,
+how would you know I came to your rescue?
+If you never were broken,
+how would you know I can make you whole?
+If you never had a problem,
+how would you know I can solve?
+If you never had any suffering,
+how would you know what I went through?
+If you never went through the fire,
+how would you become cured?
+If I gave you all things,
+how would you appreciate them?
+If I never corrected you,
+how would you know I love you?
+If you had all power,
+how would you learn to depend on me?
+If your life was perfect,
+what would you need?
+God is with us through every encounter,
+whether we so fall, He sees it all.
+God's with us through every path
+with the love of a father.
+There are no days we should have not praised
+for all of our days.</textarea>
 <div class="row">
 <button data-c="lyrics">Copy Lyrics</button>
 <button data-c="style">Copy Style</button>
@@ -49,8 +73,8 @@ For what I have to say.</textarea>
 </div>
 <div id="msg"></div>
 
-<div class="card"><b>A &mdash; Suno version</b>
-<input type="file" id="fa" accept="audio/*"><div class="fn" id="na">No file chosen</div></div>
+<div class="card"><b>A &mdash; Original song (already made)</b>
+<input type="file" id="fa" accept="audio/*"><div class="fn" id="na">God Walks Beside Us (loaded)</div></div>
 <div class="card"><b>B &mdash; New engine version</b>
 <div class="fn" id="nb">Not made yet</div>
 <input type="file" id="fb" accept="audio/*"></div>
@@ -70,7 +94,7 @@ For what I have to say.</textarea>
 
 <script type="module">
 var $=function(i){return document.getElementById(i)};
-var ea=$("ea"),eb=$("eb"),cur=null;
+var ea=$("ea"),eb=$("eb"),cur=null;ea.src="../music/album/01.mp3";
 function say(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
 function show(){$("now").textContent="Playing: "+(cur===ea?"A (Suno)":cur===eb?"B (New engine)":"none")}
 document.querySelectorAll("[data-c]").forEach(function(b){b.addEventListener("click",function(){
