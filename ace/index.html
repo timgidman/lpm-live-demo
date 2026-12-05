@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(location.search.indexOf("v=6")<0){location.replace(location.pathname+"?v=6")}</script>
-<title>ACE Song Generator v6</title>
+<script>if(location.search.indexOf("v=7")<0){location.replace(location.pathname+"?v=7")}</script>
+<title>ACE Song Generator v7</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c}}
@@ -12,19 +12,26 @@ h1{font-size:28px;margin:0}.v{color:var(--mut);font-size:16px;margin-bottom:12px
 .box{border:2px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
 .n{font-weight:bold;font-size:22px;margin-bottom:6px}
 textarea,input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px}
-textarea{min-height:120px}
-button,a.b{display:block;width:100%;text-align:center;text-decoration:none;font:bold 22px Arial,sans-serif;padding:16px 6px;margin-top:10px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:var(--bg)}
+textarea{min-height:110px}#all{min-height:260px}
+button,a.b{display:block;width:100%;text-align:center;text-decoration:none;font:bold 22px Arial,sans-serif;padding:18px 6px;margin-top:10px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:var(--bg)}
 .done{background:var(--ok)!important;border-color:var(--ok)!important}
-small{color:var(--mut);font-size:16px}
+small{color:var(--mut);font-size:16px}label{display:block;font-weight:bold;margin:12px 0 4px}
 </style></head><body>
-<h1>ACE</h1><div class="v">Song Generator &middot; Version 6</div>
+<h1>ACE</h1><div class="v">Song Generator &middot; Version 7</div>
 
-<div class="box"><div class="n">Step 1. Open the song site</div>
+<div class="box"><div class="n">Step 1. Copy everything</div>
+<textarea id="all" readonly></textarea>
+<button id="cp">COPY ALL (LYRICS, STYLE, SONG NAME)</button>
+<small>One copy holds all three, stacked in this order, each under its own heading.</small></div>
+
+<div class="box"><div class="n">Step 2. Open the song site</div>
 <a class="b" href="https://acemusic.ai" target="_blank" rel="noopener">OPEN ACE MUSIC SITE</a>
-<small>Sign in with Google. Choose the model <b>ACE-Step v1.5</b> (the free one). Open the lyrics-to-song tool. Then come back here.</small></div>
+<small>Sign in with Google. Pick model <b>ACE-Step v1.5</b>. Open the lyrics-to-song tool. Paste the copy into the Lyrics box. Then, one piece at a time: press and hold the STYLE words, cut them, and paste them into the Style box. Do the same with the SONG NAME. Delete the headings.</small></div>
 
-<div class="box"><div class="n">Step 2. Lyrics</div>
-<textarea id="lyrics">If you never felt pain,
+<details><summary style="font-weight:bold;padding:10px 0">Change the song (tap to edit)</summary>
+<label for="name">Song name</label><input type="text" id="name" value="God Walks Beside Us">
+<label for="style">Style, beat, instruments</label><textarea id="style">gentle country gospel, acoustic guitar, upright bass, soft drums, warm male vocal, slow tempo, 76 bpm</textarea>
+<label for="lyrics">Lyrics</label><textarea id="lyrics">If you never felt pain,
 how would you know I'm a healer?
 If you never experienced any difficulty,
 how would you know I'm a deliverer?
@@ -57,26 +64,16 @@ whether we so fall, He sees it all.
 God's with us through every path
 with the love of a father.
 There are no days we should have not praised
-for all of our days.</textarea>
-<button data-c="lyrics">COPY LYRICS</button>
-<small>Paste into the Lyrics box on the site.</small></div>
-
-<div class="box"><div class="n">Step 3. Style</div>
-<textarea id="style">gentle country gospel, acoustic guitar, upright bass, soft drums, warm male vocal, slow tempo, 76 bpm</textarea>
-<button data-c="style">COPY STYLE</button>
-<small>Paste into the Style box on the site.</small></div>
-
-<div class="box"><div class="n">Step 4. Song name</div>
-<input type="text" id="name" value="God Walks Beside Us">
-<button data-c="name">COPY SONG NAME</button>
-<small>Paste into the Name box if the site has one. Then tap Create on the site.</small></div>
-
+for all of our days.</textarea></details>
 <div id="msg" style="font-weight:bold;min-height:1.4em"></div>
 <script>
-document.querySelectorAll("[data-c]").forEach(function(b){b.addEventListener("click",function(){
- var k=b.getAttribute("data-c"),el=document.getElementById(k);
- function ok(){b.classList.add("done");b.textContent="COPIED. NOW PASTE IT ON THE SITE";document.getElementById("msg").textContent=""}
- function fail(){el.focus();el.select();document.getElementById("msg").textContent="Press and hold the text, then tap Copy."}
- try{navigator.clipboard.writeText(el.value).then(ok,fail)}catch(e){fail()}})});
+var $=function(i){return document.getElementById(i)};
+function build(){return "===== LYRICS =====\n"+$("lyrics").value.trim()+"\n\n===== STYLE =====\n"+$("style").value.trim()+"\n\n===== SONG NAME =====\n"+$("name").value.trim()}
+function refresh(){$("all").value=build()}
+["lyrics","style","name"].forEach(function(i){$(i).addEventListener("input",refresh)});refresh();
+$("cp").onclick=function(){var b=$("cp");
+ function ok(){b.classList.add("done");b.textContent="COPIED. NOW OPEN THE SONG SITE";$("msg").textContent=""}
+ function fail(){$("all").removeAttribute("readonly");$("all").focus();$("all").select();$("msg").textContent="Press and hold the text, then tap Copy."}
+ try{navigator.clipboard.writeText($("all").value).then(ok,fail)}catch(e){fail()}};
 </script>
 </body></html>
