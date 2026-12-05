@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(location.search.indexOf("v=7")<0){location.replace(location.pathname+"?v=7")}</script>
-<title>ACE Song Generator v7</title>
+<script>if(location.search.indexOf("v=8")<0){location.replace(location.pathname+"?v=8")}</script>
+<title>ACE Song Generator v8</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c}}
@@ -17,16 +17,16 @@ button,a.b{display:block;width:100%;text-align:center;text-decoration:none;font:
 .done{background:var(--ok)!important;border-color:var(--ok)!important}
 small{color:var(--mut);font-size:16px}label{display:block;font-weight:bold;margin:12px 0 4px}
 </style></head><body>
-<h1>ACE</h1><div class="v">Song Generator &middot; Version 7</div>
+<h1>ACE</h1><div class="v">Song Generator &middot; Version 8</div>
 
 <div class="box"><div class="n">Step 1. Copy everything</div>
 <textarea id="all" readonly></textarea>
 <button id="cp">COPY ALL (LYRICS, STYLE, SONG NAME)</button>
-<small>One copy holds all three, stacked in this order, each under its own heading.</small></div>
+<small>One copy holds all three, stacked: lyrics, then style, then song name, with blank space between each.</small></div>
 
 <div class="box"><div class="n">Step 2. Open the song site</div>
 <a class="b" href="https://acemusic.ai" target="_blank" rel="noopener">OPEN ACE MUSIC SITE</a>
-<small>Sign in with Google. Pick model <b>ACE-Step v1.5</b>. Open the lyrics-to-song tool. Paste the copy into the Lyrics box. Then, one piece at a time: press and hold the STYLE words, cut them, and paste them into the Style box. Do the same with the SONG NAME. Delete the headings.</small></div>
+<small>Sign in with Google. Pick model <b>ACE-Step v1.5</b>. Open the lyrics-to-song tool. Paste the copy into the Lyrics box. Then, one piece at a time: press and hold the style words (after the blank space), cut them, and paste them into the Style box. Do the same with the song name. Last, delete the blank space left under the lyrics.</small></div>
 
 <details><summary style="font-weight:bold;padding:10px 0">Change the song (tap to edit)</summary>
 <label for="name">Song name</label><input type="text" id="name" value="God Walks Beside Us">
@@ -68,7 +68,7 @@ for all of our days.</textarea></details>
 <div id="msg" style="font-weight:bold;min-height:1.4em"></div>
 <script>
 var $=function(i){return document.getElementById(i)};
-function build(){return "===== LYRICS =====\n"+$("lyrics").value.trim()+"\n\n===== STYLE =====\n"+$("style").value.trim()+"\n\n===== SONG NAME =====\n"+$("name").value.trim()}
+function build(){return $("lyrics").value.trim()+"\n\n\n\n\n\n"+$("style").value.trim()+"\n\n\n\n\n\n"+$("name").value.trim()}
 function refresh(){$("all").value=build()}
 ["lyrics","style","name"].forEach(function(i){$(i).addEventListener("input",refresh)});refresh();
 $("cp").onclick=function(){var b=$("cp");
