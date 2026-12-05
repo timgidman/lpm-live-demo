@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE Song Generator v1</title>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e;--bad:#a00}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c;--bad:#ff8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.4 Arial,Helvetica,sans-serif;padding:16px 16px 200px}
+h1{font-size:26px;margin:0}.v{color:var(--mut);font-size:16px;margin-bottom:10px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:170px}#style{min-height:70px}
+button{font:bold 17px Arial,sans-serif;padding:10px 6px;border-radius:8px;border:2px solid var(--acc);background:var(--bg);color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+#msg{margin:14px 0;font-weight:bold;min-height:1.4em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.card{border:2px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.fn{font-size:16px;color:var(--mut);word-break:break-all}
+input[type=file]{width:100%;font:17px Arial,sans-serif;margin-top:6px}
+a{color:var(--acc);font-weight:bold}
+iframe{width:100%;height:560px;border:2px solid var(--line);border-radius:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px 28px;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bar .go{grid-column:1/-1;background:var(--acc);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>ACE</h1>
+<div class="v">Song Generator &middot; Version 1</div>
+
+<label for="name">Song name</label>
+<input type="text" id="name" value="God Walks Beside Us">
+<label for="beat">Beat / BPM</label>
+<input type="text" id="beat" value="76">
+<label for="inst">Instruments</label>
+<input type="text" id="inst" value="acoustic guitar, upright bass, soft drums">
+<label for="style">Style</label>
+<textarea id="style">gentle country gospel, acoustic guitar, warm male vocal, slow tempo</textarea>
+<label for="lyrics">Lyrics</label>
+<textarea id="lyrics">If you never felt pain,
+how would you know I'm a healer?
+If you never experienced any difficulty,
+how would you know I'm a deliverer?
+If you never endured a trial,
+how could you be one who overcomes?
+If you never felt sadness,
+how would you know I'm a comforter?
+If you never made a mistake,
+how would you know I'm forgiven?
+If you never were in trouble,
+how would you know I came to your rescue?
+If you never were broken,
+how would you know I can make you whole?
+If you never had a problem,
+how would you know I can solve?
+If you never had any suffering,
+how would you know what I went through?
+If you never went through the fire,
+how would you become cured?
+If I gave you all things,
+how would you appreciate them?
+If I never corrected you,
+how would you know I love you?
+If you had all power,
+how would you learn to depend on me?
+If your life was perfect,
+what would you need?
+God is with us through every encounter,
+whether we so fall, He sees it all.
+God's with us through every path
+with the love of a father.
+There are no days we should have not praised
+for all of our days.</textarea>
+<div class="row">
+<button data-c="lyrics">Copy Lyrics</button>
+<button data-c="style">Copy Style</button>
+<button data-c="name">Copy Name</button>
+</div>
+<div id="msg"></div>
+
+<div class="card"><b>A &mdash; Original song (already made)</b>
+<input type="file" id="fa" accept="audio/*"><div class="fn" id="na">God Walks Beside Us (loaded)</div></div>
+<div class="card"><b>B &mdash; New engine version</b>
+<div class="fn" id="nb">Not made yet</div>
+<input type="file" id="fb" accept="audio/*"></div>
+<div id="now" style="font-size:22px;font-weight:bold;text-align:center">Playing: none</div>
+<audio id="ea" preload="auto"></audio><audio id="eb" preload="auto" controls style="width:100%;margin-top:8px"></audio>
+
+<div class="card">
+<b>If Create Song does not finish, use the engine here:</b>
+<p><a href="https://huggingface.co/spaces/MBLF/ACE-Step-1.5" target="_blank" rel="noopener">Open the song engine</a></p>
+<iframe src="https://mblf-ace-step-1-5.hf.space" title="Song engine" loading="lazy"></iframe>
+</div>
+
+<div class="bar">
+<button class="go" id="go">Create Song</button>
+<button id="pa">Play A</button><button id="pb">Play B</button><button id="sw">Switch A/B</button>
+</div>
+
+<script type="module">
+var $=function(i){return document.getElementById(i)};
+var ea=$("ea"),eb=$("eb"),cur=null;ea.src="../music/album/01.mp3";
+function say(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
+function show(){$("now").textContent="Playing: "+(cur===ea?"A (Original)":cur===eb?"B (New engine)":"none")}
+document.querySelectorAll("[data-c]").forEach(function(b){b.addEventListener("click",function(){
+ var k=b.getAttribute("data-c");
+ try{navigator.clipboard.writeText(k==="style"?cap():$(k).value).then(function(){say("Copied "+k,"ok")},function(){say("Press and hold to copy","bad")})}catch(e){say("Press and hold to copy","bad")}})});
+function pick(inp,el,nm){inp.addEventListener("change",function(){var f=inp.files&&inp.files[0];if(!f)return;el.src=URL.createObjectURL(f);$(nm).textContent=f.name;say("Loaded "+f.name,"ok")})}
+pick($("fa"),ea,"na");pick($("fb"),eb,"nb");
+function go(el,t){if(!el.src){say("Load that song first","bad");return}
+ (el===ea?eb:ea).pause();
+ if(t!=null){try{el.currentTime=t}catch(e){}}
+ el.play().then(function(){cur=el;show()},function(){say("Tap again to play","bad")})}
+$("pa").onclick=function(){go(ea,0)};$("pb").onclick=function(){go(eb,0)};
+$("sw").onclick=function(){if(!cur){say("Play A or B first","bad");return}var t=cur.currentTime;go(cur===ea?eb:ea,t)};
+eb.addEventListener("play",function(){ea.pause();cur=eb;show()});
+
+function findAudio(x){
+ if(!x)return null;
+ if(typeof x==="string"&&/^https?:/.test(x)&&/\.(mp3|wav|flac|ogg|m4a)(\?|$)/i.test(x))return x;
+ if(Array.isArray(x)){for(var i=0;i<x.length;i++){var r=findAudio(x[i]);if(r)return r}return null}
+ if(typeof x==="object"){
+  if(x.url&&/\.(mp3|wav|flac|ogg|m4a)(\?|$)/i.test(x.url))return x.url;
+  if(x.path&&x.url&&/audio/i.test(x.mime_type||""))return x.url;
+  for(var k in x){var r2=findAudio(x[k]);if(r2)return r2}}
+ return null}
+
+function cap(){return [$("style").value,$("inst").value,($("beat").value?$("beat").value+" bpm":"")].filter(Boolean).join(", ")}
+var busy=false;
+$("go").onclick=async function(){
+ if(busy)return;busy=true;
+ try{
+  say("Connecting to the song engine...");
+  var mod=await import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js");
+  var app=await mod.Client.connect("MBLF/ACE-Step-1.5");
+  var api=await app.view_api();
+  var eps=api.named_endpoints||{},best=null,bs=0;
+  Object.keys(eps).forEach(function(n){
+   var ps=eps[n].parameters||[],s=0,hasL=false,hasS=false;
+   ps.forEach(function(p){var k=((p.parameter_name||"")+" "+(p.label||"")).toLowerCase();
+    if(/lyric/.test(k))hasL=true;if(/caption|prompt|tag|style/.test(k))hasS=true});
+   if(hasL)s+=2;if(hasS)s+=1;if(/generat|music|song|text2music/i.test(n))s+=1;
+   if(s>bs){bs=s;best=n}});
+  if(!best||bs<3){throw new Error("no-endpoint")}
+  var data={};
+  eps[best].parameters.forEach(function(p){
+   var k=((p.parameter_name||"")+" "+(p.label||"")).toLowerCase();
+   if(/lyric/.test(k))data[p.parameter_name]=$("lyrics").value;
+   else if(/bpm|tempo/.test(k)){var b=parseInt($("beat").value,10);data[p.parameter_name]=isNaN(b)?(p.parameter_has_default?p.parameter_default:null):b}
+   else if(/caption|prompt|tag|style/.test(k))data[p.parameter_name]=cap();
+   else if(p.parameter_has_default)data[p.parameter_name]=p.parameter_default;
+   else data[p.parameter_name]=null});
+  say("Making the song. This can take a few minutes. Keep this page open.");
+  var res=await app.predict(best,data);
+  var url=findAudio(res&&res.data);
+  if(!url)throw new Error("no-audio");
+  eb.src=url;$("nb").textContent="Made by the engine for: "+$("name").value;
+  say("Song ready. Tap Play B.","ok");
+ }catch(e){
+  console.log(e);say("Create did not finish on its own ("+(e&&e.message?String(e.message).slice(0,60):"error")+"). Use the engine below: tap Copy Style, paste it there, tap Copy Lyrics, paste it there, tap Generate.","bad");
+ }
+ busy=false};
+</script>
+</body></html>
