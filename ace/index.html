@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACE Song Generator v3</title>
+<title>ACE Song Generator v4</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e;--bad:#a00}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c;--bad:#ff8a8a}}
@@ -25,7 +25,7 @@ iframe{width:100%;height:560px;border:2px solid var(--line);border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <h1>ACE</h1>
-<div class="v">Song Generator &middot; Version 3</div>
+<div class="v">Song Generator &middot; Version 4</div>
 
 <div class="card" style="border-color:var(--acc)"><b>Make a song in 3 taps. Nothing to type.</b>
 <p style="margin:8px 0">1. Tap the big blue button below.<br>2. Wait. It says what is happening. It can take a few minutes. Keep this page open.<br>3. When it says <b>Song ready</b>, tap <b>Play new song</b>.</p>
@@ -38,6 +38,8 @@ iframe{width:100%;height:560px;border:2px solid var(--line);border-radius:8px}
 <input type="text" id="beat" value="76">
 <label for="inst">Instruments</label>
 <input type="text" id="inst" value="acoustic guitar, upright bass, soft drums">
+<label for="dur">Length in seconds (shorter works better on the free engine)</label>
+<input type="text" id="dur" value="60">
 <label for="style">Style</label>
 <textarea id="style">gentle country gospel, acoustic guitar, warm male vocal, slow tempo</textarea>
 <label for="lyrics">Lyrics</label>
@@ -147,13 +149,15 @@ $("go2").onclick=async function(){
    var v;
    if(/lyric/.test(k))v=$("lyrics").value;
    else if(/bpm|tempo/.test(k)){var b=parseInt($("beat").value,10);v=isNaN(b)?(p.parameter_has_default?p.parameter_default:null):b}
+   else if(/duration|length/.test(k)&&/number|slider/.test(String(p.component||"").toLowerCase()+"number")){var d=parseInt($("dur").value,10);v=isNaN(d)?(p.parameter_has_default?p.parameter_default:null):d}
+   else if(/batch/.test(k))v=1;
    else if(/caption|prompt|tag|style/.test(k))v=cap();
    else if(p.parameter_has_default)v=p.parameter_default;
    else v=null;
    arr.push(v)});
   window.__ace={endpoint:best,params:eps[best].parameters.map(function(p){return (p.label||p.parameter_name||"?")})};
   say("Making the song. This can take a few minutes. Keep this page open.");
-  var res=await app.predict(best,arr);
+  var res;try{res=await app.predict(best,arr)}catch(e1){if(/abort|gpu|quota/i.test(String(e1&&e1.message||e1))){say("The free engine was busy. Trying once more...");res=await app.predict(best,arr)}else throw e1}
   var url=findAudio(res&&res.data);
   if(!url)throw new Error("no-audio");
   eb.src=url;$("nb").textContent="Made by the engine for: "+$("name").value;
