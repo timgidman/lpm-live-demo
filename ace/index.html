@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(location.search.indexOf("v=8")<0){location.replace(location.pathname+"?v=8")}</script>
-<title>ACE Song Generator v8</title>
+<script>if(location.search.indexOf("v=9")<0){location.replace(location.pathname+"?v=9")}</script>
+<title>ACE Song Generator v9</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c}}
@@ -13,11 +13,18 @@ h1{font-size:28px;margin:0}.v{color:var(--mut);font-size:16px;margin-bottom:12px
 .n{font-weight:bold;font-size:22px;margin-bottom:6px}
 textarea,input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px}
 textarea{min-height:110px}#all{min-height:260px}
+button.alt2{background:var(--bg);color:var(--acc)}
 button,a.b{display:block;width:100%;text-align:center;text-decoration:none;font:bold 22px Arial,sans-serif;padding:18px 6px;margin-top:10px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:var(--bg)}
 .done{background:var(--ok)!important;border-color:var(--ok)!important}
 small{color:var(--mut);font-size:16px}label{display:block;font-weight:bold;margin:12px 0 4px}
 </style></head><body>
-<h1>ACE</h1><div class="v">Song Generator &middot; Version 8</div>
+<h1>ACE</h1><div class="v">Song Generator &middot; Version 9</div>
+
+<div class="box"><div class="n">Pick the voice</div>
+<select id="voice" style="width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"></select>
+<input type="text" id="voicetxt" style="margin-top:8px" placeholder="Voice words (you can change them)">
+<button class="alt2" id="vsave" style="font-size:17px;padding:10px">SAVE THESE WORDS AS MY OWN VOICE</button>
+<small>A voice here is a set of words that tells the engine how to sing. It adds them to the style. Tell me which ones sound right and I will tune the rest.</small></div>
 
 <div class="box"><div class="n">Step 1. Copy everything</div>
 <textarea id="all" readonly></textarea>
@@ -27,6 +34,10 @@ small{color:var(--mut);font-size:16px}label{display:block;font-weight:bold;margi
 <div class="box"><div class="n">Step 2. Open the song site</div>
 <a class="b" href="https://acemusic.ai" target="_blank" rel="noopener">OPEN ACE MUSIC SITE</a>
 <small>Sign in with Google. Pick model <b>ACE-Step v1.5</b>. Open the lyrics-to-song tool. Paste the copy into the Lyrics box. Then, one piece at a time: press and hold the style words (after the blank space), cut them, and paste them into the Style box. Do the same with the song name. Last, delete the blank space left under the lyrics.</small></div>
+
+<div class="box"><div class="n">Want a song book page?</div>
+<button id="sbm">MAKE SONG BOOK PAGE (LPM-SBM)</button>
+<small>One tap. Opens the Song Book Maker with this song already in it.</small></div>
 
 <details><summary style="font-weight:bold;padding:10px 0">Change the song (tap to edit)</summary>
 <label for="name">Song name</label><input type="text" id="name" value="God Walks Beside Us">
@@ -68,8 +79,30 @@ for all of our days.</textarea></details>
 <div id="msg" style="font-weight:bold;min-height:1.4em"></div>
 <script>
 var $=function(i){return document.getElementById(i)};
-function build(){return $("lyrics").value.trim()+"\n\n\n\n\n\n"+$("style").value.trim()+"\n\n\n\n\n\n"+$("name").value.trim()}
+var VOICES=[
+["Warm male baritone (what worked)","warm male vocal"],
+["Iron John - older gravelly male","deep weathered older male baritone, gravelly, warm, sincere"],
+["Grace Ann - gentle mature female","gentle mature female alto, warm, tender, clear"],
+["Young male tenor","young male tenor, bright, earnest"],
+["Young female soprano","young female soprano, light, clear, sweet"],
+["Male and female duet","male and female duet, warm harmonies"],
+["Church choir","mixed church choir, full harmonies, congregational"],
+["Children choir","children choir, innocent, bright unison"],
+["Spoken word, no singing","spoken word, calm narrator, no singing, soft music bed"]];
+function loadVoices(){var list=VOICES.slice();try{var my=JSON.parse(localStorage.getItem("lpmACEvoices")||"[]");my.forEach(function(v){list.push(["My voice: "+v.slice(0,30),v])})}catch(e){}
+ var sel=$("voice");sel.innerHTML="";list.forEach(function(v,i){var o=document.createElement("option");o.value=v[1];o.textContent=v[0];sel.appendChild(o)});
+ var last="";try{last=localStorage.getItem("lpmACEvoice")||""}catch(e){}
+ for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===last){sel.selectedIndex=i}
+ $("voicetxt").value=sel.value}
+$("voice").addEventListener("change",function(){$("voicetxt").value=$("voice").value;try{localStorage.setItem("lpmACEvoice",$("voice").value)}catch(e){}refresh()});
+$("voicetxt").addEventListener("input",function(){refresh()});
+$("vsave").onclick=function(){var t=$("voicetxt").value.trim();if(!t)return;try{var my=JSON.parse(localStorage.getItem("lpmACEvoices")||"[]");if(my.indexOf(t)<0)my.push(t);localStorage.setItem("lpmACEvoices",JSON.stringify(my));localStorage.setItem("lpmACEvoice",t)}catch(e){}loadVoices();$("msg").textContent="Saved to your voices."};
+$("sbm").onclick=function(){try{localStorage.setItem("lpmACEsong",JSON.stringify({name:$("name").value,lyrics:$("lyrics").value,style:fullStyle()}))}catch(e){}location.href="../sbm/?v=1"};
+function fullStyle(){var v=$("voicetxt").value.trim(),st=$("style").value.trim();return v?st+", "+v:st}
+
+function build(){return $("lyrics").value.trim()+"\n\n\n\n\n\n"+fullStyle()+"\n\n\n\n\n\n"+$("name").value.trim()}
 function refresh(){$("all").value=build()}
+loadVoices();
 ["lyrics","style","name"].forEach(function(i){$(i).addEventListener("input",refresh)});refresh();
 $("cp").onclick=function(){var b=$("cp");
  function ok(){b.classList.add("done");b.textContent="COPIED. NOW OPEN THE SONG SITE";$("msg").textContent=""}

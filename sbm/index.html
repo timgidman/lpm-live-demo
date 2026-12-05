@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.search.indexOf("v=1")<0&&location.search.indexOf("print")<0){location.replace(location.pathname+"?v=1")}</script>
+<title>LPM-SBM Song Book Maker v1</title>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.4 Arial,Helvetica,sans-serif;padding:16px 16px 40px}
+h1{font-size:26px;margin:0}.v{color:var(--mut);font-size:16px;margin-bottom:12px}
+.box{border:2px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
+.n{font-weight:bold;font-size:22px;margin-bottom:6px}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+textarea,input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:150px}
+button{display:block;width:100%;font:bold 21px Arial,sans-serif;padding:16px 6px;margin-top:10px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:var(--bg)}
+button.alt{background:var(--bg);color:var(--acc)}
+small{color:var(--mut);font-size:16px}
+#sheetWrap{display:none}
+.page{background:#fff;color:#000;font-family:Georgia,"Times New Roman",serif;border:2px solid var(--line);padding:28px 26px;margin:14px 0}
+.page h2{text-align:center;font-size:30px;margin:0 0 4px}
+.page .sub{text-align:center;font-size:16px;color:#333;margin-bottom:18px;font-style:italic}
+.sec{display:flex;gap:12px;margin:0 0 16px}
+.num{font-weight:bold;font-size:24px;min-width:28px}
+.chorus .body{margin-left:24px;font-style:italic}
+.chorus .num{font-size:16px;font-style:normal;min-width:70px}
+.ln{font-size:24px;line-height:1.5;white-space:pre-wrap}
+.cl{position:relative;font-size:24px;line-height:2.4;white-space:pre-wrap}
+.ch{position:absolute;top:-1.15em;font:bold 16px Arial,sans-serif;color:#7a1f1f}
+.foot{text-align:center;font-size:14px;color:#333;margin-top:20px;border-top:1px solid #888;padding-top:8px}
+@media print{
+ body{padding:0;background:#fff}
+ .noprint{display:none!important}
+ #sheetWrap{display:block!important}
+ .page{border:none;margin:0;padding:0.5in;page-break-after:always;min-height:9.5in}
+ .page:last-child{page-break-after:auto}
+}
+</style></head><body>
+<div class="noprint">
+<h1>LPM-SBM</h1><div class="v">Song Book Maker &middot; Version 1</div>
+
+<div class="box"><div class="n">Song</div>
+<label for="title">Song name</label><input type="text" id="title">
+<label for="lyrics">Lyrics</label><textarea id="lyrics"></textarea>
+<small>Blank line between verses. A verse that repeats is shown once as the chorus. To show chords, type them in brackets before the word, like [G]Amazing [C]grace.</small>
+<label for="ref">Scripture or note (optional)</label><input type="text" id="ref" placeholder="Example: Romans 8:28">
+<button id="mk">MAKE SONG BOOK PAGE</button></div>
+
+<div id="sheetWrap2" style="display:none" class="box"><div class="n">Page is ready</div>
+<button id="pr">PRINT OR SAVE AS PDF</button>
+<button class="alt" id="add">ADD THIS SONG TO MY SONG BOOK</button>
+<button class="alt" id="book">PRINT MY WHOLE SONG BOOK (<span id="cnt">0</span>)</button>
+<button class="alt" id="clr">EMPTY MY SONG BOOK</button>
+<small id="msg"></small></div>
+</div>
+<div id="sheetWrap"></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function getBook(){try{return JSON.parse(localStorage.getItem("lpmSBMbook")||"[]")}catch(e){return[]}}
+function setBook(b){try{localStorage.setItem("lpmSBMbook",JSON.stringify(b))}catch(e){}$("cnt").textContent=b.length}
+function parse(txt){
+ var blocks=txt.replace(/\r/g,"").split(/\n\s*\n+/).map(function(b){return b.trim()}).filter(Boolean),secs=[],seen={},v=0;
+ blocks.forEach(function(b){
+  var lines=b.split("\n"),label=null,m=lines[0].match(/^\[?\s*(verse|chorus|bridge|refrain|intro|outro)\s*\d*\s*\]?:?$/i);
+  if(m){label=m[1].toLowerCase();lines.shift()}
+  var body=lines.join("\n"),key=body.toLowerCase().replace(/\[[^\]]*\]/g,"").replace(/\s+/g," ").trim();
+  if(!key)return;
+  if(label==="chorus"||label==="refrain"){if(!seen[key]){seen[key]=1;secs.push({t:"c",b:body})}}
+  else if(seen[key]){/* repeated block already shown */}
+  else{var rep=blocks.filter(function(x){return x.toLowerCase().replace(/\[[^\]]*\]/g,"").replace(/\s+/g," ").trim()===key||x.toLowerCase().replace(/^\[[^\]]*\]\s*/,"").replace(/\[[^\]]*\]/g,"").replace(/\s+/g," ").trim()===key}).length;
+   seen[key]=1;if(rep>1&&!label){secs.push({t:"c",b:body})}else{v++;secs.push({t:"v",n:v,b:body})}}
+ });return secs}
+function renderLine(l){
+ if(l.indexOf("[")<0)return '<div class="ln">'+esc(l)+'</div>';
+ var out="",re=/\[([^\]]+)\]/g,last=0,m,html="";
+ var parts=l.split(/(\[[^\]]+\])/);var pending=null;
+ parts.forEach(function(p){var c=p.match(/^\[([^\]]+)\]$/);if(c){html+='<span style="position:relative;display:inline-block"><span class="ch">'+esc(c[1])+'</span>&#8203;</span>'}else html+=esc(p)});
+ return '<div class="cl">'+html+'</div>'}
+function pageHTML(s){
+ var secs=parse(s.lyrics),h='<div class="page"><h2>'+esc(s.title||"Untitled")+'</h2><div class="sub">'+(s.ref?esc(s.ref):"&nbsp;")+'</div>';
+ secs.forEach(function(x){
+  var body=x.b.split("\n").map(renderLine).join("");
+  h+=x.t==="c"?'<div class="sec chorus"><div class="num">Chorus</div><div class="body">'+body+'</div></div>':'<div class="sec"><div class="num">'+x.n+'</div><div class="body">'+body+'</div></div>'});
+ h+='<div class="foot">Living Pages Ministry<br>Timothy Gidman, Contributor</div></div>';return h}
+function cur(){return {title:$("title").value.trim(),lyrics:$("lyrics").value,ref:$("ref").value.trim()}}
+function show(arr){$("sheetWrap").innerHTML=arr.map(pageHTML).join("")}
+$("mk").onclick=function(){var s=cur();if(!s.lyrics.trim()){$("msg").textContent="Add the lyrics first.";return}
+ show([s]);$("sheetWrap").style.display="block";$("sheetWrap2").style.display="block";
+ $("sheetWrap").className="";document.getElementById("sheetWrap2").scrollIntoView();
+ // preview below the buttons on screen
+ var pv=document.getElementById("pv");if(!pv){pv=document.createElement("div");pv.id="pv";pv.className="noprint";$("sheetWrap2").parentNode.insertBefore(pv,$("sheetWrap"))}
+ pv.innerHTML=pageHTML(s);$("sheetWrap").style.display="none"};
+$("pr").onclick=function(){show([cur()]);$("sheetWrap").style.display="block";window.print();setTimeout(function(){$("sheetWrap").style.display="none"},500)};
+$("add").onclick=function(){var s=cur(),b=getBook().filter(function(x){return x.title!==s.title});b.push(s);setBook(b);$("msg").textContent="Added. Your song book has "+b.length+" song(s)."};
+$("book").onclick=function(){var b=getBook();if(!b.length){$("msg").textContent="Your song book is empty. Add a song first.";return}show(b);$("sheetWrap").style.display="block";window.print();setTimeout(function(){$("sheetWrap").style.display="none"},500)};
+$("clr").onclick=function(){setBook([]);$("msg").textContent="Song book emptied."};
+(function(){setBook(getBook());try{var d=JSON.parse(localStorage.getItem("lpmACEsong")||"null");if(d){$("title").value=d.name||"";$("lyrics").value=d.lyrics||"";if(d.lyrics)$("mk").click()}}catch(e){}})();
+</script>
+</body></html>
