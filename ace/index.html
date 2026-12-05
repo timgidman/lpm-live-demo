@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACE Song Generator v1</title>
+<title>ACE Song Generator v2</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e;--bad:#a00}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c;--bad:#ff8a8a}}
@@ -21,12 +21,17 @@ input[type=file]{width:100%;font:17px Arial,sans-serif;margin-top:6px}
 a{color:var(--acc);font-weight:bold}
 iframe{width:100%;height:560px;border:2px solid var(--line);border-radius:8px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px 28px;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.bar .go{grid-column:1/-1;background:var(--acc);color:var(--bg)}
+.go2{width:100%;font-size:28px;padding:22px 6px;background:var(--acc);color:var(--bg);border-radius:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <h1>ACE</h1>
-<div class="v">Song Generator &middot; Version 1</div>
+<div class="v">Song Generator &middot; Version 2</div>
 
+<div class="card" style="border-color:var(--acc)"><b>Make a song in 3 taps. Nothing to type.</b>
+<p style="margin:8px 0">1. Tap the big blue button below.<br>2. Wait. It says what is happening. It can take a few minutes. Keep this page open.<br>3. When it says <b>Song ready</b>, tap <b>Play new song</b>.</p>
+<button class="go2" id="go2">CREATE SONG</button>
+<div id="msg" style="margin-top:12px"></div></div>
+<details><summary style="font-weight:bold;padding:10px 0">Song details (already filled in - tap to see or change)</summary>
 <label for="name">Song name</label>
 <input type="text" id="name" value="God Walks Beside Us">
 <label for="beat">Beat / BPM</label>
@@ -75,7 +80,7 @@ for all of our days.</textarea>
 <button data-c="style">Copy Style</button>
 <button data-c="name">Copy Name</button>
 </div>
-<div id="msg"></div>
+</details>
 
 <div class="card"><b>A &mdash; Original song (already made)</b>
 <input type="file" id="fa" accept="audio/*"><div class="fn" id="na">God Walks Beside Us (loaded)</div></div>
@@ -85,22 +90,17 @@ for all of our days.</textarea>
 <div id="now" style="font-size:22px;font-weight:bold;text-align:center">Playing: none</div>
 <audio id="ea" preload="auto"></audio><audio id="eb" preload="auto" controls style="width:100%;margin-top:8px"></audio>
 
-<div class="card">
-<b>If Create Song does not finish, use the engine here:</b>
-<p><a href="https://huggingface.co/spaces/MBLF/ACE-Step-1.5" target="_blank" rel="noopener">Open the song engine</a></p>
-<iframe src="https://mblf-ace-step-1-5.hf.space" title="Song engine" loading="lazy"></iframe>
-</div>
+<div class="card" id="fb" style="display:none"><b>The maker did not finish on its own.</b><p>Tap this link, then paste what you copied:</p><p><a href="https://mblf-ace-step-1-5.hf.space" target="_blank" rel="noopener">Open the song engine</a></p><p>Tap Copy Style, paste it in the engine style box. Tap Copy Lyrics, paste it in the lyrics box. Tap Generate.</p></div>
 
 <div class="bar">
-<button class="go" id="go">Create Song</button>
-<button id="pa">Play A</button><button id="pb">Play B</button><button id="sw">Switch A/B</button>
+<button id="pa">Play original</button><button id="pb">Play new song</button><button id="sw">Switch</button>
 </div>
 
 <script type="module">
 var $=function(i){return document.getElementById(i)};
 var ea=$("ea"),eb=$("eb"),cur=null;ea.src="../music/album/01.mp3";
 function say(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
-function show(){$("now").textContent="Playing: "+(cur===ea?"A (Original)":cur===eb?"B (New engine)":"none")}
+function show(){$("now").textContent="Playing: "+(cur===ea?"Original":cur===eb?"New song":"none")}
 document.querySelectorAll("[data-c]").forEach(function(b){b.addEventListener("click",function(){
  var k=b.getAttribute("data-c");
  try{navigator.clipboard.writeText(k==="style"?cap():$(k).value).then(function(){say("Copied "+k,"ok")},function(){say("Press and hold to copy","bad")})}catch(e){say("Press and hold to copy","bad")}})});
@@ -126,7 +126,7 @@ function findAudio(x){
 
 function cap(){return [$("style").value,$("inst").value,($("beat").value?$("beat").value+" bpm":"")].filter(Boolean).join(", ")}
 var busy=false;
-$("go").onclick=async function(){
+$("go2").onclick=async function(){
  if(busy)return;busy=true;
  try{
   say("Connecting to the song engine...");
@@ -154,9 +154,9 @@ $("go").onclick=async function(){
   var url=findAudio(res&&res.data);
   if(!url)throw new Error("no-audio");
   eb.src=url;$("nb").textContent="Made by the engine for: "+$("name").value;
-  say("Song ready. Tap Play B.","ok");
+  say("Song ready. Tap Play new song at the bottom.","ok");
  }catch(e){
-  console.log(e);say("Create did not finish on its own ("+(e&&e.message?String(e.message).slice(0,60):"error")+"). Use the engine below: tap Copy Style, paste it there, tap Copy Lyrics, paste it there, tap Generate.","bad");
+  console.log(e);$("fb").style.display="block";say("Create did not finish on its own ("+(e&&e.message?String(e.message).slice(0,60):"error")+"). Steps are at the bottom of the page.","bad");
  }
  busy=false};
 </script>
