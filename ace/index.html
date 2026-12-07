@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(location.search.indexOf("v=9")<0){location.replace(location.pathname+"?v=9")}</script>
-<title>ACE Song Generator v9</title>
+<script>if(location.search.indexOf("v=10")<0){location.replace(location.pathname+"?v=10")}</script>
+<title>ACE Song Generator v10</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c}}
@@ -18,7 +18,15 @@ button,a.b{display:block;width:100%;text-align:center;text-decoration:none;font:
 .done{background:var(--ok)!important;border-color:var(--ok)!important}
 small{color:var(--mut);font-size:16px}label{display:block;font-weight:bold;margin:12px 0 4px}
 </style></head><body>
-<h1>ACE</h1><div class="v">Song Generator &middot; Version 9</div>
+<h1>ACE</h1><div class="v">Song Generator &middot; Version 10</div>
+
+<div class="box"><div class="n">Series (one theme, many songs)</div>
+<label for="theme">Series theme</label><input type="text" id="theme" placeholder="Example: Walking With God">
+<textarea id="spaste" placeholder="Paste the whole series here (lyrics, *****, style, *****, song name, NEXT)"></textarea>
+<button id="sload">LOAD SERIES</button>
+<div id="slist"></div>
+<button class="alt2" id="sbook" style="display:none">ADD ALL TO SONG BOOK (LPM-SBM)</button>
+<small>Tap a song to load it above. Make it on the song site. Tap the next one. When done, one tap sends every song to the Song Book Maker.</small></div>
 
 <div class="box"><div class="n">Pick the voice</div>
 <select id="voice" style="width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"></select>
@@ -97,7 +105,7 @@ function loadVoices(){var list=VOICES.slice();try{var my=JSON.parse(localStorage
 $("voice").addEventListener("change",function(){$("voicetxt").value=$("voice").value;try{localStorage.setItem("lpmACEvoice",$("voice").value)}catch(e){}refresh()});
 $("voicetxt").addEventListener("input",function(){refresh()});
 $("vsave").onclick=function(){var t=$("voicetxt").value.trim();if(!t)return;try{var my=JSON.parse(localStorage.getItem("lpmACEvoices")||"[]");if(my.indexOf(t)<0)my.push(t);localStorage.setItem("lpmACEvoices",JSON.stringify(my));localStorage.setItem("lpmACEvoice",t)}catch(e){}loadVoices();$("msg").textContent="Saved to your voices."};
-$("sbm").onclick=function(){try{localStorage.setItem("lpmACEsong",JSON.stringify({name:$("name").value,lyrics:$("lyrics").value,style:fullStyle()}))}catch(e){}location.href="../sbm/?v=1"};
+$("sbm").onclick=function(){try{localStorage.setItem("lpmACEsong",JSON.stringify({name:$("name").value,lyrics:$("lyrics").value,style:fullStyle()}))}catch(e){}location.href="../sbm/?v=2"};
 function fullStyle(){var v=$("voicetxt").value.trim(),st=$("style").value.trim();return v?st+", "+v:st}
 
 function build(){return $("lyrics").value.trim()+"\n\n\n\n\n\n"+fullStyle()+"\n\n\n\n\n\n"+$("name").value.trim()}
@@ -108,5 +116,15 @@ $("cp").onclick=function(){var b=$("cp");
  function ok(){b.classList.add("done");b.textContent="COPIED. NOW OPEN THE SONG SITE";$("msg").textContent=""}
  function fail(){$("all").removeAttribute("readonly");$("all").focus();$("all").select();$("msg").textContent="Press and hold the text, then tap Copy."}
  try{navigator.clipboard.writeText($("all").value).then(ok,fail)}catch(e){fail()}};
+
+var SER=null;
+function parseSeries(t){return t.replace(/\r/g,"").split(/\n\s*NEXT\s*(?:\n|$)/i).map(function(b){var p=b.trim().split(/\n\s*\*{3,}\s*\n/);if(p.length<3)return null;return {lyrics:p[0].trim(),style:p[1].trim(),name:p.slice(2).join(" ").trim()}}).filter(Boolean)}
+function drawSeries(){var L=$("slist");L.innerHTML="";if(!SER||!SER.songs.length){$("sbook").style.display="none";return}
+ SER.songs.forEach(function(s,i){var b=document.createElement("button");b.className="alt2";b.style.fontSize="18px";b.textContent=(i+1)+". "+s.name+(SER.done&&SER.done[i]?"  (done)":"");b.onclick=function(){$("name").value=s.name;$("style").value=s.style;$("lyrics").value=s.lyrics;SER.cur=i;SER.done=SER.done||{};SER.done[i]=1;try{localStorage.setItem("lpmACEseries",JSON.stringify(SER))}catch(e){}refresh();drawSeries();$("msg").textContent="Loaded song "+(i+1)+" of "+SER.songs.length+". Tap COPY ALL below.";$("cp").scrollIntoView()};L.appendChild(b)});
+ $("sbook").style.display="block";$("sbook").textContent="ADD ALL "+SER.songs.length+" TO SONG BOOK (LPM-SBM)"}
+$("sload").onclick=function(){var s=parseSeries($("spaste").value);if(!s.length){$("msg").textContent="No songs found. Each song needs lyrics, *****, style, *****, name, then NEXT.";return}
+ SER={theme:$("theme").value.trim(),songs:s,done:{}};try{localStorage.setItem("lpmACEseries",JSON.stringify(SER))}catch(e){}drawSeries();$("msg").textContent=s.length+" songs loaded."};
+$("sbook").onclick=function(){if(!SER)return;try{localStorage.setItem("lpmSBMbook",JSON.stringify(SER.songs.map(function(s){return {title:s.name,lyrics:s.lyrics,ref:""}})));localStorage.setItem("lpmSBMtheme",SER.theme||"")}catch(e){}location.href="../sbm/?v=2&series=1"};
+(function(){try{var d=JSON.parse(localStorage.getItem("lpmACEseries")||"null");if(d&&d.songs){SER=d;$("theme").value=d.theme||"";drawSeries()}}catch(e){}})();
 </script>
 </body></html>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(location.search.indexOf("v=1")<0&&location.search.indexOf("print")<0){location.replace(location.pathname+"?v=1")}</script>
-<title>LPM-SBM Song Book Maker v1</title>
+<script>if(location.search.indexOf("v=2")<0&&location.search.indexOf("print")<0){location.replace(location.pathname+"?v=2")}</script>
+<title>LPM-SBM Song Book Maker v2</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#999;--acc:#1a4fa0;--ok:#1b6e2e}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#fff;--mut:#bbb;--line:#777;--acc:#7fb0ff;--ok:#6fdc8c}}
@@ -38,7 +38,7 @@ small{color:var(--mut);font-size:16px}
 }
 </style></head><body>
 <div class="noprint">
-<h1>LPM-SBM</h1><div class="v">Song Book Maker &middot; Version 1</div>
+<h1>LPM-SBM</h1><div class="v">Song Book Maker &middot; Version 2</div>
 
 <div class="box"><div class="n">Song</div>
 <label for="title">Song name</label><input type="text" id="title">
@@ -85,7 +85,9 @@ function pageHTML(s){
   h+=x.t==="c"?'<div class="sec chorus"><div class="num">Chorus</div><div class="body">'+body+'</div></div>':'<div class="sec"><div class="num">'+x.n+'</div><div class="body">'+body+'</div></div>'});
  h+='<div class="foot">Living Pages Ministry<br>Timothy Gidman, Contributor</div></div>';return h}
 function cur(){return {title:$("title").value.trim(),lyrics:$("lyrics").value,ref:$("ref").value.trim()}}
-function show(arr){$("sheetWrap").innerHTML=arr.map(pageHTML).join("")}
+function theme(){try{return localStorage.getItem("lpmSBMtheme")||""}catch(e){return""}}
+function cover(b){var t=theme();if(!t||b.length<2)return"";return '<div class="page"><h2>'+esc(t)+'</h2><div class="sub">A Living Pages Ministry Song Book</div><div style="font-size:24px;line-height:1.7;margin-top:24px">'+b.map(function(x,i){return (i+1)+". "+esc(x.title)}).join("<br>")+'</div><div class="foot">Living Pages Ministry<br>Timothy Gidman, Contributor</div></div>'}
+function show(arr){$("sheetWrap").innerHTML=(arr.length>1?cover(arr):"")+arr.map(pageHTML).join("")}
 $("mk").onclick=function(){var s=cur();if(!s.lyrics.trim()){$("msg").textContent="Add the lyrics first.";return}
  show([s]);$("sheetWrap").style.display="block";$("sheetWrap2").style.display="block";
  $("sheetWrap").className="";document.getElementById("sheetWrap2").scrollIntoView();
@@ -95,7 +97,7 @@ $("mk").onclick=function(){var s=cur();if(!s.lyrics.trim()){$("msg").textContent
 $("pr").onclick=function(){show([cur()]);$("sheetWrap").style.display="block";window.print();setTimeout(function(){$("sheetWrap").style.display="none"},500)};
 $("add").onclick=function(){var s=cur(),b=getBook().filter(function(x){return x.title!==s.title});b.push(s);setBook(b);$("msg").textContent="Added. Your song book has "+b.length+" song(s)."};
 $("book").onclick=function(){var b=getBook();if(!b.length){$("msg").textContent="Your song book is empty. Add a song first.";return}show(b);$("sheetWrap").style.display="block";window.print();setTimeout(function(){$("sheetWrap").style.display="none"},500)};
-$("clr").onclick=function(){setBook([]);$("msg").textContent="Song book emptied."};
-(function(){setBook(getBook());try{var d=JSON.parse(localStorage.getItem("lpmACEsong")||"null");if(d){$("title").value=d.name||"";$("lyrics").value=d.lyrics||"";if(d.lyrics)$("mk").click()}}catch(e){}})();
+$("clr").onclick=function(){try{localStorage.removeItem("lpmSBMtheme")}catch(e){}setBook([]);$("msg").textContent="Song book emptied."};
+(function(){setBook(getBook());if(location.search.indexOf("series=1")>=0){$("msg").textContent="Your series book is ready: "+getBook().length+" songs. Tap PRINT MY WHOLE SONG BOOK.";$("sheetWrap2").style.display="block"}try{var d=JSON.parse(localStorage.getItem("lpmACEsong")||"null");if(d&&location.search.indexOf("series=1")<0){$("title").value=d.name||"";$("lyrics").value=d.lyrics||"";if(d.lyrics)$("mk").click()}}catch(e){}})();
 </script>
 </body></html>
