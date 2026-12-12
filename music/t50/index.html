@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top 50 Bible Topics Jukebox v1</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top 50 Bible Topics Jukebox v2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:700 20px/1.3 Arial,Helvetica,sans-serif;padding-bottom:110px}
 header{background:#000;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}h1{margin:0;font-size:23px}.sub{font-weight:400;font-size:15px;margin-top:3px}
@@ -21,7 +21,7 @@ header{background:#000;color:#fff;padding:12px 14px;position:sticky;top:0;z-inde
 #pp{right:14px;background:#ffd400;color:#000}
 #ly{left:14px;background:#1b6ea8;color:#fff;border-color:#fff}
 </style></head><body>
-<header><span class="ver">v1</span><h1>Top 50 Bible Topics</h1><div class="sub">Living Pages Ministry &middot; tap a song to play</div></header>
+<header><span class="ver">v2</span><h1>Top 50 Bible Topics</h1><div class="sub">Living Pages Ministry &middot; tap a song to play</div></header>
 <div id="list"></div>
 <button class="fl" id="ly" type="button">Lyrics ON</button>
 <button class="fl" id="pp" type="button">&#10074;&#10074; PAUSE</button>
@@ -60,5 +60,6 @@ a.onended=function(){var nx=cur+1;while(nx<=50&&!SRC[nx])nx++;if(nx<=50)play(nx)
 pp.onclick=function(){if(!cur){var f=Object.keys(SRC)[0];play(+f);return}a.paused?a.play():a.pause()};
 ly.onclick=function(){lyOn=!lyOn;ly.innerHTML='Lyrics '+(lyOn?'ON':'OFF');var b=document.getElementById('box');if(b)b.className=lyOn?'':'off'};
 pp.innerHTML='&#9654; PLAY';
+var q=+new URLSearchParams(location.search).get('s');if(q&&SRC[q])setTimeout(function(){play(q)},400);
 })();
 </script></body></html>
