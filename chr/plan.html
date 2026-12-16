@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LPM-CHR Group Lesson Plan v3</title><style>*{box-sizing:border-box}body{margin:0;background:#2a1608;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#000}
+.c{max-width:520px;margin:0 auto;padding:14px 12px 40px}.card{background:#fff3c4;border:4px solid #d4a017;border-radius:14px;padding:16px;position:relative}
+h1{font-size:26px;margin:100px 0 4px}h2{font-size:21px;margin:18px 0 4px;color:#3A1800}p{margin:6px 0;line-height:1.5}
+.tp{background:#fff;border:3px solid #000;border-radius:10px;padding:10px;margin:10px 0}.tp h3{margin:0 0 4px;font-size:21px}
+.v{display:block;margin:8px 0;padding:12px;background:#fff;border:3px solid #000;border-radius:10px;color:#0030a0;text-decoration:none}
+.btn{display:inline-block;margin:10px 8px 0 0;padding:10px 16px;border:3px solid #000;border-radius:12px;text-decoration:none;color:#000;background:#f28c28}
+.badge{background:#1e8a2e;color:#fff;border-radius:16px}
+.tab{position:absolute;top:10px;right:10px;width:58px;height:48px;display:flex;align-items:center;justify-content:center;background:#1c0f06;border:none;border-radius:10px 10px 4px 4px;text-decoration:none}
+.gl{position:absolute;top:64px;right:10px;background:#1a8f1a;color:#fff;border:2px solid #000;border-radius:8px;padding:4px 10px;font-size:18px;font-weight:700;text-decoration:none}
+.gb{background:#1a8f1a;color:#fff}
+audio{width:100%;margin:8px 0}.sig{margin-top:22px;text-align:center;color:#f5deb3}.sig i{display:block;margin:4px 0}.ver{text-align:center;color:#f5deb3;margin-bottom:6px}
+@media print{body{background:#fff}.tab,.btn{display:none}.card{border:1px solid #000}}</style></head><body><div class="c"><div class="ver">LPM-CHR Group Lesson Plan v3</div><div class="card" id="c"></div><div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div></div>
+<script src="jspdf.min.js"></script><script src="pdf.js"></script><script>var D=[{"t": "The Gifts Jesus Gave", "src": "../music/christmas/01.mp3", "T": [{"topic": "Jesus is God's greatest gift", "lesson": "The best gift was not wrapped in ribbon. God sent His Son, laid in a manger, just as Isaiah told.", "refs": ["Isaiah 9:6", "Luke 2:11", "John 3:16"], "q": "How can you thank God for His greatest gift today?"}, {"topic": "Every good gift comes from above", "lesson": "Every good and perfect present comes from God. His gifts include forgiveness, a robe of righteousness and eternal life.", "refs": ["James 1:17", "Romans 6:23", "Ephesians 2:8-9"], "q": "Which of His gifts are you counting this week?"}, {"topic": "Peace and joy He leaves with us", "lesson": "The angel brought good tidings of great joy, and Jesus leaves us a peace the world cannot give.", "refs": ["Luke 2:10-11", "John 14:27", "Philippians 4:7"], "q": "Who needs to hear about His peace and joy from you?"}]}],F2="https://form.jotform.com/263354336021045",DEC="https://form.jotform.com/263295996528073";var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=0))n=0;var d=D[n]||D[0];
+function lpmSave(){try{var f=String(d.t||"lesson").replace(/[^A-Za-z0-9]+/g,"-");lpmPlanPdf(d).save("LPM-CHR-Lesson-Plan-"+f+".pdf")}catch(x){window.print()}return false}
+function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var T=d.T,nm=T.map(function(t){return t.topic.toLowerCase()});
+var h='<h1>Group Lesson Plan</h1><p>Song: '+e(d.t)+'</p><p>Time: about 45 minutes. Group size: any.</p><p>Topics: '+e(T[0].topic)+', '+e(T[1].topic)+', '+e(T[2].topic)+'.</p>';
+h+='<h2>1. Opening prayer (2 min)</h2><p>Leader prays: "Father, thank You for bringing us together. Open our hearts and minds to hear You through this song and Your Word. Help us to listen, to share honestly and to follow You. In Jesus name, amen."</p>';
+h+='<h2>2. Play the song (4 min)</h2><p>Listen quietly. Ask the group to notice one word or line that stands out.</p><audio controls preload="none" src="'+e(d.src)+'"></audio>';
+h+='<h2>3. Read together (5 min)</h2>';
+T.forEach(function(t){h+='<p>'+e(t.topic)+'</p>';t.refs.slice(0,1).forEach(function(r){h+='<a class="v" target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(r)+'&version=KJV">'+e(r)+'</a>'})});
+h+='<h2>4. Discussion: 3 questions (20 min)</h2>';
+T.forEach(function(t,k){h+='<div class="tp"><h3>'+['Consider','Reflect','Next Step'][k]+'</h3><p>'+e(t.topic)+': '+e(t.q)+'</p></div>'});
+h+='<h2>5. Next steps (8 min)</h2><p>Ask each person: "What is one step you will take this week because of what we heard?" Let each person say it aloud, or share it with one other person. Write it down.</p>';
+h+='<h2>6. Closing prayer (3 min)</h2><p>Leader prays: "Lord, thank You for Your Word and for this time together. Help each of us take the step we shared. Keep us close to You and to one another this week. In Jesus name, amen."</p>';
+h+='<h2>7. Follow-up</h2><p>Within one week, the leader checks in with each person about their step. At the next meeting, begin by sharing how it went. Please send us your feedback.</p>';
+h+='<a class="btn badge" href="'+F2+'">Feedback, Donate for lesson plan, or request a topic</a>';
+h+='<p>If someone made a decision to follow Jesus, please let us know.</p><a class="btn" href="'+DEC+'">I Made a Decision</a>';
+h+='<br><a class="btn" href="lesson.html?n='+n+'">Back to lesson</a><a class="btn" href="index.html">Back to songs</a><a class="btn" href="#" onclick="return lpmSave()">Print PDF</a>';
+document.getElementById('c').innerHTML=h</script></body></html>

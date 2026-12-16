@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><title>LPM-CHR LPM-Christmas v1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2a1608;color:#000;font-family:Georgia,serif;font-size:18px;font-weight:700}
+.wrap{max-width:520px;margin:0 auto;padding:12px 12px 40px}.ver{text-align:center;color:#f5deb3;margin:6px 0}
+.juke{background:linear-gradient(#8b4a1c,#5a2c0e);border:4px solid #d4a017;border-radius:150px 150px 18px 18px;padding:26px 12px 18px;box-shadow:0 0 30px #000}
+.arch{background:#fff3c4;border:3px solid #000;border-radius:120px 120px 10px 10px;text-align:center;padding:16px 8px;margin-bottom:14px}
+.arch h1{margin:0;font-size:28px}.arch p{margin:4px 0 0;color:#3A1800}
+h2{color:#f5deb3;font-size:20px;margin:10px 0 4px}
+.row{display:flex;gap:6px;margin:8px 0;align-items:stretch}
+.song{flex:1;padding:12px;border:3px solid #000;border-radius:10px;background:#f6d9a8;color:#000;font-size:18px;font-weight:700;text-align:left;cursor:pointer;font-family:inherit}
+.row.on .song{background:#f28c28}
+.bib{flex:0 0 58px;display:flex;align-items:center;justify-content:center;background:#1c0f06;border:3px solid #FFD700;border-radius:10px 10px 4px 4px;text-decoration:none}
+.pw{display:block;margin:-2px 0 0}.pw .bc{margin:22px 0 -2px;text-align:left}.pw .badge{display:inline-block;margin:0;padding:8px 18px}.pw .panel{margin:0 0 0 22%;width:76%;background:#1c0f06;border:3px solid #d4a017;border-radius:10px;padding:8px}
+.panel audio{width:100%;height:40px}.stagewrap{position:relative;margin-bottom:6px}.stage{width:100%;display:block;border:2px solid #000;border-radius:8px;background:#000}.qrlink{position:absolute;left:78.906%;top:61.11%;width:17.97%;height:31.94%;display:block;border-radius:4px}.lt,.ly{display:none!important}
+.badge{display:inline-block;margin:6px 0 0;background:#1e8a2e;color:#fff;border:2px solid #000;border-radius:14px;padding:6px 14px;font-size:17px;font-weight:700;text-decoration:none}
+.lt{display:block;width:100%;margin-top:6px;background:#fff3c4;border:2px solid #000;border-radius:8px;padding:6px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.ly{display:none;max-height:190px;overflow-y:auto;background:#000;border-radius:8px;margin-top:6px;padding:8px;color:#fff;font-size:18px;line-height:1.5}
+.ly.open{display:block}.ly p{margin:3px 0;color:#d8d8d8}.ly p.cur{color:#FFD700;font-weight:700}
+.go{display:block;margin:18px auto 0;width:92%;text-align:center;background:#f28c28;color:#000;border:3px solid #000;border-radius:10px;padding:12px;text-decoration:none}
+.sig{margin-top:22px;text-align:center;color:#f5deb3}.sig i{display:block;margin:4px 0}
+</style></head><body><div class="wrap"><div class="ver">LPM-CHR v1</div>
+<div class="juke"><div class="arch"><h1>LPM-Christmas</h1><p>Christmas gospel music</p></div>
+<h2>Songs - 1</h2><div id="list"></div>
+<a class="go" href="https://form.jotform.com/263354245877063">Feedback, Donate for Ministry, or Request a Topic</a></div><div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div></div>
+<audio id="aud" controls></audio>
+<script src="stage.js"></script>
+<script>
+var SONGS=[{"t": "The Gifts Jesus Gave", "src": "../music/christmas/01.mp3", "ly": "chr01"}],BIB='<svg viewBox="0 0 64 48" width="44" height="34" aria-hidden="true"><path d="M32 8C24 3 12 3 4 7v34c8-4 20-4 28 1 8-5 20-5 28-1V7C52 3 40 3 32 8z" fill="none" stroke="#FFD700" stroke-width="4" stroke-linejoin="round"/><path d="M32 8v34" stroke="#FFD700" stroke-width="4"/><path d="M10 15c6-2 12-1 18 2M10 23c6-2 12-1 18 2M54 15c-6-2-12-1-18 2M54 23c-6-2-12-1-18 2" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',FORM="https://form.jotform.com/263354245877063";
+var a=document.getElementById('aud'),list=document.getElementById('list'),rows=[],cur=-1,panel=null,LY=[],ly,bar;
+SONGS.forEach(function(s,i){var r=document.createElement('div');r.className='row';
+ var b=document.createElement('button');b.className='song';b.textContent=s.t;b.onclick=function(){pick(i)};
+ var l=document.createElement('a');l.className='bib';l.href='lesson.html?n='+i;l.title='Short scripture lesson';l.setAttribute('aria-label','Scripture lesson: '+s.t);l.innerHTML=BIB;
+ r.appendChild(b);r.appendChild(l);list.appendChild(r);rows.push(r)});
+panel=document.createElement('div');panel.className='panel';
+var more=document.createElement('a');more.className='badge';more.textContent='More Info';more.href=FORM;
+var lt=document.createElement('button');lt.className='lt';lt.textContent='Lyrics \u25BC';
+ly=document.createElement('div');ly.className='ly open';
+lt.onclick=function(){var o=ly.classList.toggle('open');lt.textContent=o?'Lyrics \u25BC':'Lyrics \u25B6'};
+panel.appendChild(window.LPMSTAGE);panel.appendChild(a);panel.appendChild(lt);panel.appendChild(ly);
+var pw=document.createElement('div');pw.className='pw';var bc=document.createElement('div');bc.className='bc';bc.appendChild(more);pw.appendChild(panel);pw.appendChild(bc);
+function pick(i){
+ if(cur===i){if(a.paused)a.play();else a.pause();return}
+ if(cur>=0)rows[cur].classList.remove('on');
+ cur=i;rows[i].classList.add('on');rows[i].after(pw);
+ a.src=SONGS[i].src;a.play().catch(function(){});
+ loadLy(SONGS[i].ly);
+ setTimeout(function(){rows[i].scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function loadLy(n){LY=[];ly.innerHTML='';
+ if(!n){ly.innerHTML='<p>Lyrics for this song are coming soon.</p>';return}
+ fetch('../music/lyrics/'+n+'.txt').then(function(r){return r.text()}).then(function(t){
+  t.split('\n').forEach(function(line){var m=line.match(/^\[(\d+):([\d.]+)\]\s*(.*)$/);if(m&&m[3]){var p=document.createElement('p');p.textContent=m[3];ly.appendChild(p);LY.push({t:(+m[1])*60+parseFloat(m[2]),e:p})}});
+  if(!LY.length)ly.innerHTML='<p>Lyrics for this song are coming soon.</p>'}).catch(function(){ly.innerHTML='<p>Lyrics for this song are coming soon.</p>'})}
+a.addEventListener('timeupdate',function(){if(!LY.length)return;var k=-1;for(var j=0;j<LY.length;j++){if(LY[j].t<=a.currentTime+0.3)k=j;else break}
+ LY.forEach(function(x,j){x.e.classList.toggle('cur',j===k)});if(k>=0&&LY[k].e.offsetParent){ly.scrollTop=LY[k].e.offsetTop-ly.offsetTop-60}});
+a.addEventListener('ended',function(){if(cur+1<SONGS.length)pick(cur+1)});
+if('mediaSession' in navigator){
+ var ms=navigator.mediaSession;
+ function go(d){var n=cur+d;if(n>=0&&n<SONGS.length)pick(n)}
+ function meta(){try{ms.metadata=new MediaMetadata({title:SONGS[cur].t,artist:'Living Pages Ministry',album:'LPM-Christmas'})}catch(e){}}
+ a.addEventListener('play',function(){if(cur>=0)meta();ms.playbackState='playing'});
+ a.addEventListener('pause',function(){ms.playbackState='paused'});
+ try{ms.setActionHandler('play',function(){a.play()});ms.setActionHandler('pause',function(){a.pause()});
+ ms.setActionHandler('nexttrack',function(){go(1)});ms.setActionHandler('previoustrack',function(){go(-1)})}catch(e){}}
+</script></body></html>
