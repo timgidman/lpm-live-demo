@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Basic Bible Topics Jukebox v1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:700 20px/1.3 Arial,Helvetica,sans-serif;padding-bottom:110px}
+header{background:#000;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}h1{margin:0;font-size:23px}.sub{font-weight:400;font-size:15px;margin-top:3px}
+.ver{float:right;border:2px solid #fff;border-radius:999px;padding:1px 9px;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:2px solid #ddd;cursor:pointer}
+.n{min-width:34px;font-size:18px;color:#555}.t{flex:1}.g{font-size:14px;font-weight:400;color:#777}
+.row.ok .t{color:#000}.row.ok .pl{background:#ffd400;border:3px solid #000;border-radius:10px;padding:2px 10px;font-size:20px}
+.row.no{cursor:default}.row.no .t{color:#999}.row.no .pl{display:none}
+.row.on{background:#fff6b8}
+.row.on .pl{background:#1b8a3a;color:#fff}
+.pane{display:none;padding:10px 14px 16px;background:#fff6b8;border-bottom:3px solid #000}
+.pane.show{display:block}
+#bar{height:8px;background:#ccc;border-radius:4px;overflow:hidden;margin-bottom:10px}#bar i{display:block;height:100%;width:0;background:#000}
+#box{height:156px;background:#000;border-radius:20px;overflow:hidden;position:relative}
+#box.off{display:none}
+#trk{position:absolute;left:0;right:0;top:0;transition:transform .45s ease}
+.r{height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;white-space:nowrap;color:#8a8a8a;font-weight:700;overflow:hidden}
+.r.on{color:#ffd400;font-weight:900}
+.fl{position:fixed;bottom:34px;z-index:6;border:3px solid #000;border-radius:14px;font:900 20px Arial,sans-serif;padding:10px 16px}
+#pp{right:14px;background:#ffd400;color:#000}
+#ly{left:14px;background:#1b6ea8;color:#fff;border-color:#fff}
+</style></head><body>
+<header><span class="ver">v1</span><h1>Basic Bible Topics</h1><div class="sub">Living Pages Ministry &middot; tap a song to play</div></header>
+<div id="list"></div>
+<button class="fl" id="ly" type="button">Lyrics ON</button>
+<button class="fl" id="pp" type="button">&#10074;&#10074; PAUSE</button>
+<audio id="a" preload="auto"></audio>
+<script>
+(function(){
+var TOP=["LPM-BBT-01 The Bible - God's Word", "LPM-BBT-02 The Authority of Scripture", "LPM-BBT-03 God the Creator", "LPM-BBT-04 The One True God", "LPM-BBT-05 God's Holiness", "LPM-BBT-06 God's Love", "LPM-BBT-07 God's Grace", "LPM-BBT-08 God's Faithfulness", "LPM-BBT-09 Created in God's Image", "LPM-BBT-10 The Entrance of Sin", "LPM-BBT-11 All Have Sinned", "LPM-BBT-12 The Consequences of Sin", "LPM-BBT-13 Our Need for a Savior", "LPM-BBT-14 Jesus Christ - Son of God", "LPM-BBT-15 The Virgin Birth", "LPM-BBT-16 The Sinless Christ", "LPM-BBT-17 Jesus - Lamb of God", "LPM-BBT-18 The Cross of Christ", "LPM-BBT-19 Christ Died for Us", "LPM-BBT-20 The Resurrection", "LPM-BBT-21 Jesus Christ Is Lord", "LPM-BBT-22 God's Gift of Salvation", "LPM-BBT-23 Salvation by Grace", "LPM-BBT-24 Repentance", "LPM-BBT-25 Faith in Christ", "LPM-BBT-26 The New Birth", "LPM-BBT-27 Forgiveness", "LPM-BBT-28 Justification", "LPM-BBT-29 Assurance of Salvation", "LPM-BBT-30 Eternal Life", "LPM-BBT-31 The Holy Spirit", "LPM-BBT-32 Walking in the Spirit", "LPM-BBT-33 Prayer", "LPM-BBT-34 Growing Through God's Word", "LPM-BBT-35 Obedience", "LPM-BBT-36 Christian Love", "LPM-BBT-37 Faith in Daily Life", "LPM-BBT-38 Temptation", "LPM-BBT-39 Trials and Testing", "LPM-BBT-40 Christian Hope", "LPM-BBT-41 The Church - Body of Christ", "LPM-BBT-42 Christian Fellowship", "LPM-BBT-43 Worship", "LPM-BBT-44 Serving God", "LPM-BBT-45 Sharing the Gospel", "LPM-BBT-46 Christian Giving", "LPM-BBT-47 Jesus Is Coming Again", "LPM-BBT-48 Resurrection of Believers", "LPM-BBT-49 Judgment and Accountability", "LPM-BBT-50 Heaven - Forever With God"];
+/* song number -> audio file and timed-lyrics slug (from ../mws/songs.json) */
+var SRC={1: ['01.mp3', ''], '4': ['04.mp3', ''], '5': ['05.mp3', ''], '6': ['06.mp3', ''], '7': ['07.mp3', ''], '8': ['08.mp3', ''], '9': ['09.mp3', ''], '10': ['10.mp3', ''], '11': ['11.mp3', ''], '12': ['12.mp3', ''], '13': ['13.mp3', ''], '14': ['14.mp3', ''], '15': ['15.mp3', ''], '16': ['16.mp3', ''], '17': ['17.mp3', ''], '18': ['18.mp3', ''], '19': ['19.mp3', ''], '20': ['20.mp3', ''], '21': ['21.mp3', ''], '22': ['22.mp3', ''], '23': ['23.mp3', ''], '24': ['24.mp3', ''], '25': ['25.mp3', ''], '26': ['26.mp3', ''], '27': ['27.mp3', ''], '28': ['28.mp3', ''], '29': ['29.mp3', ''], '30': ['30.mp3', ''], '31': ['31.mp3', ''], '32': ['32.mp3', ''], '33': ['33.mp3', ''], '34': ['34.mp3', ''], '35': ['35.mp3', ''], '36': ['36.mp3', ''], '37': ['37.mp3', ''], '38': ['38.mp3', ''], '39': ['39.mp3', ''], '40': ['40.mp3', ''], '41': ['41.mp3', ''], '42': ['42.mp3', ''], '43': ['43.mp3', ''], '44': ['44.mp3', ''], '45': ['45.mp3', ''], '46': ['46.mp3', ''], '47': ['47.mp3', ''], '48': ['48.mp3', ''], '49': ['49.mp3', ''], '50': ['50.mp3', ''], '3': ['https://cdn1.suno.ai/5345ea0b-fffa-4a49-83ec-3881291274f6.mp3', '']};
+var SUNO='https://suno.com/s/ncl2KfMZjZDUGiAS';
+var a=document.getElementById('a'),list=document.getElementById('list'),pp=document.getElementById('pp'),ly=document.getElementById('ly');
+var D={},cur=0,L=[],rows=[],ck=-2,lyOn=true,RH=52;
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var h='';
+TOP.forEach(function(t,i){var n=i+1,ok=!!SRC[n];
+ h+='<div class="row '+(ok?'ok':'no')+'" id="r'+n+'" data-n="'+n+'"><span class="n">'+(n<10?'0':'')+n+'</span><span class="t">'+esc(t)+(ok?'':'<div class="g">audio not loaded yet</div>')+'</span><span class="pl">&#9654;</span></div><div class="pane" id="p'+n+'"></div>'});
+list.innerHTML=h;
+fetch('../mws/songs.json?v='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d}).catch(function(){});
+list.addEventListener('click',function(e){var r=e.target.closest('.row');if(!r||!r.classList.contains('ok'))return;var n=+r.dataset.n;if(n===cur){a.paused?a.play():a.pause();return}play(n)});
+function fit(el){var fs=26;el.style.fontSize=fs+'px';while(el.scrollWidth>el.clientWidth&&fs>13){fs--;el.style.fontSize=fs+'px'}}
+function play(n){
+ if(cur){document.getElementById('r'+cur).classList.remove('on');document.getElementById('p'+cur).className='pane';document.getElementById('p'+cur).innerHTML=''}
+ cur=n;var r=document.getElementById('r'+n);r.classList.add('on');
+ var S=D[SRC[n][1]];L=(S&&S.lines)||[];
+ var p=document.getElementById('p'+n);p.className='pane show';
+ var x='<div id="bar"><i id="f"></i></div><div id="box" class="'+(lyOn?'':'off')+'"><div id="trk">';
+ x+='<div class="r"></div>';L.forEach(function(l){x+='<div class="r">'+esc(l[1])+'</div>'});x+='<div class="r"></div><div class="r"></div></div></div>';if(n===3)x+='<div id="sn" style="margin-top:10px"><a href="'+SUNO+'" target="_blank" style="color:#1b6ea8">Open this song on Suno</a></div>';
+ p.innerHTML=x;rows=document.getElementById('trk').children;for(var i=0;i<rows.length;i++)fit(rows[i]);
+ ck=-9;show(-1);a.src=SRC[n][0];a.play().catch(function(){});
+ setTimeout(function(){r.scrollIntoView({block:'start',behavior:'smooth'})},50);
+}
+function show(k){if(k===ck)return;ck=k;for(var i=0;i<rows.length;i++)rows[i].className='r'+(i===k+1?' on':'');var t=document.getElementById('trk');if(t)t.style.transform='translateY('+(-(k+1)*RH+RH)+'px)'}
+a.ontimeupdate=function(){var f=document.getElementById('f');if(f&&a.duration)f.style.width=(100*a.currentTime/a.duration)+'%';var t=a.currentTime,k=-1;for(var j=0;j<L.length;j++){if(L[j][0]<=t)k=j;else break}show(k)};
+function lab(){pp.innerHTML=a.paused?'&#9654; PLAY':'&#10074;&#10074; PAUSE'}
+a.onplay=a.onpause=lab;
+a.onerror=function(){if(cur===3){var d=document.getElementById('sn');if(d)d.innerHTML='Tap to hear it: <a href="'+SUNO+'" target="_blank" style="color:#1b6ea8">Open this song on Suno</a>'}};
+a.onended=function(){var nx=cur+1;while(nx<=50&&!SRC[nx])nx++;if(nx<=50)play(nx);else lab()};
+pp.onclick=function(){if(!cur){var f=Object.keys(SRC)[0];play(+f);return}a.paused?a.play():a.pause()};
+ly.onclick=function(){lyOn=!lyOn;ly.innerHTML='Lyrics '+(lyOn?'ON':'OFF');var b=document.getElementById('box');if(b)b.className=lyOn?'':'off'};
+pp.innerHTML='&#9654; PLAY';
+var q=+new URLSearchParams(location.search).get('s');if(q&&SRC[q])setTimeout(function(){play(q)},400);
+})();
+</script></body></html>
