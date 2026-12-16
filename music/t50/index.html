@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top 50 Bible Topics Jukebox v2</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top 50 Bible Topics Jukebox v3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:700 20px/1.3 Arial,Helvetica,sans-serif;padding-bottom:110px}
 header{background:#000;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}h1{margin:0;font-size:23px}.sub{font-weight:400;font-size:15px;margin-top:3px}
@@ -21,16 +21,17 @@ header{background:#000;color:#fff;padding:12px 14px;position:sticky;top:0;z-inde
 #pp{right:14px;background:#ffd400;color:#000}
 #ly{left:14px;background:#1b6ea8;color:#fff;border-color:#fff}
 </style></head><body>
-<header><span class="ver">v2</span><h1>Top 50 Bible Topics</h1><div class="sub">Living Pages Ministry &middot; tap a song to play</div></header>
+<header><span class="ver">v3</span><h1>Top 50 Bible Topics</h1><div class="sub">Living Pages Ministry &middot; tap a song to play</div></header>
 <div id="list"></div>
 <button class="fl" id="ly" type="button">Lyrics ON</button>
 <button class="fl" id="pp" type="button">&#10074;&#10074; PAUSE</button>
 <audio id="a" preload="auto"></audio>
 <script>
 (function(){
-var TOP=["God's Character","The Trinity","Creation","Sin and Fall","Salvation","Grace","Faith","Repentance","Forgiveness","Eternal Life","Incarnation","Crucifixion","Resurrection","Atonement","Second Coming","Kingdom of God","Discipleship","Miracles","Love","Prayer","Worship","Obedience","Service","Humility","Patience","Wisdom","Stewardship","Fellowship","Sanctification","Fruit of the Spirit","Spiritual Gifts","Temptation","Persecution","Hope","Joy","Peace","Prophecy","Judgment","End Times","Heaven","Hell","Covenant","Justice","Compassion","Family","Leadership","Money and Wealth","Work","Israel","Church"];
+var TOP=["God's Character","The Trinity","Creation","Sin and Fall","Salvation","Grace","Faith","Repentance","Forgiveness","Eternal Life","Incarnation","Crucifixion","Resurrection","Atonement","Second Coming","Kingdom of God","Discipleship","Miracles","Love","Prayer","Worship","Obedience","Service","Humility","Patience","Wisdom","Stewardship","Fellowship","Sanctification","Fruit of the Spirit","Spiritual Gifts","Temptation","Persecution","Hope","Joy","Peace","Prophecy","Judgment","End Times","Heaven","Hell","Covenant","Justice","Compassion","Family","Leadership","Money and Wealth","Work","Israel","Church","LPM-BBT-03 Bringing the Living Page to Life"];
 /* song number -> audio file and timed-lyrics slug (from ../mws/songs.json) */
-var SRC={1:['../more/09.mp3','gods-character'],2:['../more/10.mp3','three-in-one'],3:['../more/11.mp3','in-the-beginning-creation'],4:['../more/12.mp3','paradise-lost'],5:['../more/13.mp3','song-05-salvation'],6:['../more/14.mp3','salvation-sweet-salvation'],8:['../more/15.mp3','turn-around'],9:['../more/16.mp3','the-debt-is-paid'],10:['../more/17.mp3','forever-with-the-lord'],35:['../more/18.mp3','joy-in-the-morning']};
+var SRC={1:['../more/09.mp3','gods-character'],2:['../more/10.mp3','three-in-one'],3:['../more/11.mp3','in-the-beginning-creation'],4:['../more/12.mp3','paradise-lost'],5:['../more/13.mp3','song-05-salvation'],6:['../more/14.mp3','salvation-sweet-salvation'],8:['../more/15.mp3','turn-around'],9:['../more/16.mp3','the-debt-is-paid'],10:['../more/17.mp3','forever-with-the-lord'],35:['../more/18.mp3','joy-in-the-morning'],51:['https://cdn1.suno.ai/5345ea0b-fffa-4a49-83ec-3881291274f6.mp3','']};
+var SUNO='https://suno.com/s/ncl2KfMZjZDUGiAS';
 var a=document.getElementById('a'),list=document.getElementById('list'),pp=document.getElementById('pp'),ly=document.getElementById('ly');
 var D={},cur=0,L=[],rows=[],ck=-2,lyOn=true,RH=52;
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
@@ -47,7 +48,7 @@ function play(n){
  var S=D[SRC[n][1]];L=(S&&S.lines)||[];
  var p=document.getElementById('p'+n);p.className='pane show';
  var x='<div id="bar"><i id="f"></i></div><div id="box" class="'+(lyOn?'':'off')+'"><div id="trk">';
- x+='<div class="r"></div>';L.forEach(function(l){x+='<div class="r">'+esc(l[1])+'</div>'});x+='<div class="r"></div><div class="r"></div></div></div>';
+ x+='<div class="r"></div>';L.forEach(function(l){x+='<div class="r">'+esc(l[1])+'</div>'});x+='<div class="r"></div><div class="r"></div></div></div>';if(n===51)x+='<div id="sn" style="margin-top:10px"><a href="'+SUNO+'" target="_blank" style="color:#1b6ea8">Open this song on Suno</a></div>';
  p.innerHTML=x;rows=document.getElementById('trk').children;for(var i=0;i<rows.length;i++)fit(rows[i]);
  ck=-9;show(-1);a.src=SRC[n][0];a.play().catch(function(){});
  setTimeout(function(){r.scrollIntoView({block:'start',behavior:'smooth'})},50);
@@ -56,7 +57,8 @@ function show(k){if(k===ck)return;ck=k;for(var i=0;i<rows.length;i++)rows[i].cla
 a.ontimeupdate=function(){var f=document.getElementById('f');if(f&&a.duration)f.style.width=(100*a.currentTime/a.duration)+'%';var t=a.currentTime,k=-1;for(var j=0;j<L.length;j++){if(L[j][0]<=t)k=j;else break}show(k)};
 function lab(){pp.innerHTML=a.paused?'&#9654; PLAY':'&#10074;&#10074; PAUSE'}
 a.onplay=a.onpause=lab;
-a.onended=function(){var nx=cur+1;while(nx<=50&&!SRC[nx])nx++;if(nx<=50)play(nx);else lab()};
+a.onerror=function(){if(cur===51){var d=document.getElementById('sn');if(d)d.innerHTML='Tap to hear it: <a href="'+SUNO+'" target="_blank" style="color:#1b6ea8">Open this song on Suno</a>'}};
+a.onended=function(){var nx=cur+1;while(nx<=51&&!SRC[nx])nx++;if(nx<=51)play(nx);else lab()};
 pp.onclick=function(){if(!cur){var f=Object.keys(SRC)[0];play(+f);return}a.paused?a.play():a.pause()};
 ly.onclick=function(){lyOn=!lyOn;ly.innerHTML='Lyrics '+(lyOn?'ON':'OFF');var b=document.getElementById('box');if(b)b.className=lyOn?'':'off'};
 pp.innerHTML='&#9654; PLAY';
