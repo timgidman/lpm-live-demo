@@ -1,0 +1,4 @@
+Sleigh Ride Squabble - full quality (409 MB) in 5 playable parts.
+Each part plays by itself. To make one file, put all parts in one folder and run:
+ffmpeg -f concat -safe 0 -i list.txt -c copy Sleigh_Ride_Squabble_FULL.mp4
+(list.txt is included.)
