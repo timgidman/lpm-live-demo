@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v16</title>
+<title>LPM-IBA New Beginnings v17</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -110,6 +110,12 @@ a.btn{text-decoration:none;color:inherit}
 #intro .bk{height:min(calc(var(--w)*2.4),56vh)}
 #intro .it{visibility:visible;font:900 28px/1.2 Georgia,serif;color:#140a02;background:linear-gradient(#fdf6e0,#ecd9a8);border:4px double #6b4a17;border-radius:12px;padding:14px 30px;animation:wig 1.1s ease-in-out infinite}
 @keyframes wig{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-5deg)}76%{transform:rotate(5deg)}84%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}}
+
+#fbar{left:12px;right:12px;gap:12px;transition:none}
+#fbar .snb,#fbar .scb{flex:1;max-width:220px;min-height:52px;font:900 18px Georgia,serif;color:#fff;border:3px solid #140a02}
+#fbar .snb{background:#b3261e}#fbar .snb.lon{background:#1f7a3f}
+#fbar .scb{background:#6b2f8f}#fbar .scb.son{background:#1554b0}
+.rd p.act{margin-top:66px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -328,7 +334,7 @@ function placeBar(){
   var f=document.getElementById('fbar');if(!f)return;
   if(V.name!=='reader'||!V.a){f.style.display='none';return;}
   f.style.display='flex';
-  var p=document.getElementById('v'+(V.a.act||1)),min=rbarBot()+4,max=window.innerHeight-58,y=p?p.getBoundingClientRect().top-50:min;
+  var p=document.getElementById('v'+(V.a.act||1)),min=rbarBot()+4,max=window.innerHeight-66,y=p?p.getBoundingClientRect().top-60:min;
   f.style.top=Math.max(min,Math.min(max,y))+'px';
 }
 function placeSnd(){
@@ -369,7 +375,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v16 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v17 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
