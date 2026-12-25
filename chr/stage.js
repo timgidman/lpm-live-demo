@@ -44,6 +44,6 @@ function draw(){
 }
 function loop(){draw();requestAnimationFrame(loop)}
 var wrap=document.createElement('div');wrap.className='stagewrap';wrap.appendChild(cv);
-var ql=document.createElement('a');ql.href='https://claude.ai/artifact/WNpkLe5pgus5hYc5qxMksN';ql.target='_blank';ql.rel='noopener';ql.className='qrlink';ql.setAttribute('aria-label','See What We Provide');wrap.appendChild(ql);
+var ql=document.createElement('a');ql.href='https://timgidman.github.io/lpm-live-demo/chr/';ql.className='qrlink';ql.setAttribute('aria-label','Christmas jukebox');wrap.appendChild(ql);
 window.LPMSTAGE=wrap;loop();
 })();
