@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v15</title>
+<title>LPM-IBA New Beginnings v16</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -99,6 +99,17 @@ a.btn{text-decoration:none;color:inherit}
 .doc .stop::after{content:"\203A";font:700 30px Georgia,serif;color:#5a1a10}
 .doc .vodp{margin:8px 0;border-color:#6b4a17;background:#fffaf0}
 .opening .doc>*{animation:rise .45s ease both}
+
+.doc .stop{min-height:112px}
+.setdoc{margin:18px 0 4px;padding:6px 10px;background:linear-gradient(100deg,#a9d3e6,#d8eef8 14%,#e6f5fc 80%,#b4daea);border:5px double #123f63;border-radius:3px;box-shadow:0 6px 16px rgba(10,40,70,.35)}
+.setdoc .stop{background:transparent;border:0;border-radius:0;margin:0;padding:12px 2px;min-height:112px;color:#06213a}
+.setdoc .stop .sn{font-size:30px;width:46px;height:46px;background:none;border:0;border-right:2px solid #123f63;border-radius:0;color:#06213a}
+.setdoc .stop b{display:block;font:700 22px/1.25 Georgia,serif;color:#06213a}.setdoc .stop small{display:block;font:700 17px/1.3 Georgia,serif;color:#06213a;margin-top:4px}
+.setdoc .stop::after{content:"\203A";font:700 30px Georgia,serif;color:#06213a;margin-left:auto}
+#intro{justify-content:space-evenly;gap:12px;padding:12px 0 max(18px,env(safe-area-inset-bottom))}
+#intro .bk{height:min(calc(var(--w)*2.4),56vh)}
+#intro .it{visibility:visible;font:900 28px/1.2 Georgia,serif;color:#140a02;background:linear-gradient(#fdf6e0,#ecd9a8);border:4px double #6b4a17;border-radius:12px;padding:14px 30px;animation:wig 1.1s ease-in-out infinite}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-5deg)}76%{transform:rotate(5deg)}84%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -234,7 +245,7 @@ function vHome(){
   if(VOD.open){var vt2=refText(ref);h+='<div class="vodp"><p style="font-size:var(--fs);font-weight:400;margin:0 0 8px">'+(vt2?esc(vt2):'<span class="note">Loading the verse&hellip;</span>')+'</p><button class="snd" data-act="vsnd" data-p="'+esc(ref)+'">&#128266; Sound: '+(VOD.snd?'ON (tap to stop)':'off (tap to hear)')+'</button> <button class="snd" data-act="ref" data-p="'+esc(ref)+'">Read the chapter</button></div>';}
   h+=stop('c5','go','find','Look up a verse','Type something like John 3:16',++n);
   h+=stop('c6','go','mine','My Bible place','My bookmarks and highlighted verses',++n);
-  h+='</div><div class="setrow"><button class="settab" data-act="go" data-p="settings">&#9881; Bible version &amp; text size</button></div>';
+  h+='</div><div class="setdoc"><button class="stop" data-act="go" data-p="settings"><span class="sn">&#9881;</span><span><b>Bible Versions &amp; Settings</b><small>Choose your Bible version and text size</small></span></button></div>';
   return h;
 }
 function vSettings(){
@@ -358,7 +369,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v15 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v16 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
@@ -490,7 +501,7 @@ render();ensureText();
   var h='<div class="ih">God\'s Word.<br>Our Guide</div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>New Beginnings</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
   var i;for(i=0;i<7;i++)h+='<div class="lf f" style="animation-delay:'+(0.15+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
   for(i=0;i<7;i++)h+='<div class="lf b" style="animation-delay:'+(0.85+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
-  o.innerHTML=h+'<div class="spine"></div><div class="ribbon"></div></div><div class="is">Living Pages Ministry</div><div class="it">&#10013; Touch the Bible to open</div>';
+  o.innerHTML=h+'<div class="spine"></div><div class="ribbon"></div></div><div class="is">Living Pages Ministry</div><div class="it">Tap, and Wiggle</div>';
   document.body.appendChild(o);document.documentElement.style.overflow='hidden';
   var AC=window.AudioContext||window.webkitAudioContext,ax=null;try{ax=AC?new AC():null;}catch(e){}
   function whoosh(at){
