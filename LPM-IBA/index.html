@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v14</title>
+<title>LPM-IBA New Beginnings v15</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -88,6 +88,17 @@ a.btn{text-decoration:none;color:inherit}
 .ttl{font:800 clamp(16px,4.6vw,24px)/1.2 "Playfair Display",Georgia,serif;color:#f1cf6a;white-space:nowrap;text-shadow:0 1px 3px #000}
 .top.hm .ttl{font-size:clamp(22px,7.4vw,34px)}
 .top.hm>span{display:none}
+.doc{counter-reset:sec;margin:4px 0;padding:6px 10px;background:linear-gradient(100deg,#ecd9a8,#fbf2d8 14%,#fdf6e0 80%,#efdfb2);border:5px double #6b4a17;border-radius:3px;box-shadow:0 6px 16px rgba(60,35,5,.35),inset 0 0 34px rgba(150,105,35,.28)}
+.doc .stop{background:transparent;border:0;border-bottom:3px double #6b4a17;border-radius:0;margin:0;padding:12px 2px;color:#1a0d02}
+.doc>.stop:last-child{border-bottom:0}
+.doc .stop:active{background:rgba(212,175,55,.3)}
+.doc .stop .sn{counter-increment:sec;font-size:0;width:46px;height:46px;background:none;border:0;border-right:2px solid #8a6520;border-radius:0}
+.doc .stop .sn::before{content:counter(sec,upper-roman);font:700 22px Georgia,serif;color:#5a1a10}
+.doc .stop b{display:block;font:700 22px/1.25 Georgia,serif;color:#1a0d02}
+.doc .stop small{font:700 17px/1.3 Georgia,serif;color:#1a0d02;margin-top:4px}
+.doc .stop::after{content:"\203A";font:700 30px Georgia,serif;color:#5a1a10}
+.doc .vodp{margin:8px 0;border-color:#6b4a17;background:#fffaf0}
+.opening .doc>*{animation:rise .45s ease both}
 </style></head>
 <body>
 <div id="app"></div>
@@ -213,17 +224,17 @@ var VOD={open:0,snd:0};
 function vHome(){
   var pool=[];TP.forEach(function(t){t[4].split(';').forEach(function(r){pool.push(r);});});
   var d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000),ref=pool[day%pool.length],n=0;
-  var h='';
+  var h='<div class="doc">';
   if(ST.read)h+='<button class="stop c1" data-act="cont"><span class="sn">1</span><span class="st"><b>Continue reading</b><small>'+esc(ST.book)+' chapter '+ST.ch+'</small></span></button>',++n;
   h+=stop('c2','go','start','New to the Bible? Start here','Plain answers to first questions',++n);
   h+=stop('c7','go','know','Know God personally','The most important step',++n);
   h+=stop('c3','go','topics','What am I going through?','Touch Points: '+TP.length+' everyday topics',++n);
   h+=stop('c4','go','books','Read the Bible','Easy places to begin, or pick any book',++n);
-  h+='<button class="stop c8" style="margin-top:9px" data-act="vod"><span class="sn">'+(++n)+'</span><span class="st"><b>Verse for today</b><small>'+esc(ref)+' &middot; tap to '+(VOD.open?'close':'open')+'</small></span></button>';
+  h+='<button class="stop c8" data-act="vod"><span class="sn">'+(++n)+'</span><span class="st"><b>Verse for today</b><small>'+esc(ref)+' &middot; tap to '+(VOD.open?'close':'open')+'</small></span></button>';
   if(VOD.open){var vt2=refText(ref);h+='<div class="vodp"><p style="font-size:var(--fs);font-weight:400;margin:0 0 8px">'+(vt2?esc(vt2):'<span class="note">Loading the verse&hellip;</span>')+'</p><button class="snd" data-act="vsnd" data-p="'+esc(ref)+'">&#128266; Sound: '+(VOD.snd?'ON (tap to stop)':'off (tap to hear)')+'</button> <button class="snd" data-act="ref" data-p="'+esc(ref)+'">Read the chapter</button></div>';}
   h+=stop('c5','go','find','Look up a verse','Type something like John 3:16',++n);
   h+=stop('c6','go','mine','My Bible place','My bookmarks and highlighted verses',++n);
-  h+='<div class="setrow"><button class="settab" data-act="go" data-p="settings">&#9881; Bible version &amp; text size</button></div>';
+  h+='</div><div class="setrow"><button class="settab" data-act="go" data-p="settings">&#9881; Bible version &amp; text size</button></div>';
   return h;
 }
 function vSettings(){
@@ -347,7 +358,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v14 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v15 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
