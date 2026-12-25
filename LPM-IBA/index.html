@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v21</title>
+<title>LPM-IBA New Beginnings v22</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -139,6 +139,10 @@ a.btn{text-decoration:none;color:inherit}
 #intro .qrl{margin-top:0}
 #intro .qr{width:calc(min(44vw,22vh)/2)}
 .qr2{text-align:center;margin:14px 0 0}.qr2 a{display:inline-block;padding:4px;background:#fff;border:2px solid #6b4a17;border-radius:8px;line-height:0}.qr2 img{width:80px;height:80px}
+
+.top:not(.hm){flex-wrap:wrap;justify-content:center;gap:6px 24px;padding:6px 8px 8px}
+.top:not(.hm) .ttl{order:-1;flex:0 0 100%;font-size:19px}
+.top:not(.hm) .tb{min-width:128px!important;font-size:19px;font-weight:900}
 </style></head>
 <body>
 <div id="app"></div>
@@ -399,8 +403,9 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v21 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v22 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
+  var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
     V.a.done=1;
