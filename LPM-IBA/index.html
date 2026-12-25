@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LPM-IBA New Beginnings v12</title>
+<title>LPM-IBA New Beginnings v13</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -64,6 +64,7 @@ a.btn{text-decoration:none;color:inherit}
 #intro.out{opacity:0;pointer-events:none}
 #intro .ih{font:700 clamp(22px,6.4vw,38px)/1.2 Georgia,serif;color:#f6dc8c;text-align:center;padding:0 14px;text-shadow:0 2px 10px #000}
 #intro .is{font:italic 400 clamp(17px,4.6vw,24px) Georgia,serif;color:#fbeecb;text-align:center}
+#intro .it{min-height:30px;font:700 21px Georgia,serif;color:#fff3c4;visibility:hidden}#intro.wait .it{visibility:visible}
 .bk{--w:min(43vw,250px);position:relative;width:calc(var(--w)*2);height:calc(var(--w)*1.36);perspective:1400px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(255,205,90,.35));animation:bkin .5s ease both}
 .cov{position:absolute;inset:-11px -13px -13px;border-radius:14px;background:linear-gradient(115deg,#8a6318,#f8e39a 18%,#b8892c 36%,#fff0b4 52%,#a87b22 70%,#f1d680 86%,#7d5714);box-shadow:inset 0 0 0 3px #6e4c10,inset 0 0 0 6px #f6dd8e}
 .pg{position:absolute;top:0;width:var(--w);height:100%;overflow:hidden;background:linear-gradient(#f8ecc9,#efdcab);box-shadow:inset 0 0 26px rgba(140,96,30,.45);padding:9% 9% 0;color:#4a3012;font:400 calc(var(--w)*.062)/1.5 Georgia,serif;text-align:center}
@@ -72,8 +73,8 @@ a.btn{text-decoration:none;color:inherit}
 .pg b{display:block;font-size:1.5em;color:#7d2020;margin-bottom:6%}
 .pg i{display:block;height:2px;margin:9% 0;background:repeating-linear-gradient(90deg,#8a6a35 0 13px,transparent 13px 17px);opacity:.55}
 .lf{position:absolute;top:0;left:var(--w);width:var(--w);height:100%;transform-origin:left center;border-radius:2px 8px 8px 2px;background:repeating-linear-gradient(transparent 0 15px,rgba(110,78,32,.28) 15px 17px) 50% 50%/78% 80% no-repeat,linear-gradient(90deg,#cfb477,#fbf1d4 22%,#f1dfae);box-shadow:0 0 10px rgba(90,60,15,.35);opacity:0}
-.lf.f{animation:flipL .5s ease-in-out forwards}
-.lf.b{animation:flipR .5s ease-in-out forwards}
+#intro.go .lf.f{animation:flipL .25s ease-in-out forwards}
+#intro.go .lf.b{animation:flipR .25s ease-in-out forwards}
 .spine{position:absolute;left:calc(var(--w) - 2px);top:-4px;bottom:-4px;width:4px;background:linear-gradient(90deg,#7a5416,#ffe9a0,#7a5416);z-index:30}
 .ribbon{position:absolute;left:calc(var(--w) + 6px);bottom:-34px;width:12px;height:46px;background:#8d1f1f;z-index:31;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
 @keyframes bkin{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
@@ -341,7 +342,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">New Beginnings</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v12 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v13 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
@@ -470,13 +471,39 @@ render();ensureText();
 (function(){
   var o=document.createElement('div');o.id='intro';o.setAttribute('aria-label','Opening the Bible. Tap to skip.');
   var lines='<i></i><i></i><i></i><i></i><i></i>';
-  var h='<div class="ih">Interactive Bibles<br>Come Alive</div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>New Beginnings</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
-  var i;for(i=0;i<7;i++)h+='<div class="lf f" style="animation-delay:'+(0.5+i*0.13).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
-  for(i=0;i<7;i++)h+='<div class="lf b" style="animation-delay:'+(1.85+i*0.13).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
-  o.innerHTML=h+'<div class="spine"></div><div class="ribbon"></div></div><div class="is">Living Pages Ministry</div>';
+  var h='<div class="ih">God\'s Word.<br>Our Guide</div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>New Beginnings</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
+  var i;for(i=0;i<7;i++)h+='<div class="lf f" style="animation-delay:'+(0.15+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
+  for(i=0;i<7;i++)h+='<div class="lf b" style="animation-delay:'+(0.85+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
+  o.innerHTML=h+'<div class="spine"></div><div class="ribbon"></div></div><div class="is">Living Pages Ministry</div><div class="it">&#10013; Touch the Bible to open</div>';
   document.body.appendChild(o);document.documentElement.style.overflow='hidden';
-  var done=0;function finish(){if(done)return;done=1;document.documentElement.style.overflow='';o.classList.add('out');app.classList.add('opening');setTimeout(function(){o.remove();},500);setTimeout(function(){app.classList.remove('opening');},1100);}
-  o.addEventListener('click',finish);setTimeout(finish,3400);
+  var AC=window.AudioContext||window.webkitAudioContext,ax=null;try{ax=AC?new AC():null;}catch(e){}
+  function whoosh(at){
+    var n=Math.floor(ax.sampleRate*.7),buf=ax.createBuffer(1,n,ax.sampleRate),d=buf.getChannelData(0),k;for(k=0;k<n;k++)d[k]=Math.random()*2-1;
+    var src=ax.createBufferSource(),f=ax.createBiquadFilter(),g=ax.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=1.1;
+    f.frequency.setValueAtTime(300,at);f.frequency.exponentialRampToValueAtTime(3200,at+.35);f.frequency.exponentialRampToValueAtTime(500,at+.68);
+    g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.7,at+.3);g.gain.exponentialRampToValueAtTime(.001,at+.68);
+    src.connect(f);f.connect(g);g.connect(ax.destination);src.start(at);
+  }
+  function note(fr,at,vol,up,len){
+    var o2=ax.createOscillator(),g=ax.createGain();o2.type='sine';o2.frequency.value=fr;
+    g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+up);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+    o2.connect(g);g.connect(ax.destination);o2.start(at);o2.stop(at+len+.05);
+  }
+  function church(){
+    if(!ax||ax.state!=='running')return;var t=ax.currentTime+.02;
+    [130.81,261.63,329.63,392,523.25].forEach(function(f){note(f,t,.07,.25,3.2);note(f*2,t,.018,.25,2.8);});
+    [0,.55].forEach(function(w,j){var b=j?392:523.25;[[1,.14],[2,.07],[2.4,.045],[3,.03],[4.2,.02]].forEach(function(h){note(b*h[0],t+w,h[1],.008,2.6/Math.sqrt(h[0]));});});
+  }
+  var done=0,started=0;
+  function finish(){if(done)return;done=1;church();document.documentElement.style.overflow='';o.classList.add('out');app.classList.add('opening');setTimeout(function(){o.remove();},500);setTimeout(function(){app.classList.remove('opening');},1100);}
+  function start(){if(started)return;started=1;o.classList.remove('wait');o.classList.add('go');if(ax&&ax.state==='running'){whoosh(ax.currentTime+.05);whoosh(ax.currentTime+.8);}setTimeout(finish,1700);}
+  o.addEventListener('click',function(){
+    if(started){finish();return;}
+    if(ax){ax.resume().then(start,start);setTimeout(start,300);}else start();
+  });
+  if(!ax)setTimeout(start,500);
+  else if(ax.state==='running')setTimeout(start,400);
+  else{o.classList.add('wait');ax.onstatechange=function(){if(ax.state==='running')start();};}
 })();
 })();
 </script>
