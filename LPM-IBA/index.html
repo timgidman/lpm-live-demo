@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LPM-IBA New Beginnings v12</title>
+<style>
+:root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:600 19px/1.5 Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#fff;border-bottom:3px solid var(--org)}
+.ttl{font:700 20px Georgia,serif;text-align:center;flex:1}
+.tb{min-width:84px;min-height:44px;padding:6px 10px;background:var(--teal);border:2px solid #000;border-radius:10px;font-weight:700;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+h1{font:700 30px Georgia,serif;margin:6px 0}
+h2{font:700 24px Georgia,serif;margin:18px 0 6px}
+h3{font:700 20px Georgia,serif;margin:4px 0}
+p{margin:.5em 0}
+.sub{font-size:20px;margin:0 0 10px}
+.note{font-weight:400;font-style:italic;color:#4a3b2a}
+.btn{display:block;width:100%;text-align:left;min-height:62px;padding:12px 16px;margin:10px 0;background:#fff;border:2px solid #000;border-radius:12px;font:700 21px Georgia,serif}
+.btn small{display:block;font:400 16px Georgia,serif;margin-top:2px}
+.btn.o{background:var(--org)}.btn.t{background:var(--teal)}
+.chip{display:inline-block;min-height:46px;padding:8px 14px;margin:4px 6px 4px 0;background:#fff;border:2px solid #000;border-radius:10px;font:700 18px Georgia,serif}
+.chip.sel{background:var(--ink);color:#fff}
+.card{background:#fff;border:2px solid #000;border-radius:12px;padding:12px 14px;margin:12px 0}
+.card.g{border-color:var(--gold);background:#fffaf0}
+.vs{margin:8px 0;padding:8px 10px;border-left:5px solid var(--gold);background:#fffaf0;border-radius:4px;font-weight:400}
+.ref{display:inline-block;min-height:40px;padding:4px 10px;margin:0 0 4px;background:none;border:none;color:var(--red);font:700 18px Georgia,serif;text-decoration:underline}
+.try{background:#e8f4f9;border:2px solid var(--teal);border-radius:12px;padding:10px 14px;margin:12px 0}
+.care{font-size:16px;font-weight:400;margin-top:14px;color:#4a3b2a}
+details{margin:10px 0;background:#fff;border:2px solid #000;border-radius:12px;padding:0 12px}
+summary{min-height:56px;display:flex;align-items:center;font:700 21px Georgia,serif;cursor:pointer}
+details .btn{min-height:54px;font-size:19px;border-width:1px;margin:6px 0}
+input[type=text],input[type=search]{width:100%;min-height:54px;padding:8px 12px;font:600 20px Georgia,serif;border:2px solid #000;border-radius:10px;background:#fff;margin:6px 0}
+.stop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:68px;padding:10px 14px;margin:9px 0;border:2px solid #000;border-radius:14px;font:700 21px Georgia,serif;color:#000}
+.stop .sn{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #000;display:flex;align-items:center;justify-content:center;font:700 19px Georgia,serif}
+.stop .st{flex:1;min-width:0}.stop small{display:block;font:400 16px Georgia,serif;margin-top:2px}
+.stop.c1{background:#bfe3b4}.stop.c2{background:#ffe08a}.stop.c3{background:#a9dcef}.stop.c4{background:#f9c48c}.stop.c5{background:#d9c6f0}.stop.c6{background:#f6b9cf}.stop.c7{background:#ffb27a}.stop.c8{background:#fff3c4;margin-top:16px}
+.stop.vod{cursor:default;align-items:flex-start}.stop.vod .vs{background:rgba(255,255,255,.7);border-left-color:#c9a24a;margin:6px 0 0}
+.vodp{background:#fff3c4;border:2px solid #000;border-radius:12px;padding:10px 14px;margin:-2px 0 10px}#fbar{position:fixed;left:8px;z-index:60;display:none;gap:8px;transition:top .25s ease}.snb,.scb{min-width:104px;min-height:46px;padding:4px 10px;border:2px solid #000;border-radius:23px;font:700 15px Georgia,serif;color:#000;box-shadow:0 2px 6px rgba(0,0,0,.3)}.snb{background:#fff}.snb.lon{background:#2e8b57;color:#fff}.scb{background:#e3cfa6}.scb.son{background:#c08a4a;color:#fff}.rd p.act{background:#d6ebff}.rd p.spk{outline:none}.chip.lon{background:#2e8b57;color:#fff}.snd{min-height:42px;padding:4px 12px;margin:2px 4px 2px 0;background:#fff;border:2px solid #000;border-radius:20px;font:700 16px Georgia,serif;color:#000}
+.setrow{text-align:center;margin:22px 0 4px}
+.setrow .settab{margin:4px 3px}.settab.kg{background:#ffb27a}.settab{min-height:40px;padding:4px 14px;background:#c9d6e8;border:2px solid #000;border-radius:20px;font:700 15px Georgia,serif;color:#000}
+.rbar{position:sticky;top:61px;z-index:40;background:var(--bg);padding:6px 0;border-bottom:2px solid var(--gold)}
+.rbar .chip{min-height:44px;padding:6px 12px;font-size:17px}
+.rd p{font-size:var(--fs);line-height:1.55;margin:0 0 10px;font-weight:400;padding:3px 6px;border-radius:4px}
+.rd p.miss{background:#e6f0fb;border-left:4px solid #6b9bd1;font-size:calc(var(--fs) - 2px);color:#27415f}.rd p.miss .mt{font-style:italic;display:block;margin-top:4px}
+.rd p.hl{background:#fff09a;font-weight:600}
+.rd p.spk{outline:3px solid var(--red)}
+.rd p.fl{background:#ffd9a0}
+.vn{min-width:36px;min-height:34px;padding:0 6px;margin-right:6px;border:1px solid var(--gold);border-radius:16px;background:#efe0b0;color:var(--red);font:700 15px Georgia,serif;vertical-align:middle}
+.grid{display:flex;flex-wrap:wrap}
+.grid .chip.num{min-width:58px;text-align:center}
+.kgc{background:#fff;border:2px solid #000;border-radius:12px;padding:12px;margin:12px 0}
+.kgc label{display:block;margin:10px 0;font-weight:600}
+.kgc input[type=checkbox]{width:26px;height:26px;vertical-align:middle;margin-right:8px}
+a.btn{text-decoration:none;color:inherit}
+.ft{margin-top:30px;text-align:center;font-size:15px;font-weight:400;color:#4a3b2a}
+.sig{margin-top:18px;border-top:1px solid #000;padding-top:10px;font-size:17px;font-weight:400}
+.pn{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.pn .btn{margin:0;text-align:center}
+
+#intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 46%,#5a3b17 0,#24160a 55%,#0d0804 100%);transition:opacity .45s ease;cursor:pointer;overflow:hidden}
+#intro.out{opacity:0;pointer-events:none}
+#intro .ih{font:700 clamp(22px,6.4vw,38px)/1.2 Georgia,serif;color:#f6dc8c;text-align:center;padding:0 14px;text-shadow:0 2px 10px #000}
+#intro .is{font:italic 400 clamp(17px,4.6vw,24px) Georgia,serif;color:#fbeecb;text-align:center}
+.bk{--w:min(43vw,250px);position:relative;width:calc(var(--w)*2);height:calc(var(--w)*1.36);perspective:1400px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(255,205,90,.35));animation:bkin .5s ease both}
+.cov{position:absolute;inset:-11px -13px -13px;border-radius:14px;background:linear-gradient(115deg,#8a6318,#f8e39a 18%,#b8892c 36%,#fff0b4 52%,#a87b22 70%,#f1d680 86%,#7d5714);box-shadow:inset 0 0 0 3px #6e4c10,inset 0 0 0 6px #f6dd8e}
+.pg{position:absolute;top:0;width:var(--w);height:100%;overflow:hidden;background:linear-gradient(#f8ecc9,#efdcab);box-shadow:inset 0 0 26px rgba(140,96,30,.45);padding:9% 9% 0;color:#4a3012;font:400 calc(var(--w)*.062)/1.5 Georgia,serif;text-align:center}
+.pg.l{left:0;border-radius:6px 2px 2px 8px;background:linear-gradient(90deg,#f3e4b8,#f9efd0 70%,#d8bf85)}
+.pg.r{left:var(--w);border-radius:2px 6px 8px 2px;background:linear-gradient(90deg,#d8bf85,#f9efd0 30%,#f3e4b8)}
+.pg b{display:block;font-size:1.5em;color:#7d2020;margin-bottom:6%}
+.pg i{display:block;height:2px;margin:9% 0;background:repeating-linear-gradient(90deg,#8a6a35 0 13px,transparent 13px 17px);opacity:.55}
+.lf{position:absolute;top:0;left:var(--w);width:var(--w);height:100%;transform-origin:left center;border-radius:2px 8px 8px 2px;background:repeating-linear-gradient(transparent 0 15px,rgba(110,78,32,.28) 15px 17px) 50% 50%/78% 80% no-repeat,linear-gradient(90deg,#cfb477,#fbf1d4 22%,#f1dfae);box-shadow:0 0 10px rgba(90,60,15,.35);opacity:0}
+.lf.f{animation:flipL .5s ease-in-out forwards}
+.lf.b{animation:flipR .5s ease-in-out forwards}
+.spine{position:absolute;left:calc(var(--w) - 2px);top:-4px;bottom:-4px;width:4px;background:linear-gradient(90deg,#7a5416,#ffe9a0,#7a5416);z-index:30}
+.ribbon{position:absolute;left:calc(var(--w) + 6px);bottom:-34px;width:12px;height:46px;background:#8d1f1f;z-index:31;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+@keyframes bkin{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes flipL{0%{opacity:1;transform:rotateY(0)}99%{opacity:1}100%{opacity:0;transform:rotateY(-180deg)}}
+@keyframes flipR{0%{opacity:1;transform:rotateY(-180deg)}99%{opacity:1}100%{opacity:0;transform:rotateY(0)}}
+.opening .wrap>*{animation:rise .45s ease both}
+.opening .wrap>*:nth-child(2){animation-delay:.07s}.opening .wrap>*:nth-child(3){animation-delay:.14s}.opening .wrap>*:nth-child(4){animation-delay:.21s}.opening .wrap>*:nth-child(5){animation-delay:.28s}.opening .wrap>*:nth-child(6){animation-delay:.35s}.opening .wrap>*:nth-child(7){animation-delay:.42s}.opening .wrap>*:nth-child(n+8){animation-delay:.49s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var app=document.getElementById('app');
+var OT=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'];
+var NT=['Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+var ALL=OT.concat(NT);
+var VF={WEB:'web.json',BSB:'bsb.json',BBE:'bbe.json',NHEB:'nheb.json',KJV:'kjv.json'},VLIST=['WEB','BSB','BBE','NHEB','KJV'];
+var VN={WEB:'World English Bible (modern English, smooth and easy to read)',BSB:'Berean Standard Bible (modern English, careful and accurate)',BBE:'Bible in Basic English (the simplest words, about 1,000 common words)',NHEB:'New Heart English Bible (modern English, close to the WEB)',KJV:'King James Version (the classic 1611 style, with thee and thou)'};
+var GROUPS={F:"How I'm feeling",R:'The people in my life',H:'Hard times and big changes',Q:'Questions about God',G:'Growing closer to God'};
+var EASY=[['John','The life of Jesus. The best place to begin.'],['Mark','The shortest story of Jesus.'],['Psalms','Honest prayers and songs for every mood.'],['Proverbs','Everyday wisdom, one chapter a day.'],['Genesis','How everything began.'],['James','Faith you can live out.']];
+
+/* ===== Touch Points in plain words: [title, group, how it feels, where God is, verses, one small step] ===== */
+var TP=[
+["Worry and anxiety","F","My mind will not stop running through everything that could go wrong.","God is not surprised by tomorrow. He invites you to hand Him the load, one worry at a time, because He cares about you personally.","Philippians 4:6-7;1 Peter 5:7;Matthew 6:34","Say your biggest worry out loud to God in one sentence. Then say, 'I'm giving this to You.'"],
+["Fear","F","Something scares me, and I feel small and alone with it.","God does not promise you will never feel afraid. He promises to be right there with you, holding you up when you feel weak.","Isaiah 41:10;Psalm 56:3;Joshua 1:9","Whisper, 'God, You are with me,' and take one slow breath for each word."],
+["Loneliness","F","I feel like nobody really sees me or cares whether I am here.","God sees you and stays with you when people do not. He also puts lonely people into families and friendships, so keep your heart open.","Deuteronomy 31:8;Psalm 68:5-6;Matthew 28:20","Tell God you feel alone. Then reach out to one person with a simple text or call."],
+["Sadness","F","My heart is heavy, and I may not even know why.","God is close to people who are hurting. He does not tell you to hurry up and feel better. He stays near, and He promises sadness does not get the last word.","Psalm 34:18;Psalm 30:5;Matthew 5:4","Let yourself cry if you need to. Then ask God for one small thing that would help today."],
+["Anger","F","I am so angry I could blow up, or I am holding it all in.","God understands anger and does not shame you for feeling it. He helps you with what you do with it, so it does not turn into harm.","Ephesians 4:26-27;James 1:19-20;Proverbs 15:1","Before you speak or act, pause for a full minute. Tell God exactly what made you angry."],
+["Shame","F","Deep down I feel like something is wrong with me, not just that I did something wrong.","God does not look at you with disgust. Because of Jesus, people who trust Him do not have to live under that cloud of condemnation.","Romans 8:1;Psalm 34:5;Romans 10:11","Say, 'I belong to God,' and write it where you will see it today."],
+["Guilt","F","I did something wrong, and it keeps weighing on me.","God offers to forgive, not to hold it over you. When you tell Him the truth, He wipes the slate clean and the weight can lift.","1 John 1:9;Psalm 103:10-12;Romans 8:1","Tell God plainly what you did, with no excuses. Thank Him for forgiving you. If you hurt someone, ask what making it right could look like."],
+["Discouragement","F","I have tried and tried, and I am ready to quit.","God sees the effort nobody else notices. He promises that doing good is never wasted, even when you cannot see results yet.","Galatians 6:9;Psalm 42:11;2 Corinthians 4:16","Name one small thing that did go right this week, and thank God for it."],
+["Exhaustion and burnout","F","I am worn out in my body and my spirit.","Jesus invites tired people to come to Him and rest. He does not add to your pile. He offers to walk beside you and lighten it.","Matthew 11:28-30;Isaiah 40:31;Psalm 23:2-3","Take ten quiet minutes today with no phone. Tell God, 'I need rest,' and let that be your whole prayer."],
+["Feeling overwhelmed","F","There is too much, and I do not know where to begin.","God is a safe place to run when life is bigger than you. He does not expect you to carry everything at once.","Psalm 61:2;Psalm 46:1;Isaiah 43:2","Write down everything on your mind. Circle just one thing to handle today, and give God the rest."],
+["Hopelessness","F","I cannot see any way things will ever get better.","God is called the God of hope. He loves new beginnings, and He has not given up on you, even when you feel like giving up.","Romans 15:13;Lamentations 3:21-23;Psalm 42:5","Ask God for one thread of hope today. Tell one trusted person how you really feel."],
+["Jealousy and comparing","F","I look at other people and feel like I fall short.","God made you on purpose, and your life is not a race against anyone else. Comparing steals the joy He wants you to have.","Proverbs 14:30;Galatians 6:4;Psalm 139:14","Thank God for two things in your own life. Then say something kind to the person you envy."],
+["Feeling empty","F","I have what I need, yet something is missing inside.","That empty space is a longing only God can fill. Jesus said He gives a full life that stuff and success cannot give.","John 10:10;John 6:35;Psalm 107:9","Ask God, 'Show me what You want to fill this with.' Read one chapter of John this week."],
+["Doubt","F","I want to believe, but I have questions and I am not sure.","God is not afraid of your questions. Honest doubt can be the start of stronger trust. Jesus met doubters with patience.","Mark 9:24;James 1:5;John 20:27","Write down your biggest question. Ask God for help, and look for an answer in the Gospel of John."],
+
+["My marriage","R","We are drifting apart, arguing, or just living like roommates.","God cares about your marriage. He is the one who showed us what patient, kind love looks like, and He can help both of you make a fresh start.","Ecclesiastes 4:9-12;1 Corinthians 13:4-7;Colossians 3:12-14","Pick one kind thing to do or say to your spouse today, without waiting for them to go first."],
+["Being a parent","R","I love my kids, and I am afraid I am getting it wrong.","God is a Father who knows what it is to love children. He gives wisdom to parents who ask, and His grace covers our mistakes.","Proverbs 22:6;Ephesians 6:4;Deuteronomy 6:6-7","Pray for each child by name today. Spend ten distraction-free minutes just listening to one of them."],
+["A child who walked away","R","Someone I love has left the family or the faith, and my heart aches.","Jesus told a story about a father who watched the road and ran to welcome his wandering son home. God loves your child and never stops going after them.","Luke 15:20;Isaiah 54:13;2 Peter 3:9","Keep the door open. Send one message with no lecture, just love, and pray for them by name."],
+["Family conflict","R","There is tension, silence, or a feud in my family.","God cares about peace in families. He asks us to do our part, even when the other person will not.","Romans 12:18;Proverbs 17:1;Matthew 5:9","Ask yourself, 'What is my part?' Take one small step toward peace this week."],
+["Forgiving someone","R","Someone hurt me, and I cannot let it go.","God has forgiven us a huge debt, and He helps us pass that kindness on. Forgiving does not say what happened was okay. It frees you from carrying it.","Ephesians 4:32;Matthew 18:21-22;Colossians 3:13","Tell God how much it hurt. Then pray, 'Help me want to forgive.' Start with the wanting."],
+["People who hurt me","R","Someone is cruel, unfair, or bullying me.","God sees every unfair thing and is on the side of the hurting. He does not ask you to put up with abuse, and He promises to be your safe place.","Psalm 34:17;Psalm 9:9;Romans 12:21","If you are being harmed, tell someone safe today. Ask God to protect you and show you what to do next."],
+["A friend let me down","R","A friend betrayed me or walked out on me.","Jesus knows betrayal. He was let down by close friends too. He is the friend who never leaves, and He can heal a bruised heart.","Proverbs 18:24;Psalm 55:22;John 15:13-15","Tell God about the hurt. Then decide whether to talk with that friend or give it more time."],
+["Loving difficult people","R","Someone in my life is hard to be around.","God loves difficult people, including us on our worst days. He gives us strength to treat others with patience.","Luke 6:27-28;Matthew 7:12;1 John 4:11","Pray one honest blessing for that person, even if it is just, 'God, help them.'"],
+["Divorce or separation","R","My marriage has ended or is falling apart, and I feel broken.","God is close to the brokenhearted, and He does not walk away from people going through divorce. He can bring healing and a future you cannot see yet.","Psalm 147:3;Hebrews 13:5;Psalm 27:10","Be gentle with yourself. Tell God how hard this is, and lean on a trusted friend, pastor, or counselor."],
+
+["Money trouble","H","The bills are piling up, and I am scared about providing.","God knows what you need before you ask. He asks us to put Him first and trust Him, while we do our part with wisdom and hard work.","Matthew 6:31-33;Philippians 4:19;Proverbs 21:5","Write down your next smallest step, such as calling a creditor or making a simple budget. Ask God for wisdom."],
+["Losing a job","H","My work is gone, and I do not know what comes next.","God is your provider, even when a paycheck stops. He can lead you to your next step, and He sees your worth beyond any job title.","Psalm 37:5;Proverbs 3:5-6;Colossians 3:23","Tell God what you need. Contact one person today who might help or know of work."],
+["Sickness or pain","H","My body is hurting, or someone I love is seriously ill.","God cares about your body and your fears. He is with you in the hospital room and the long nights, and His strength shows up in weakness.","2 Corinthians 12:9;Psalm 41:3;James 5:14-15","Ask a friend or pastor to pray with you. Tell God exactly what you are afraid of."],
+["Death of someone I love","H","I lost someone, and the pain is heavy.","Jesus wept at a friend's grave, so He understands grief. He promises to be with you in the dark valley, and He gives hope that death is not the end for people who trust Him.","John 11:25-26;Psalm 23:4;1 Thessalonians 4:13-14","Allow yourself to grieve. Share a memory of them with someone today."],
+["A habit or addiction","H","I keep doing something I hate, and I cannot seem to stop.","God sees the struggle, not just the failure. He offers real freedom, and He often works through honest friends and recovery groups. You do not have to fight this alone.","Psalm 40:1-2;John 8:36;Galatians 5:1","Tell one safe person the truth today. Look for a recovery group, such as Celebrate Recovery, near you."],
+["Temptation","H","I feel pulled toward something I know is not good for me.","Jesus faced temptation too, so He understands. God promises a way out, and He invites you to run to Him.","1 Corinthians 10:13;Hebrews 4:15-16;James 4:7","The moment the pull comes, stop and pray, 'Help me now.' Then move: call someone, take a walk, change rooms."],
+["A big decision","H","I have to choose, and I am afraid of choosing wrong.","God promises to guide people who ask Him. Wisdom, wise friends, and Scripture all help, and He is bigger than our mistakes.","Proverbs 3:5-6;Psalm 32:8;James 1:5","Write out your options. Ask God for wisdom, then talk it over with someone you trust."],
+["Waiting","H","I have been praying and waiting, and nothing seems to be happening.","Waiting is not wasted time with God. He is working even when we cannot see it, and He gives strength to those who wait.","Psalm 27:14;Isaiah 40:31;Lamentations 3:25-26","Tell God, 'I trust You with the timing.' Then do the next thing you know to do today."],
+["Failure","H","I blew it, and I feel like a failure.","God does not define you by your worst moment. People who trust Him can fall and get back up, because He holds them.","Proverbs 24:16;Micah 7:8;Psalm 73:26","Name one thing you learned. Take one small step forward and let go of the rest."],
+["Starting over","H","I need a fresh beginning.","God loves new beginnings. His mercies are new every morning, and He makes new things out of old messes.","Lamentations 3:22-23;2 Corinthians 5:17;Isaiah 43:18-19","Pick one thing to start today. Thank God that today is a clean page."],
+["Change and moving","H","Everything around me is changing, and I feel unsettled.","God does not change, even when everything around us does. He goes ahead of you into every new place.","Psalm 121:7-8;Hebrews 13:8;Joshua 1:9","Pray for the place you are going and the people you will meet. Keep one familiar habit, like a morning prayer."],
+["Growing older","H","I am getting older, and I feel less useful.","God is faithful to the very end. He still has purpose for you, and He promises to carry you through every season.","Isaiah 46:4;Psalm 71:17-18;Psalm 92:14","Think of one person you could encourage or pray for this week. Your story still matters."],
+["A past I regret","H","Things I did long ago still haunt me.","God offers a complete clean start through Jesus. He can take the worst chapters of a life and use them for good.","Isaiah 1:18;Psalm 103:12;Philippians 3:13-14","Tell God you are sorry, thank Him for forgiving you, and take one step toward the person He made you to be."],
+["Trouble and consequences","H","My choices landed me in trouble, and I am facing the results.","God can forgive you, and He can also walk with you through the consequences. Honesty is the first step toward freedom.","Psalm 32:5;Proverbs 28:13;Psalm 130:3-4","Tell the truth to God and to the right people. Ask Him to help you do the next right thing."],
+
+["Who is God?","Q","I want to know what God is really like.","The Bible shows God as the Creator who is also close, patient, and loving. He wants to be known, not just feared.","Genesis 1:1;Exodus 34:6;1 John 4:8","Read the first chapter of Mark and ask, 'What does this show me about God?'"],
+["Does God love me?","Q","I am not sure God could love someone like me.","The Bible says God loved you before you did anything to earn it. His love does not depend on how well you do.","John 3:16;Romans 5:8;Romans 8:38-39","Read John 3:16 out loud and put your own name in it."],
+["Who is Jesus?","Q","I have heard a lot about Jesus, but who is He?","Jesus is God's Son. He came to show us the Father and to rescue us. He lived, died for our sins, and rose again.","John 1:14;John 14:6;Colossians 1:15","Begin reading the Gospel of John. Pray, 'Jesus, show me who You are.'"],
+["Why does God allow suffering?","Q","If God is good, why do bad things happen?","The Bible is honest that we live in a broken world. God does not leave us alone in it. He suffered Himself in Jesus, and He promises to bring good out of pain and one day make all things new.","John 16:33;Romans 8:28;2 Corinthians 1:3-4","Tell God your question just as it is. He can handle it. Then look for someone you can comfort the way you were comforted."],
+["Does God hear me?","Q","I pray, and I wonder if anyone is listening.","God listens to His children. He may not answer the way or the time we expect, but He never ignores a sincere prayer.","Psalm 34:15;1 John 5:14;Jeremiah 33:3","Pray today in your own words, like talking to a friend. No fancy language is needed."],
+["How do I pray?","Q","I would like to pray, but I do not know what to say.","Prayer is simply talking with God. Jesus gave us a pattern to follow, and you can pray anywhere, anytime.","Matthew 6:9-13;Psalm 62:8;Luke 11:9-10","Try this: Thank You, Sorry, Please, Help. Say one sentence for each."],
+["Can I trust the Bible?","Q","Is the Bible really God's word?","The Bible is a library of 66 books written over many centuries, held together by one story. Millions of people have found it lights their path.","2 Timothy 3:16;Psalm 119:105;Isaiah 40:8","Read one chapter of Mark. Ask honest questions as you read."],
+["What is sin?","Q","People talk about sin, and I want to understand it.","Sin means missing the mark of God's goodness and going our own way. It breaks our relationship with Him. The good news is that Jesus solved it.","Romans 3:23;Isaiah 53:6;Romans 6:23","Be honest with God about where you have gone your own way. Then read Romans 6:23 slowly."],
+["What is grace?","Q","I keep hearing the word grace.","Grace is God's undeserved kindness. He gives us what we could never earn, forgiveness and a new life, as a free gift.","Ephesians 2:8-9;Titus 3:4-5;Romans 3:24","Say 'Thank You' to God for one gift you did not earn."],
+["Being forgiven","Q","Can God really forgive everything I have done?","Yes. Through Jesus, God forgives completely. He does not keep a list.","Ephesians 1:7;Colossians 2:13-14;Psalm 103:12","Tell God what is weighing on you, and receive His forgiveness by faith."],
+["Heaven and life after death","Q","What happens when we die?","Jesus promised to prepare a place for people who trust Him. God will wipe away every tear.","John 14:2-3;Revelation 21:4;Philippians 3:20","Ask Jesus to help you trust Him with the biggest questions."],
+["Can I be sure I belong to God?","Q","How can I know I am really saved?","God wants you to know, not just hope. The promise rests on Jesus, not on your performance.","1 John 5:13;John 5:24;John 10:28-29","Read 1 John 5:13 and write down, 'I can know.' If you have never trusted Christ, open the Know God page."],
+["The Holy Spirit","Q","People talk about the Holy Spirit, and I do not understand.","The Holy Spirit is God with us and in us. He helps believers understand the Bible, pray, and grow in love, joy, and peace.","John 14:16-17;Galatians 5:22-23;Acts 1:8","Pray, 'Holy Spirit, help me understand what I read today.'"],
+["Why am I here?","Q","Does my life have any purpose?","God made you on purpose, with gifts and a part to play. Purpose starts with knowing Him and loving other people.","Ephesians 2:10;Micah 6:8;Psalm 138:8","Ask God, 'What is one good thing You made me able to do?' Then do it for someone this week."],
+["Do I need church?","Q","Why should I go to church?","God designed faith to be shared. A good church is like a family that cares for one another.","Hebrews 10:24-25;Acts 2:42;1 Corinthians 12:27","Visit one church or small group this month. Ask someone the best way to get started."],
+["Baptism","Q","What does baptism mean, and do I need it?","Baptism is a public picture of what Jesus did: buried and raised to new life. It is a next step for people who trust Him.","Matthew 28:19;Romans 6:3-4;Acts 2:38","Talk with a pastor about baptism. Ask any question you have."],
+
+["Reading the Bible","G","I want to read the Bible, but it feels hard.","Start small, and start with Jesus. God speaks through His word, and He promises to light your next step.","Psalm 119:105;Joshua 1:8;James 1:22","Read one chapter of John slowly. Ask, 'What does this say about God? About me?'"],
+["Trusting God","G","I want to trust God more.","Trust grows through small steps. God has proven faithful again and again, and He invites you to rely on Him.","Psalm 9:10;Jeremiah 17:7;Nahum 1:7","Pick one worry and say, 'God, I choose to trust You with this today.'"],
+["Peace","G","I want real peace inside, not just a calm day.","Jesus gives a peace that does not depend on circumstances. It comes from knowing God is with us and in control.","John 14:27;Isaiah 26:3;Colossians 3:15","Be quiet for three minutes. Breathe slowly and pray, 'Jesus, give me Your peace.'"],
+["Joy","G","I would love to feel joy again.","Joy is deeper than happiness. It grows from knowing God is near and good, and it can live right alongside tears.","Nehemiah 8:10;Psalm 16:11;John 15:11","List ten good things in your life, big or small, and thank God for them."],
+["Courage","G","I need courage to do something hard.","God does not ask you to be fearless. He asks you to take the next step with Him beside you.","Psalm 27:1;2 Timothy 1:7;Psalm 118:6","Name the hard thing. Pray, 'God, go with me,' and take the first small step."],
+["Patience","G","I lose my patience too quickly.","God is patient with us. He grows patience in us through hard days and small moments.","James 1:2-4;Romans 12:12;Ecclesiastes 7:8","The next time you feel impatient, stop, breathe, and pray, 'Lord, slow me down.'"],
+["Being thankful","G","I want to be a more thankful person.","Thankfulness turns our eyes from what is missing to what God has given. It opens the door to joy.","1 Thessalonians 5:18;Psalm 100:4;Psalm 107:1","Each night this week, thank God for three specific things."],
+["Humility","G","I want to put others first without losing myself.","Humility means seeing ourselves truthfully and serving others. God gives grace to the humble.","James 4:10;Philippians 2:3-4;Proverbs 11:2","Do one kindness today that nobody notices, and do not tell anyone."],
+["Generosity","G","I want to give, but I am not sure how much or to whom.","God is the great giver. He loves a cheerful giver, and giving teaches us to trust Him.","Luke 6:38;2 Corinthians 9:7;Acts 20:35","Give something to one person today: your time, a gift, or a listening ear."],
+["Hope","G","I want something solid to hold on to.","Hope in God is an anchor for the soul. It holds when feelings fall apart, because it rests on Jesus.","Hebrews 6:19;Romans 5:3-5;1 Peter 1:3","Write one promise from this app on a card and carry it with you."],
+["Staying close to God","G","I want to stay close to God every day.","Jesus said to stay connected to Him like a branch on a vine. Closeness grows through simple daily habits: talking, listening, and following.","John 15:5;James 4:8;Psalm 73:28","Choose a regular time each day for a few minutes: read, pray, and be still."]
+];
+
+/* ===== saved settings ===== */
+var ST=(function(){var d={ver:'WEB',fs:22,book:'John',ch:1,read:0,bm:[],hl:{},steps:{}};try{var j=JSON.parse(localStorage.getItem('nb_state_v1')||'null');if(j)for(var k in j)d[k]=j[k];}catch(e){}return d;})();
+function save(){try{localStorage.setItem('nb_state_v1',JSON.stringify(ST));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+document.documentElement.style.setProperty('--fs',ST.fs+'px');
+
+/* ===== Bible text ===== */
+var DATA={},LOADING={};
+function loadVer(v){
+  if(DATA[v])return Promise.resolve(DATA[v]);
+  if(LOADING[v])return LOADING[v];
+  var p=fetch(VF[v]).then(function(r){if(!r.ok)throw new Error('http');return r.json();}).then(function(a){var o={};a.forEach(function(x){o[x[0]]=x[1];});DATA[v]=o;return o;});
+  LOADING[v]=p;p.catch(function(){LOADING[v]=null;});return p;
+}
+function vt(book,ch,n){var d=DATA[ST.ver];return d&&d[book]&&d[book][ch-1]&&d[book][ch-1][n-1]||'';}
+function parseRef(r){var m=/^((?:[1-3] )?[A-Za-z ]+?) (\d+):(\d+)(?:-(\d+))?$/.exec(String(r).trim());if(!m)return null;var b=m[1];if(b==='Psalm')b='Psalms';return{book:b,ch:+m[2],a:+m[3],z:+(m[4]||m[3])};}
+function refText(r){var p=parseRef(r);if(!p)return '';var o=[];for(var i=p.a;i<=p.z;i++){var t=vt(p.book,p.ch,i);if(t)o.push(t);}return o.join(' ');}
+function verseBlock(r){var t=refText(r);return '<div class="vs"><button class="ref" data-act="ref" data-p="'+esc(r)+'">'+esc(r)+' &rarr; read the chapter</button><div>'+(t?esc(t):'<span class="note">Loading the verse&hellip;</span>')+'</div></div>';}
+function ensureText(){loadVer(ST.ver).then(function(){if(/^(home|topic|know)$/.test(V.name)){var y=window.scrollY;render();window.scrollTo(0,y);}}).catch(function(){});}
+
+/* ===== navigation ===== */
+var V={name:'home',a:null},STACK=[];
+function go(name,a,keep){if(!keep)STACK.push(V);V={name:name,a:a};stopSpeak();render();window.scrollTo(0,0);if(/^(home|topic|know)$/.test(name))ensureText();}
+function goHome(){STACK=[];V={name:'home',a:null};stopSpeak();render();window.scrollTo(0,0);ensureText();}
+function goBack(){stopSpeak();if(STACK.length){V=STACK.pop();render();window.scrollTo(0,0);if(/^(home|topic|know)$/.test(V.name))ensureText();}else goHome();}
+function openChapter(book,ch,verse,z,replace){
+  ST.book=book;ST.ch=ch;ST.read=1;save();
+  var a={book:book,ch:ch,verse:verse||0,z:z||verse||0,done:0};
+  if(replace){V={name:'reader',a:a};stopSpeak();render();window.scrollTo(0,0);}else go('reader',a);
+}
+function openRef(r){var p=parseRef(r);if(p)openChapter(p.book,p.ch,p.a,p.z);}
+
+/* ===== views ===== */
+function verChips(){return VLIST.map(function(k){return '<button class="chip'+(ST.ver===k?' sel':'')+'" data-act="ver" data-p="'+k+'">'+k+'</button>';}).join('');}
+function stop(cls,act,p,title,sub,num){return '<button class="stop '+cls+'" data-act="'+act+'" data-p="'+p+'"><span class="sn">'+num+'</span><span class="st"><b>'+title+'</b><small>'+sub+'</small></span></button>';}
+var VOD={open:0,snd:0};
+function vHome(){
+  var pool=[];TP.forEach(function(t){t[4].split(';').forEach(function(r){pool.push(r);});});
+  var d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000),ref=pool[day%pool.length],n=0;
+  var h='<h1>New Beginnings</h1>';
+  if(ST.read)h+='<button class="stop c1" data-act="cont"><span class="sn">1</span><span class="st"><b>Continue reading</b><small>'+esc(ST.book)+' chapter '+ST.ch+'</small></span></button>',++n;
+  else h+=stop('c2','go','start','New to the Bible? Start here','Plain answers to first questions',++n);
+  h+=stop('c3','go','topics','What am I going through?','Touch Points: '+TP.length+' everyday topics',++n);
+  h+=stop('c4','go','books','Read the Bible','Easy places to begin, or pick any book',++n);
+  h+=stop('c5','go','find','Look up a verse','Type something like John 3:16',++n);
+  h+=stop('c6','go','mine','My Bible place','My bookmarks and highlighted verses',++n);
+  if(ST.read)h+=stop('c2','go','start','New to the Bible? Start here','Plain answers to first questions',++n);
+  h+='<button class="stop c8" data-act="vod"><span class="sn">&#9733;</span><span class="st"><b>Verse for today</b><small>'+esc(ref)+' &middot; tap to '+(VOD.open?'close':'open')+'</small></span></button>';
+  if(VOD.open){var vt2=refText(ref);h+='<div class="vodp"><p style="font-size:var(--fs);font-weight:400;margin:0 0 8px">'+(vt2?esc(vt2):'<span class="note">Loading the verse&hellip;</span>')+'</p><button class="snd" data-act="vsnd" data-p="'+esc(ref)+'">&#128266; Sound: '+(VOD.snd?'ON (tap to stop)':'off (tap to hear)')+'</button> <button class="snd" data-act="ref" data-p="'+esc(ref)+'">Read the chapter</button></div>';}
+  h+='<div class="setrow"><button class="settab kg" data-act="go" data-p="know">&#10013; Know God personally</button><button class="settab" data-act="go" data-p="settings">&#9881; Bible version &amp; text size</button></div>';
+  return h;
+}
+function vSettings(){
+  var h='<h1>Bible version and text size</h1><p class="note">You will rarely need this page. Your choices are saved.</p>';
+  h+='<div class="card"><b>Bible version</b><div>'+verChips()+'</div><p class="note" style="margin:6px 0 0">'+esc(VN[ST.ver])+'</p></div>';
+  h+='<div class="card"><b>Text size</b><div><button class="chip" data-act="fs" data-p="-2">A&minus; Smaller</button><button class="chip" data-act="fs" data-p="2">A+ Larger</button></div><p style="font-size:var(--fs);font-weight:400">This is how the Bible text will look.</p></div>';
+  h+='<div class="card"><p><b>BBE</b> is the simplest, using only everyday words.</p><p><b>WEB</b> and <b>NHEB</b> are smooth, modern English.</p><p><b>BSB</b> is modern and very careful with the original.</p><p><b>KJV</b> is the classic old style that many people grew up with.</p></div>';
+  return h;
+}
+function vStart(){
+  var h='<h1>New here? Start here.</h1>';
+  h+='<h2>What is the Bible?</h2><p>The Bible is God\'s message to people. It is like a small library of 66 books, written by many people over hundreds of years. All of them point to one story: God loves people and made a way to bring them close to Him.</p>';
+  h+='<h2>How is it organized?</h2><p>It has two parts. The <b>Old Testament</b> (39 books) tells what happened before Jesus. The <b>New Testament</b> (27 books) tells about Jesus and the first Christians.</p>';
+  h+='<h2>How do I find a verse?</h2><p>A verse has an address with three parts. <b>John 3:16</b> means the book of John, chapter 3, verse 16. Use the <b>Look up a verse</b> button and type it in.</p>';
+  h+='<h2>Where should I begin?</h2>';
+  EASY.forEach(function(e){h+='<button class="btn" data-act="chap" data-p="'+esc(e[0])+'|1">'+esc(e[0])+'<small>'+esc(e[1])+'</small></button>';});
+  h+='<h2>Which Bible version should I use?</h2><p>A "version" is a translation. They all tell the same story in different words. You can switch any time with the version buttons on the home page or at the top of a chapter.</p><div class="card"><p><b>BBE</b> is the simplest, using only everyday words.</p><p><b>WEB</b> and <b>NHEB</b> are smooth, modern English.</p><p><b>BSB</b> is modern and very careful with the original.</p><p><b>KJV</b> is the classic old style that many people grew up with.</p></div>';
+  h+='<h2>How should I read?</h2><div class="card"><p>1. Read a little each day. One chapter is plenty.</p><p>2. Before you start, pray, \'God, help me understand.\'</p><p>3. Afterward, ask: What does this say about God? What does it say about people? Is there one thing I can do today?</p></div>';
+  h+='<h2>What if I do not understand something?</h2><p>That is normal for everyone. Keep going, and come back to it. You can also talk it over with a Christian friend or a pastor.</p>';
+  h+='<h2>What is prayer?</h2><p>Prayer is simply talking with God. You do not need special words.</p>';
+  h+='<button class="btn o" data-act="go" data-p="know">Know God personally</button>';
+  h+='<button class="btn t" data-act="go" data-p="topics">Touch Points: What am I going through?</button>';
+  return h;
+}
+function vKnow(){
+  var h='<h1>How to Know God Personally</h1><p class="note">Verses are from the '+esc(VN[ST.ver].split(' (')[0])+'.</p>';
+  function c(t,refs,x){return '<div class="kgc"><h3>'+t+'</h3>'+refs.map(verseBlock).join('')+(x||'')+'</div>';}
+  h+=c('1. God loves you and made you for Himself',['John 3:16']);
+  h+=c('2. We have all gone our own way',['Romans 3:23','Romans 6:23']);
+  h+=c('3. Jesus paid for it all',['Romans 5:8']);
+  h+=c('4. Receiving Him is a gift, by faith',['Ephesians 2:8-9','Romans 10:9','Revelation 3:20']);
+  h+='<div class="kgc"><h3>A simple prayer you can pray</h3><p id="kgp">Dear God, I know I have sinned and need You. I believe Jesus died for me and rose again. I open the door of my life and receive Him as my Savior and Lord. Thank You for forgiving me and making me Your child. Amen.</p><button class="chip" data-act="cp" data-p="kgp">Copy prayer</button></div>';
+  h+='<h2>My Response</h2><div class="kgc"><h3>Step 1. Tell us about your decision</h3><p>Tap below and fill out the short form. It opens on its own page, and nothing is shared except what you type.</p><a class="btn t" href="https://form.jotform.com/263223127721045" target="_blank" rel="noopener">Open the response form</a><p>After you submit, come back here and tap:</p><button class="chip" data-act="kgdone">I submitted the form</button></div>';
+  if(ST.steps.form)h+='<div class="kgc"><h3>Step 2. Share this with your family and your community</h3><p>Tell one person in your family and one person in your community what happened, and invite them to your next Wednesday night My Midweek Community meeting.</p><p id="kgmsg" style="border-left:5px solid #4CA8C9;padding-left:10px">I just took a step of faith and I want to share it with you. Come with me to My Midweek Community on Wednesday night. Everyone is welcome and there is good food.</p><button class="chip" data-act="cp" data-p="kgmsg">Copy message to send</button></div>';
+  var S=[['read','I read the good news'],['prayed','I prayed to receive Christ or recommitted my life'],['form','I filled out the response form'],['family','I told someone in my family'],['community','I told someone in my community'],['bible','I started reading my Bible (try the Gospel of John)']];
+  h+='<div class="kgc"><h3>My Steps (saved on this device)</h3>'+S.map(function(s){return '<label><input type="checkbox" data-kg="'+s[0]+'"'+(ST.steps[s[0]]?' checked':'')+'> '+s[1]+'</label>';}).join('')+(ST.steps.when?'<p class="note">Last updated: '+esc(ST.steps.when)+'</p>':'')+'</div>';
+  h+='<button class="btn" data-act="chap" data-p="John|1">Start reading the Gospel of John</button>';
+  h+='<div class="sig"><b>Living Pages Ministry</b><br><i>...written not with ink, but with the Spirit of the living God.</i> 2 Corinthians 3:3<br>Timothy Gidman, Contributor</div>';
+  return h;
+}
+function tpList(q){
+  q=(q||'').toLowerCase().trim();var h='',n=0;
+  Object.keys(GROUPS).forEach(function(g){
+    var items='';
+    TP.forEach(function(t,i){if(t[1]!==g)return;if(q&&(t[0]+' '+t[2]).toLowerCase().indexOf(q)<0)return;n++;items+='<button class="btn" data-act="topic" data-p="'+i+'">'+esc(t[0])+'<small>'+esc(t[2])+'</small></button>';});
+    if(items)h+='<details'+(q?' open':'')+'><summary>'+esc(GROUPS[g])+'</summary>'+items+'</details>';
+  });
+  return h||'<p class="note">Nothing matched. Try a simpler word, like worry, money, or lonely.</p>';
+}
+function vTopics(){return '<h1>Touch Points</h1><p class="sub">What am I going through? Pick what fits your life right now. You will get plain words about how it feels, where God is in it, and verses to read.</p><input type="search" id="tq" placeholder="Type a word, like worry or money" aria-label="Search topics"><div id="tpl">'+tpList('')+'</div>';}
+function vTopic(i){
+  i=+i;var t=TP[i],r=t[4].split(';');
+  var h='<p class="note">'+esc(GROUPS[t[1]])+'</p><h1>'+esc(t[0])+'</h1>';
+  h+='<h2>What this can feel like</h2><p>'+esc(t[2])+'</p>';
+  h+='<h2>Where God is in this</h2><p>'+esc(t[3])+'</p>';
+  h+='<h2>What the Bible says</h2>'+r.map(verseBlock).join('');
+  h+='<div class="try"><b>One small step</b><p>'+esc(t[5])+'</p></div>';
+  if(t[1]==='F'||t[0]==='Death of someone I love')h+='<p class="care">If you ever feel unsafe or think about hurting yourself, call or text 988 right away (U.S.), or call your local emergency number.</p>';
+  h+='<div class="pn">'+(i>0?'<button class="btn" data-act="topic" data-p="'+(i-1)+'" data-r="1">&larr; Previous</button>':'<span></span>')+(i<TP.length-1?'<button class="btn" data-act="topic" data-p="'+(i+1)+'" data-r="1">Next &rarr;</button>':'<span></span>')+'</div>';
+  return h;
+}
+function vBooks(){
+  var h='<h1>Read the Bible</h1><h2>Easy places to begin</h2>';
+  EASY.forEach(function(e){h+='<button class="btn" data-act="chap" data-p="'+esc(e[0])+'|1">'+esc(e[0])+'<small>'+esc(e[1])+'</small></button>';});
+  function g(l){return '<div class="grid">'+l.map(function(b){return '<button class="chip" data-act="book" data-p="'+esc(b)+'">'+esc(b)+'</button>';}).join('')+'</div>';}
+  h+='<h2>All books, Old Testament</h2>'+g(OT)+'<h2>All books, New Testament</h2>'+g(NT);
+  return h;
+}
+function vChapters(book){
+  var d=DATA[ST.ver],n=d&&d[book]?d[book].length:0;
+  if(!n){loadVer(ST.ver).then(function(){if(V.name==='chapters')render();});return '<h1>'+esc(book)+'</h1><p class="note">Loading&hellip;</p>';}
+  var h='<h1>'+esc(book)+'</h1><p>Pick a chapter.</p><div class="grid">';
+  for(var i=1;i<=n;i++)h+='<button class="chip num" data-act="chap" data-p="'+esc(book)+'|'+i+'">'+i+'</button>';
+  return h+'</div>';
+}
+function sndLbl(on){return on?'&#128266; Sound ON':'&#128264; Sound OFF';}
+function scLbl(on){return on?'&#8595; Scroll ON':'&#8595; Scroll OFF';}
+function rbarBot(){var r=document.querySelector('.rbar');return r?r.getBoundingClientRect().bottom:62;}
+function placeBar(){
+  var f=document.getElementById('fbar');if(!f)return;
+  if(V.name!=='reader'||!V.a){f.style.display='none';return;}
+  f.style.display='flex';
+  var p=document.getElementById('v'+(V.a.act||1)),min=rbarBot()+4,max=window.innerHeight-58,y=p?p.getBoundingClientRect().top-50:min;
+  f.style.top=Math.max(min,Math.min(max,y))+'px';
+}
+function placeSnd(){
+  if(!V.a)return;var o=document.querySelector('.rd p.act');if(o)o.classList.remove('act');
+  var p=document.getElementById('v'+(V.a.act||1));if(p)p.classList.add('act');placeBar();
+}
+function vReader(a){
+  var d=DATA[ST.ver];
+  if(!d){loadVer(ST.ver).then(function(){if(V.name==='reader')render();}).catch(function(){if(V.name==='reader'){V.a.err=1;render();}});
+    return a.err?'<h1>Could not load</h1><p>The Bible text could not be loaded. Check your connection and try again.</p><button class="btn" data-act="retry">Try again</button>':'<p class="note">Loading the Bible&hellip;</p>';}
+  var chs=d[a.book];if(!chs||!chs[a.ch-1])return '<p>That chapter was not found.</p>';
+  var ver=chs[a.ch-1],bmk=ST.bm.indexOf(a.book+'|'+a.ch)>-1;
+  var h='<div class="rbar"><button class="chip" data-act="prev">&larr; Prev</button><button class="chip" data-act="next">Next &rarr;</button><button class="chip" data-act="fs" data-p="-2">A&minus;</button><button class="chip" data-act="fs" data-p="2">A+</button><button class="chip'+(bmk?' sel':'')+'" data-act="bm">'+(bmk?'Bookmarked':'Bookmark')+'</button></div>';
+  h+='<h1>'+esc(a.book)+' '+a.ch+'</h1>';
+  h+='<div>'+verChips()+'<span class="note"> '+esc(VN[ST.ver])+'</span></div>';
+  h+='<p class="note">Tap any verse to move the Listen button to it. Tap a verse number to highlight it.</p><div class="rd">';
+  if(!a.act)a.act=a.verse||1;
+  ver.forEach(function(t,i){var n=i+1,hl=ST.hl[a.book+'|'+a.ch+'|'+n],mn=missNote(a.book,a.ch,n,t);if(mn){h+='<p id="v'+n+'" class="miss">'+mn+'</p>';return;}h+='<p id="v'+n+'" data-act="vtap" data-p="'+n+'" class="'+(hl?'hl':'')+(a.act===n?' act':'')+'"><button class="vn" data-act="vh" data-p="'+n+'">'+n+'</button>'+(t?esc(t):'<i class="note">(This verse is not in this version.)</i>')+'</p>';});
+  h+='</div><div class="pn"><button class="btn" data-act="prev">&larr; Previous chapter</button><button class="btn" data-act="next">Next chapter &rarr;</button></div>';
+  return h;
+}
+var MISS={"Matthew|17|21": "Howbeit this kind goeth not out but by prayer and fasting.", "Matthew|18|11": "For the Son of man is come to save that which was lost.", "Matthew|23|14": "Woe unto you, scribes and Pharisees, hypocrites! for ye devour widows’ houses, and for a pretence make long prayer: therefore ye shall receive the greater damnation.", "Mark|7|16": "If any man have ears to hear, let him hear.", "Mark|9|44": "Where their worm dieth not, and the fire is not quenched.", "Mark|9|46": "Where their worm dieth not, and the fire is not quenched.", "Mark|11|26": "But if ye do not forgive, neither will your Father which is in heaven forgive your trespasses.", "Mark|15|28": "And the scripture was fulfilled, which saith, And he was numbered with the transgressors.", "Luke|17|36": "Two men shall be in the field; the one shall be taken, and the other left.", "Luke|23|17": "(For of necessity he must release one unto them at the feast.)", "John|5|4": "For an angel went down at a certain season into the pool, and troubled the water: whosoever then first after the troubling of the water stepped in was made whole of whatsoever disease he had.", "Acts|8|37": "And Philip said, If thou believest with all thine heart, thou mayest. And he answered and said, I believe that Jesus Christ is the Son of God.", "Acts|15|34": "Notwithstanding it pleased Silas to abide there still.", "Acts|24|7": "But the chief captain Lysias came upon us, and with great violence took him away out of our hands,", "Acts|28|29": "And when he had said these words, the Jews departed, and had great reasoning among themselves.", "Romans|16|24": "The grace of our Lord Jesus Christ be with you all. Amen."};
+function missNote(book,ch,n,t){var k=MISS[book+'|'+ch+'|'+n];if(t||!k)return null;return '<b>Verse '+n+' is not in this version.</b> It is in older-style copies such as the King James (KJV):<span class="mt">&ldquo;'+esc(k)+'&rdquo;</span><span class="note">Tap KJV above to read it in place.</span>';}
+function vFind(){return '<h1>Look up a verse</h1><p>Type the book, chapter, and verse. Example: <b>John 3:16</b> or <b>Psalm 23</b></p><input type="text" id="fq" placeholder="Example: John 3:16" autocapitalize="words" aria-label="Verse to look up"><button class="btn o" data-act="find">Go</button><div id="fmsg" class="note"></div><button class="btn" data-act="go" data-p="books">Or pick a book from the list</button>';}
+function vMine(){
+  var h='<h1>My Bible place</h1>';
+  if(ST.read)h+='<button class="btn" data-act="cont">Continue reading<small>'+esc(ST.book)+' chapter '+ST.ch+'</small></button>';
+  h+='<h2>My bookmarks</h2>';
+  h+=ST.bm.length?ST.bm.map(function(b){var x=b.split('|');return '<button class="btn" data-act="chap" data-p="'+esc(b)+'">'+esc(x[0])+' '+x[1]+'</button>';}).join(''):'<p class="note">No bookmarks yet. Open a chapter and tap Bookmark.</p>';
+  h+='<h2>My highlighted verses</h2>';
+  var keys=Object.keys(ST.hl).filter(function(k){return ST.hl[k];});
+  h+=keys.length?keys.map(function(k){var x=k.split('|'),t=vt(x[0],+x[1],+x[2]);return '<div class="vs"><button class="ref" data-act="ref" data-p="'+esc(x[0]+' '+x[1]+':'+x[2])+'">'+esc(x[0]+' '+x[1]+':'+x[2])+'</button><div>'+(t?esc(t):'')+'</div></div>';}).join(''):'<p class="note">No highlights yet. In a chapter, tap a verse number.</p>';
+  if(keys.length&&!DATA[ST.ver])ensureMine();
+  return h;
+}
+function ensureMine(){loadVer(ST.ver).then(function(){if(V.name==='mine')render();}).catch(function(){});}
+var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,topic:vTopic,books:vBooks,chapters:vChapters,reader:vReader,find:vFind,mine:vMine};
+
+function render(){
+  var home=V.name==='home';
+  app.innerHTML='<div class="top">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">New Beginnings</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v12 &middot; Living Pages Ministry</div></div>';
+  if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
+  if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
+  if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
+    V.a.done=1;
+    if(V.a.verse){for(var n=V.a.verse;n<=V.a.z;n++){var e=document.getElementById('v'+n);if(e)e.classList.add('fl');}
+      var f=document.getElementById('v'+V.a.verse);if(f)setTimeout(function(){f.scrollIntoView({block:'center'});},60);}
+  }
+}
+
+/* ===== listen (read aloud) ===== */
+var SP={on:false,i:0,tok:0},SC={on:0,t:0,key:''};
+function readLine(){var t=rbarBot();return t+(window.innerHeight-t)*0.35;}
+function syncBar(){var b=document.getElementById('scb');if(b){b.innerHTML=scLbl(SC.on);b.classList.toggle('son',!!SC.on);}var l=document.getElementById('snb');if(l){l.innerHTML=sndLbl(SP.on);l.classList.toggle('lon',!!SP.on);}}
+function stopScroll(){SC.on=0;cancelAnimationFrame(SC.raf);syncBar();}
+function pickActive(){
+  if(V.name!=='reader')return;var line=readLine(),ps=document.querySelectorAll('.rd p[id^=v]'),best=0;
+  for(var i=0;i<ps.length;i++){var r=ps[i].getBoundingClientRect();if(r.top<=line)best=i+1;else break;}
+  if(best&&best!==V.a.act){V.a.act=best;placeSnd();}
+}
+function scrollLoop(ts){
+  if(!SC.on||V.name!=='reader')return;
+  var dt=SC.last?Math.min(ts-SC.last,100):16;SC.last=ts;
+  if(!SP.on&&!SC.pause){
+    var pps=(ST.fs*1.55)/2.4;
+    SC.acc=(SC.acc||0)+pps*dt/1000;var d=Math.floor(SC.acc);
+    if(d>=1){SC.acc-=d;window.scrollBy(0,d);}
+    pickActive();
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2){stopScroll();return;}
+  }
+  SC.raf=requestAnimationFrame(scrollLoop);
+}
+function toggleScroll(){
+  if(SC.on){stopScroll();return;}
+  SC.on=1;SC.key=V.a.book+'|'+V.a.ch;SC.last=0;SC.acc=0;
+  var el=document.getElementById('v'+(V.a.act||1));if(el)window.scrollBy(0,el.getBoundingClientRect().top-readLine());
+  syncBar();SC.raf=requestAnimationFrame(scrollLoop);
+}
+function stopSpeak(){SP.on=false;VOD.snd=0;try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}var s=document.querySelector('.rd p.spk');if(s)s.classList.remove('spk');var b=document.querySelector('[data-act=listen]');if(b){b.innerHTML=sndLbl(false);b.classList.remove('lon');}}
+function speakNext(list){
+  if(!SP.on)return;
+  var old=document.querySelector('.rd p.spk');if(old)old.classList.remove('spk');
+  while(SP.i<list.length&&!list[SP.i])SP.i++;
+  if(SP.i>=list.length){stopSpeak();return;}
+  V.a.act=SP.i+1;placeSnd();
+  var el=document.getElementById('v'+(SP.i+1));if(el){el.classList.add('spk');el.scrollIntoView({block:'center'});}
+  var tok=++SP.tok,u=new SpeechSynthesisUtterance(list[SP.i]);u.lang='en-US';u.rate=.95;
+  u.onend=function(){if(SP.on&&tok===SP.tok){SP.i++;speakNext(list);}};
+  u.onerror=function(e){if(tok!==SP.tok)return;if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(SP.on)stopSpeak();};
+  speechSynthesis.speak(u);
+}
+function curList(){return DATA[ST.ver][V.a.book][V.a.ch-1];}
+function listen(){
+  if(SP.on){stopSpeak();return;}
+  try{if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){SP.on=false;alert_msg('The Claude app window cannot read aloud. Open this Bible in Chrome to use Listen.');return;}
+    var list=curList();SP.on=true;SP.i=(V.a.act||1)-1;
+    var b=document.getElementById('snb');if(b){b.innerHTML=sndLbl(true);b.classList.add('lon');}
+    speechSynthesis.cancel();speakNext(list);
+  }catch(e){SP.on=false;alert_msg('Reading aloud is not available on this device or browser.');}
+}
+function tapVerse(p){
+  var n=+p;if(!V.a||V.name!=='reader')return;V.a.act=n;placeSnd();if(SC.on){var el=document.getElementById('v'+n);if(el)window.scrollBy(0,el.getBoundingClientRect().top-readLine());}
+  if(SP.on){try{speechSynthesis.cancel();}catch(e){}SP.i=n-1;speakNext(curList());}
+}
+function alert_msg(t){var m=document.getElementById('fmsg');if(m){m.textContent=t;return;}var d=document.createElement('div');d.className='card';d.textContent=t;var w=document.querySelector('.wrap');if(w)w.insertBefore(d,w.firstChild);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},4000);}
+
+/* ===== look-up ===== */
+function normBook(s){
+  s=s.toLowerCase().replace(/\./g,'').replace(/\s+/g,' ').trim();
+  if(s==='psalm')s='psalms';if(s==='song of songs'||s==='songs'||s==='song')s='song of solomon';
+  s=s.replace(/^(first|i) /,'1 ').replace(/^(second|ii) /,'2 ').replace(/^(third|iii) /,'3 ');
+  var i,ex=ALL.filter(function(b){return b.toLowerCase()===s;});if(ex.length)return ex[0];
+  var pre=ALL.filter(function(b){return b.toLowerCase().indexOf(s)===0;});if(pre.length===1)return pre[0];
+  return null;
+}
+function doFind(){
+  var q=(document.getElementById('fq').value||'').trim(),msg=document.getElementById('fmsg');
+  var m=/^((?:[1-3]|first|second|third|i|ii|iii)?\s?[A-Za-z][A-Za-z ]*?)\s+(\d+)(?:\s*[:.]\s*(\d+)(?:\s*-\s*(\d+))?)?$/i.exec(q);
+  if(!m){msg.textContent='Please type a book and chapter, like John 3:16.';return;}
+  var b=normBook(m[1]);if(!b){msg.textContent='I could not find that book. Check the spelling, or pick a book from the list.';return;}
+  loadVer(ST.ver).then(function(){var d=DATA[ST.ver][b],ch=+m[2];if(!d||ch<1||ch>d.length){msg.textContent=b+' has '+(d?d.length:'')+' chapters. Try a smaller number.';return;}openChapter(b,ch,m[3]?+m[3]:0,m[4]?+m[4]:(m[3]?+m[3]:0));}).catch(function(){msg.textContent='Could not load the Bible text. Check your connection.';});
+}
+function step(dir){
+  var a=V.a,i=ALL.indexOf(a.book),d=DATA[ST.ver],n=d[a.book].length,b=a.book,c=a.ch+dir;
+  if(c<1){if(i===0)return;b=ALL[i-1];c=d[b].length;}else if(c>n){if(i===ALL.length-1)return;b=ALL[i+1];c=1;}
+  openChapter(b,c,0,0,true);
+}
+function cp(id,btn){
+  var el=document.getElementById(id),t=el.innerText,old=btn.textContent;
+  function ok(){btn.textContent='COPIED!';setTimeout(function(){btn.textContent=old;},2500);}
+  function fb(){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected. Press and hold, then Copy';}catch(e){}}
+  try{navigator.clipboard.writeText(t).then(ok,fb);}catch(e){fb();}
+}
+
+/* ===== actions ===== */
+var ACT={
+  back:goBack,home:goHome,
+  vod:function(){VOD.open=VOD.open?0:1;stopSpeak();var y=window.scrollY;render();window.scrollTo(0,y);},
+  vsnd:function(p,t){if(VOD.snd){stopSpeak();t.innerHTML='&#128266; Sound: off (tap to hear)';return;}var x=refText(p);if(!x||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(p.replace(/:/,' verse ')+'. '+x);u.lang='en-US';u.onend=function(){VOD.snd=0;var b=document.querySelector('[data-act=vsnd]');if(b)b.innerHTML='&#128266; Sound: off (tap to hear)';};VOD.snd=1;t.innerHTML='&#128266; Sound: ON (tap to stop)';speechSynthesis.speak(u);}catch(e){VOD.snd=0;}},
+  go:function(p){go(p,null);},
+  topic:function(p,t){go('topic',p,!!t.getAttribute('data-r'));},
+  book:function(p){go('chapters',p);if(!DATA[ST.ver])loadVer(ST.ver).then(function(){if(V.name==='chapters')render();});},
+  chap:function(p){var x=p.split('|');openChapter(x[0],+x[1]);},
+  ref:function(p){openRef(p);},
+  cont:function(){openChapter(ST.book,ST.ch);},
+  vh:function(p,t){var k=V.a.book+'|'+V.a.ch+'|'+p;if(ST.hl[k])delete ST.hl[k];else ST.hl[k]=1;save();var e=document.getElementById('v'+p);if(e){e.classList.toggle('hl',!!ST.hl[k]);e.classList.remove('fl');}},
+  fs:function(p){ST.fs=Math.max(18,Math.min(40,ST.fs+(+p)));save();document.documentElement.style.setProperty('--fs',ST.fs+'px');},
+  ver:function(p){if(ST.ver===p)return;stopSpeak();ST.ver=p;save();var a=V.a,rd=V.name==='reader'&&a;if(rd){a.err=0;a.done=1;}var y=window.scrollY;render();window.scrollTo(0,y);loadVer(p).then(function(){var yy=window.scrollY;render();window.scrollTo(0,yy);}).catch(function(){if(rd){a.err=1;render();}});},
+  listen:listen,scroll:toggleScroll,vtap:function(p){tapVerse(p);},
+  prev:function(){stopSpeak();step(-1);},next:function(){stopSpeak();step(1);},
+  bm:function(){var k=V.a.book+'|'+V.a.ch,i=ST.bm.indexOf(k);if(i>-1)ST.bm.splice(i,1);else ST.bm.push(k);save();var y=window.scrollY;V.a.done=1;render();window.scrollTo(0,y);},
+  find:doFind,retry:function(){V.a.err=0;render();},
+  cp:function(p,t){cp(p,t);},
+  kgdone:function(){ST.steps.form=true;ST.steps.when=new Date().toLocaleDateString();save();var y=window.scrollY;render();window.scrollTo(0,y);}
+};
+app.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var f=ACT[t.getAttribute('data-act')];if(f)f(t.getAttribute('data-p'),t);});
+app.addEventListener('input',function(e){if(e.target.id==='tq'){document.getElementById('tpl').innerHTML=tpList(e.target.value);}});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='fq'){e.preventDefault();doFind();}});
+app.addEventListener('change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-kg');if(!k)return;ST.steps[k]=e.target.checked;ST.steps.when=new Date().toLocaleDateString();save();});
+
+var fb=document.createElement('div');fb.id='fbar';fb.innerHTML='<button id="snb" class="snb" data-act="listen">'+sndLbl(0)+'</button><button id="scb" class="scb" data-act="scroll">'+scLbl(0)+'</button>';document.body.appendChild(fb);
+fb.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(!t)return;var f=ACT[t.getAttribute('data-act')];if(f)f(null,t);syncBar();});
+window.addEventListener('scroll',placeBar,{passive:true});window.addEventListener('resize',placeBar);
+document.addEventListener('touchstart',function(){SC.pause=true;clearTimeout(SC.pt);},{passive:true});
+document.addEventListener('touchend',function(){clearTimeout(SC.pt);SC.pt=setTimeout(function(){SC.pause=false;},1500);},{passive:true});
+render();ensureText();
+(function(){
+  var o=document.createElement('div');o.id='intro';o.setAttribute('aria-label','Opening the Bible. Tap to skip.');
+  var lines='<i></i><i></i><i></i><i></i><i></i>';
+  var h='<div class="ih">Interactive Bibles<br>Come Alive</div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>New Beginnings</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
+  var i;for(i=0;i<7;i++)h+='<div class="lf f" style="animation-delay:'+(0.5+i*0.13).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
+  for(i=0;i<7;i++)h+='<div class="lf b" style="animation-delay:'+(1.85+i*0.13).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
+  o.innerHTML=h+'<div class="spine"></div><div class="ribbon"></div></div><div class="is">Living Pages Ministry</div>';
+  document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+  var done=0;function finish(){if(done)return;done=1;document.documentElement.style.overflow='';o.classList.add('out');app.classList.add('opening');setTimeout(function(){o.remove();},500);setTimeout(function(){app.classList.remove('opening');},1100);}
+  o.addEventListener('click',finish);setTimeout(finish,3400);
+})();
+})();
+</script>
+</body></html>
