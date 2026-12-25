@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v17</title>
+<title>LPM-IBA New Beginnings v18</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -116,6 +116,10 @@ a.btn{text-decoration:none;color:inherit}
 #fbar .snb{background:#b3261e}#fbar .snb.lon{background:#1f7a3f}
 #fbar .scb{background:#6b2f8f}#fbar .scb.son{background:#1554b0}
 .rd p.act{margin-top:66px}
+
+.doc .stop b,.doc .stop small,.doc .stop .sn::before,.doc .stop::after{color:#000;font-weight:900}
+.doc .stop.c1 .sn{counter-increment:none}.doc .stop.c1 .sn::before{content:"\25B6"}
+.doc .stop.setst{background:linear-gradient(100deg,#a9d3e6,#e6f5fc 50%,#b4daea);border:3px solid #123f63;margin:4px -2px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -243,15 +247,16 @@ function vHome(){
   var d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000),ref=pool[day%pool.length],n=0;
   var h='<div class="doc">';
   if(ST.read)h+='<button class="stop c1" data-act="cont"><span class="sn">1</span><span class="st"><b>Continue reading</b><small>'+esc(ST.book)+' chapter '+ST.ch+'</small></span></button>',++n;
-  h+=stop('c2','go','start','New to the Bible? Start here','Plain answers to first questions',++n);
   h+=stop('c7','go','know','Know God personally','The most important step',++n);
-  h+=stop('c3','go','topics','What am I going through?','Touch Points: '+TP.length+' everyday topics',++n);
-  h+=stop('c4','go','books','Read the Bible','Easy places to begin, or pick any book',++n);
   h+='<button class="stop c8" data-act="vod"><span class="sn">'+(++n)+'</span><span class="st"><b>Verse for today</b><small>'+esc(ref)+' &middot; tap to '+(VOD.open?'close':'open')+'</small></span></button>';
   if(VOD.open){var vt2=refText(ref);h+='<div class="vodp"><p style="font-size:var(--fs);font-weight:400;margin:0 0 8px">'+(vt2?esc(vt2):'<span class="note">Loading the verse&hellip;</span>')+'</p><button class="snd" data-act="vsnd" data-p="'+esc(ref)+'">&#128266; Sound: '+(VOD.snd?'ON (tap to stop)':'off (tap to hear)')+'</button> <button class="snd" data-act="ref" data-p="'+esc(ref)+'">Read the chapter</button></div>';}
-  h+=stop('c5','go','find','Look up a verse','Type something like John 3:16',++n);
   h+=stop('c6','go','mine','My Bible place','My bookmarks and highlighted verses',++n);
-  h+='</div><div class="setdoc"><button class="stop" data-act="go" data-p="settings"><span class="sn">&#9881;</span><span><b>Bible Versions &amp; Settings</b><small>Choose your Bible version and text size</small></span></button></div>';
+  h+=stop('c2','go','start','New to the Bible? Start here','Plain answers to first questions',++n);
+  h+=stop('c5','go','find','Look up a verse','Type something like John 3:16',++n);
+  h+=stop('c4','go','books','Read the Bible','Easy places to begin, or pick any book',++n);
+  h+='<button class="stop setst" data-act="go" data-p="settings"><span class="sn">&#9881;</span><span><b>Bible Versions &amp; Settings</b><small>Choose your Bible version and text size</small></span></button>';
+  h+=stop('c3','go','topics','What am I going through?','Touch Points: '+TP.length+' everyday topics',++n);
+  h+='</div>';
   return h;
 }
 function vSettings(){
@@ -375,7 +380,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v17 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v18 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
