@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v25</title>
+<title>LPM-IBA New Beginnings v26</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -172,7 +172,10 @@ html.hi #intro .pg{color:#000;font-weight:900;font-size:calc(var(--w)*.085);line
 html.hi #intro .ih,html.hi #intro .is{color:#000;text-shadow:none}
 /* v25 */
 .spr{text-align:center;color:#000;font:700 18px Georgia,serif}.spr input{width:100%;height:44px}.spr .vends{display:flex;justify-content:space-between}
-#spd{position:fixed;left:12px;right:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:60;background:#fff;border:3px solid #000;border-radius:16px;padding:8px 16px}
+#spd{position:fixed;left:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));z-index:60}
+#spb{position:relative;z-index:2;margin-left:10px;width:78px;height:78px;border-radius:50%;background:#e8590c;color:#fff;border:3px solid #140a02;font:900 18px Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+#spd .spp{position:fixed;left:98px;right:10px;bottom:calc(30px + env(safe-area-inset-bottom,0px));background:#fff;border:3px solid #000;border-radius:16px;padding:6px 14px;transform:translateX(-130%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+#spd.open .spp{transform:none;visibility:visible}
 </style></head>
 <body>
 <div id="app"></div>
@@ -275,7 +278,7 @@ applyVis();
 /* ===== v25 Talking speed ===== */
 function spRate(){return ST.rate||.95;}
 function spSlider(){return '<div class="spr"><b>Talking speed</b><input type="range" min="0.5" max="1.5" step="0.05" value="'+spRate()+'" aria-label="Talking speed"><div class="vends"><span>Slower</span><span>Faster</span></div></div>';}
-function spShow(on){var d=document.getElementById('spd');if(!d){if(!on)return;d=document.createElement('div');d.id='spd';d.innerHTML=spSlider();document.body.appendChild(d);}d.style.display=on?'block':'none';document.body.style.paddingBottom=on?'150px':'';}
+function spShow(on){var d=document.getElementById('spd');if(!d){if(!on)return;d=document.createElement('div');d.id='spd';d.innerHTML='<div class="spp">'+spSlider()+'</div><button type="button" id="spb" aria-expanded="false">Speed</button>';document.body.appendChild(d);d.querySelector('#spb').addEventListener('click',function(){var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);this.innerHTML=o?'Close':'Speed';});}d.style.display=on?'block':'none';document.body.style.paddingBottom=on?'130px':'';}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.spr')){ST.rate=+e.target.value;save();[].forEach.call(document.querySelectorAll('.spr input'),function(i){i.value=ST.rate;});}});
 document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.spr')&&SP.on){speechSynthesis.cancel();speakNext(curList());}});
 
@@ -447,10 +450,11 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v25 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v26 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
+  spShow(V.name==='reader');
   if(V.name==='reader'&&V.a&&!V.a.done&&DATA[ST.ver]){
     V.a.done=1;
     if(V.a.verse){for(var n=V.a.verse;n<=V.a.z;n++){var e=document.getElementById('v'+n);if(e)e.classList.add('fl');}
@@ -486,15 +490,15 @@ function toggleScroll(){
   var el=document.getElementById('v'+(V.a.act||1));if(el)window.scrollBy(0,el.getBoundingClientRect().top-readLine());
   syncBar();SC.raf=requestAnimationFrame(scrollLoop);
 }
-function stopSpeak(){spShow(false);SP.on=false;VOD.snd=0;try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}var s=document.querySelector('.rd p.spk');if(s)s.classList.remove('spk');var b=document.querySelector('[data-act=listen]');if(b){b.innerHTML=sndLbl(false);b.classList.remove('lon');}}
+function stopSpeak(){SP.on=false;VOD.snd=0;try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}var s=document.querySelector('.rd p.spk');if(s)s.classList.remove('spk');var b=document.querySelector('[data-act=listen]');if(b){b.innerHTML=sndLbl(false);b.classList.remove('lon');}}
 function speakNext(list){
   if(!SP.on)return;
   var old=document.querySelector('.rd p.spk');if(old)old.classList.remove('spk');
   while(SP.i<list.length&&!list[SP.i])SP.i++;
   if(SP.i>=list.length){stopSpeak();return;}
   V.a.act=SP.i+1;placeSnd();
-  var el=document.getElementById('v'+(SP.i+1));if(el){el.classList.add('spk');el.scrollIntoView({block:'center'});}
-  var tok=++SP.tok,u=new SpeechSynthesisUtterance(list[SP.i]);u.lang='en-US';u.rate=spRate();spShow(true);
+  var el=document.getElementById('v'+(SP.i+1));if(el){el.classList.add('spk');if(SC.on)el.scrollIntoView({block:'center'});}
+  var tok=++SP.tok,u=new SpeechSynthesisUtterance(list[SP.i]);u.lang='en-US';u.rate=spRate();
   u.onend=function(){if(SP.on&&tok===SP.tok){SP.i++;speakNext(list);}};
   u.onerror=function(e){if(tok!==SP.tok)return;if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(SP.on)stopSpeak();};
   speechSynthesis.speak(u);
