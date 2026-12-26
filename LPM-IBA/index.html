@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v26</title>
+<title>LPM-IBA New Beginnings v27</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -172,9 +172,9 @@ html.hi #intro .pg{color:#000;font-weight:900;font-size:calc(var(--w)*.085);line
 html.hi #intro .ih,html.hi #intro .is{color:#000;text-shadow:none}
 /* v25 */
 .spr{text-align:center;color:#000;font:700 18px Georgia,serif}.spr input{width:100%;height:44px}.spr .vends{display:flex;justify-content:space-between}
-#spd{position:fixed;left:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));z-index:60}
-#spb{position:relative;z-index:2;margin-left:10px;width:78px;height:78px;border-radius:50%;background:#e8590c;color:#fff;border:3px solid #140a02;font:900 18px Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.4)}
-#spd .spp{position:fixed;left:98px;right:10px;bottom:calc(30px + env(safe-area-inset-bottom,0px));background:#fff;border:3px solid #000;border-radius:16px;padding:6px 14px;transform:translateX(-130%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+#spt{margin-right:auto;flex:0 0 auto;min-height:46px;padding:4px 14px;background:#e8590c;color:#fff;border:3px solid #fff;border-radius:24px;font:900 18px Georgia,serif}
+.top:has(#spt){column-gap:8px}.top:has(#spt) .tb{min-width:0;flex:0 0 auto;padding-left:14px;padding-right:14px}
+#spd .spp{position:fixed;left:8px;right:8px;z-index:70;background:#fff;border:3px solid #000;border-radius:16px;padding:6px 14px;transform:translateX(-110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
 #spd.open .spp{transform:none;visibility:visible}
 </style></head>
 <body>
@@ -278,7 +278,9 @@ applyVis();
 /* ===== v25 Talking speed ===== */
 function spRate(){return ST.rate||.95;}
 function spSlider(){return '<div class="spr"><b>Talking speed</b><input type="range" min="0.5" max="1.5" step="0.05" value="'+spRate()+'" aria-label="Talking speed"><div class="vends"><span>Slower</span><span>Faster</span></div></div>';}
-function spShow(on){var d=document.getElementById('spd');if(!d){if(!on)return;d=document.createElement('div');d.id='spd';d.innerHTML='<div class="spp">'+spSlider()+'</div><button type="button" id="spb" aria-expanded="false">Speed</button>';document.body.appendChild(d);d.querySelector('#spb').addEventListener('click',function(){var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);this.innerHTML=o?'Close':'Speed';});}d.style.display=on?'block':'none';document.body.style.paddingBottom=on?'130px':'';}
+function spShow(on){var d=document.getElementById('spd');if(!d){if(!on)return;d=document.createElement('div');d.id='spd';d.innerHTML='<div class="spp">'+spSlider()+'</div>';document.body.appendChild(d);}if(!on){d.classList.remove('open');return;}spPlace();}
+function spPlace(){var d=document.getElementById('spd'),t=document.querySelector('.top'),b=document.getElementById('spt');if(!d||!t)return;d.querySelector('.spp').style.top=(t.getBoundingClientRect().bottom+6)+'px';if(b){var o=d.classList.contains('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'Close':'Speed';}}
+function spToggle(){var d=document.getElementById('spd');if(d){d.classList.toggle('open');spPlace();}}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.spr')){ST.rate=+e.target.value;save();[].forEach.call(document.querySelectorAll('.spr input'),function(i){i.value=ST.rate;});}});
 document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.spr')&&SP.on){speechSynthesis.cancel();speakNext(curList());}});
 
@@ -450,7 +452,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v26 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v27 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
@@ -476,7 +478,7 @@ function scrollLoop(ts){
   if(!SC.on||V.name!=='reader')return;
   var dt=SC.last?Math.min(ts-SC.last,100):16;SC.last=ts;
   if(!SP.on&&!SC.pause){
-    var pps=(ST.fs*1.55)/2.4;
+    var pps=ST.fs*1.4;
     SC.acc=(SC.acc||0)+pps*dt/1000;var d=Math.floor(SC.acc);
     if(d>=1){SC.acc-=d;window.scrollBy(0,d);}
     pickActive();
@@ -486,7 +488,7 @@ function scrollLoop(ts){
 }
 function toggleScroll(){
   if(SC.on){stopScroll();return;}
-  SC.on=1;SC.key=V.a.book+'|'+V.a.ch;SC.last=0;SC.acc=0;
+  SC.on=1;SC.pause=false;clearTimeout(SC.pt);SC.key=V.a.book+'|'+V.a.ch;SC.last=0;SC.acc=0;
   var el=document.getElementById('v'+(V.a.act||1));if(el)window.scrollBy(0,el.getBoundingClientRect().top-readLine());
   syncBar();SC.raf=requestAnimationFrame(scrollLoop);
 }
@@ -560,7 +562,7 @@ var ACT={
   vh:function(p,t){var k=V.a.book+'|'+V.a.ch+'|'+p;if(ST.hl[k])delete ST.hl[k];else ST.hl[k]=1;save();var e=document.getElementById('v'+p);if(e){e.classList.toggle('hl',!!ST.hl[k]);e.classList.remove('fl');}},
   fs:function(p){ST.fs=Math.max(18,Math.min(40,ST.fs+(+p)));save();applyVis();},
   ver:function(p){if(ST.ver===p)return;stopSpeak();ST.ver=p;save();var a=V.a,rd=V.name==='reader'&&a;if(rd){a.err=0;a.done=1;}var y=window.scrollY;render();window.scrollTo(0,y);loadVer(p).then(function(){var yy=window.scrollY;render();window.scrollTo(0,yy);}).catch(function(){if(rd){a.err=1;render();}});},
-  listen:listen,scroll:toggleScroll,vtap:function(p){tapVerse(p);},
+  listen:listen,scroll:toggleScroll,spd:spToggle,vtap:function(p){tapVerse(p);},
   prev:function(){stopSpeak();step(-1);},next:function(){stopSpeak();step(1);},
   bm:function(){var k=V.a.book+'|'+V.a.ch,i=ST.bm.indexOf(k);if(i>-1)ST.bm.splice(i,1);else ST.bm.push(k);save();var y=window.scrollY;V.a.done=1;render();window.scrollTo(0,y);},
   find:doFind,retry:function(){V.a.err=0;render();},
@@ -577,6 +579,8 @@ fb.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(
 window.addEventListener('scroll',placeBar,{passive:true});window.addEventListener('resize',placeBar);
 document.addEventListener('touchstart',function(){SC.pause=true;clearTimeout(SC.pt);},{passive:true});
 document.addEventListener('touchend',function(){clearTimeout(SC.pt);SC.pt=setTimeout(function(){SC.pause=false;},1500);},{passive:true});
+document.addEventListener('touchcancel',function(){clearTimeout(SC.pt);SC.pt=setTimeout(function(){SC.pause=false;},1500);},{passive:true});
+document.getElementById('fbar').addEventListener('touchend',function(){setTimeout(function(){SC.pause=false;clearTimeout(SC.pt);},0);},{passive:true});
 render();
 (function(){
   var o=document.createElement('div');o.id='intro';o.setAttribute('aria-label','Opening the Bible. Tap to skip.');
