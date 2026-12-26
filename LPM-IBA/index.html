@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v23</title>
+<title>LPM-IBA New Beginnings v24</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -164,7 +164,7 @@ html.hi .doc .stop small,html.hi .setdoc .stop small{font-size:20px;color:#000}
 html.hi .top{background:#000;border-bottom-color:#ffd400}
 html.hi .ttl{color:#ffe600;text-shadow:none}
 html.hi .top .tb{background:#ffd400;color:#000;border-color:#fff}
-html.hi .rd p.hl{background:#ffe600}html.hi .rd p.act{background:#cfe6ff}
+html.hi .rd p.act,html.hi .rd p.spk{background:#58b4f0;box-shadow:inset 10px 0 0 #003a8c;padding-left:16px}html.hi .rd p.fl{background:#ff9a2a}html.hi .rd p.hl{background:#ffd400}html.hi .vn{background:#fff;color:#000;border:3px solid #000}
 html.hi .ref{color:#6b0000}
 html.hi #intro{background:#fff}
 html.hi #intro .bk{height:40vh}
@@ -437,7 +437,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v23 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v24 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
