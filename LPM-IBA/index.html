@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v29</title>
+<title>LPM-IBA New Beginnings v30</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -115,8 +115,8 @@ a.btn{text-decoration:none;color:inherit}
 #fbar .snb,#fbar .scb{flex:1;max-width:220px;min-height:52px;font:900 18px Georgia,serif;color:#fff;border:3px solid #140a02}
 #fbar .snb{background:#b3261e}#fbar .snb.lon{background:#1f7a3f}
 #fbar .scb{background:#6b2f8f}#fbar .scb.son{background:#1554b0}
-#fbar{top:auto!important;bottom:calc(28px + env(safe-area-inset-bottom));justify-content:center}
-.rd{padding-bottom:100px}
+.top{flex-wrap:wrap}
+.top #fbar{position:static;width:100%;justify-content:center;padding:4px 0 0}
 
 .doc .stop b,.doc .stop small,.doc .stop .sn::before,.doc .stop::after{color:#000;font-weight:900}
 .doc .stop.c1 .sn{counter-increment:none}.doc .stop.c1 .sn::before{content:"\25B6"}
@@ -449,10 +449,12 @@ function vMine(){
 function ensureMine(){loadVer(ST.ver).then(function(){if(V.name==='mine')render();}).catch(function(){});}
 var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,topic:vTopic,books:vBooks,chapters:vChapters,reader:vReader,find:vFind,mine:vMine};
 
+var fbEl;
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v29 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v30 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
+  var fbr=document.getElementById('fbar')||fbEl;if(fbr&&V.name==='reader'){app.querySelector('.top').appendChild(fbr);fbr.style.display='flex';}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
   spShow(V.name==='reader');
@@ -572,8 +574,8 @@ app.addEventListener('input',function(e){if(e.target.id==='tq'){document.getElem
 app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='fq'){e.preventDefault();doFind();}});
 app.addEventListener('change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-kg');if(!k)return;ST.steps[k]=e.target.checked;ST.steps.when=new Date().toLocaleDateString();save();});
 
-var fb=document.createElement('div');fb.id='fbar';fb.innerHTML='<button id="snb" class="snb" data-act="listen">'+sndLbl(0)+'</button><button id="scb" class="scb" data-act="scroll">'+scLbl(0)+'</button>';document.body.appendChild(fb);
-fb.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(!t)return;var f=ACT[t.getAttribute('data-act')];if(f)f(null,t);syncBar();});
+var fb=fbEl=document.createElement('div');fb.id='fbar';fb.innerHTML='<button id="snb" class="snb" data-act="listen">'+sndLbl(0)+'</button><button id="scb" class="scb" data-act="scroll">'+scLbl(0)+'</button>';document.body.appendChild(fb);
+fb.addEventListener('click',function(e){e.stopPropagation();var t=e.target.closest('[data-act]');if(!t)return;var f=ACT[t.getAttribute('data-act')];if(f)f(null,t);syncBar();});
 window.addEventListener('scroll',placeBar,{passive:true});window.addEventListener('resize',placeBar);
 document.addEventListener('touchstart',function(){SC.pause=true;clearTimeout(SC.pt);},{passive:true});
 document.addEventListener('touchend',function(){clearTimeout(SC.pt);SC.pt=setTimeout(function(){SC.pause=false;},1500);},{passive:true});

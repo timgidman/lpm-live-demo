@@ -1,0 +1,12 @@
+# Interactive Bible New Beginnings - change log (newest first)
+
+| Version | Change | Result |
+|---|---|---|
+| v30 | Sound and Scroll moved into the top bar. | Waiting for Tim's phone test |
+| v29 | Buttons fixed at bottom; Scroll ON starts from current spot. | Tim: buttons not seen there |
+| v28 | Scroll made separate from voice. | Tim: Scroll OFF still failed. Button moved with the verse and Scroll ON jumped to verse 1 |
+| v27 | Speed button to top left; faster scroll. | Tim: still scrolls when sound is on |
+| v26 | Speed slides out; voice stops moving the page when Scroll is OFF (first version to do this). | Tim: still failed |
+| v25 | Talking speed slider. | Tim: Scroll OFF does not stop scrolling |
+| v23-v24 | Extra Bright mode and highlight fix. | Highlight fix requested after v23 |
+| v12-v22 | Earlier versions. Voice moved the page even with Scroll OFF. v17 put the buttons above the current verse. | |
