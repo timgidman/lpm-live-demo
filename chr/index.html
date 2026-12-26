@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><title>LPM-CHR LPM-Christmas v2</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><title>LPM-CHR LPM-Christmas v3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#2a1608;color:#000;font-family:Georgia,serif;font-size:18px;font-weight:700}
 .wrap{max-width:520px;margin:0 auto;padding:12px 12px 40px}.ver{text-align:center;color:#f5deb3;margin:6px 0}
@@ -18,14 +18,14 @@ h2{color:#f5deb3;font-size:20px;margin:10px 0 4px}
 .ly.open{display:block}.ly p{margin:3px 0;color:#d8d8d8}.ly p.cur{color:#FFD700;font-weight:700}
 .go{display:block;margin:18px auto 0;width:92%;text-align:center;background:#f28c28;color:#000;border:3px solid #000;border-radius:10px;padding:12px;text-decoration:none}
 .sig{margin-top:22px;text-align:center;color:#f5deb3}.sig i{display:block;margin:4px 0}
-</style></head><body><div class="wrap"><div class="ver">LPM-CHR v2</div>
+</style></head><body><div class="wrap"><div class="ver">LPM-CHR v3</div>
 <div class="juke"><div class="arch"><h1>LPM-Christmas</h1><p>Christmas gospel music</p></div>
-<h2>Songs - 5</h2><div id="list"></div>
+<h2>Songs - 6</h2><div id="list"></div>
 <p style="text-align:center;color:#f5deb3;margin:14px 0 4px">Scan to share</p><img src="qr.svg" alt="QR code for this jukebox" style="display:block;width:55%;margin:0 auto;border-radius:6px"><a class="go" href="https://form.jotform.com/263354245877063">Feedback, Donate for Ministry, or Request a Topic</a></div><div class="sig"><b>Living Pages Ministry</b><i>"...written not with ink, but with the Spirit of the living God." 2 Corinthians 3:3 (KJV)</i>Timothy Gidman, Contributor</div></div>
 <audio id="aud" controls></audio>
 <script src="stage.js"></script>
 <script>
-var SONGS=[{"t":"Sleigh Ride Squabble","su":"b65e5bc1-9f06-4050-804f-f64b2263d979"},{"t":"You Are Precious","su":"57749a42-0efa-4e07-b8a2-4da09a4fcbf4"},{"t":"The Best Gift Is Jesus","su":"d676405b-1b63-49a2-9250-02eea565a6f8"},{"t":"Presence Before Presents (Spoken)","su":"422aca6b-16ec-486a-aeef-5075534291ee"},{"t": "The Gifts Jesus Gave", "src": "../music/christmas/01.mp3", "ly": "chr01"}],BIB='<svg viewBox="0 0 64 48" width="44" height="34" aria-hidden="true"><path d="M32 8C24 3 12 3 4 7v34c8-4 20-4 28 1 8-5 20-5 28-1V7C52 3 40 3 32 8z" fill="none" stroke="#FFD700" stroke-width="4" stroke-linejoin="round"/><path d="M32 8v34" stroke="#FFD700" stroke-width="4"/><path d="M10 15c6-2 12-1 18 2M10 23c6-2 12-1 18 2M54 15c-6-2-12-1-18 2M54 23c-6-2-12-1-18 2" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',FORM="https://form.jotform.com/263354245877063";
+var SONGS=[{"t":"Sleigh Ride Squabble","su":"b65e5bc1-9f06-4050-804f-f64b2263d979"},{"t":"You Are Precious","su":"57749a42-0efa-4e07-b8a2-4da09a4fcbf4"},{"t":"The Best Gift Is Jesus","su":"d676405b-1b63-49a2-9250-02eea565a6f8"},{"t":"Presence Before Presents","su":"38917a74-e4c9-4510-a387-f4cbfbb6b5e6"},{"t":"Presence Before Presents (Spoken)","su":"422aca6b-16ec-486a-aeef-5075534291ee"},{"t": "The Gifts Jesus Gave", "src": "../music/christmas/01.mp3", "ly": "chr01"}],BIB='<svg viewBox="0 0 64 48" width="44" height="34" aria-hidden="true"><path d="M32 8C24 3 12 3 4 7v34c8-4 20-4 28 1 8-5 20-5 28-1V7C52 3 40 3 32 8z" fill="none" stroke="#FFD700" stroke-width="4" stroke-linejoin="round"/><path d="M32 8v34" stroke="#FFD700" stroke-width="4"/><path d="M10 15c6-2 12-1 18 2M10 23c6-2 12-1 18 2M54 15c-6-2-12-1-18 2M54 23c-6-2-12-1-18 2" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',FORM="https://form.jotform.com/263354245877063";
 var a=document.getElementById('aud'),list=document.getElementById('list'),rows=[],cur=-1,panel=null,LY=[],ly,bar;
 SONGS.forEach(function(s,i){var r=document.createElement('div');r.className='row';
  var b=document.createElement('button');b.className='song';b.textContent=s.t;b.onclick=function(){pick(i)};
