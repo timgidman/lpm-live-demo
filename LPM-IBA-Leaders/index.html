@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v37</title>
+<title>Interactive Bibles Come Alive v38</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -1247,7 +1247,7 @@ var LPMART=(function(){
       VERS[v].d=o;done();
     }).catch(function(){var m2=document.getElementById('vermsg');if(m2)m2.textContent='Could not load '+VERS[v].n+'. Check your connection and try again.';});
   }
-  try{var sv=localStorage.getItem('iba_ver_v1');if(sv&&sv!=='KJV'&&VERS[sv]){setTimeout(function(){setVer(sv,null,true);},0);}}catch(e){}
+  try{var sv=localStorage.getItem('iba_ver_v1');if(sv&&sv!=='KJV'&&sv!=='RV'&&VERS[sv]){setTimeout(function(){setVer(sv,null,true);},0);}}catch(e){}
   var MISS16={"Acts|15|34":1,"Acts|24|7":1,"Acts|28|29":1,"Acts|8|37":1,"John|5|4":1,"Luke|17|36":1,"Luke|23|17":1,"Mark|11|26":1,"Mark|15|28":1,"Mark|7|16":1,"Mark|9|44":1,"Mark|9|46":1,"Matthew|17|21":1,"Matthew|18|11":1,"Matthew|23|14":1,"Romans|16|24":1};
   (function(){var s=document.createElement('style');s.textContent='.vmiss{display:block;margin:2px 0;padding:8px 10px;background:#e6f0fb;border-left:4px solid #6b9bd1;border-radius:4px;color:#27415f;font-size:.88em;line-height:1.4;font-weight:400;font-style:normal}.vmiss i{display:block;margin-top:4px}';document.head.appendChild(s);})();
   function vtxt(t,b,c,n){
@@ -2017,7 +2017,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v37 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v38 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
