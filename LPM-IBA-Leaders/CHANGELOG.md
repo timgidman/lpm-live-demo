@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v40 (2026-12-26)
+- Opening page and first menu page now use the New Beginnings colors and styling (open book, Tap button, page flip and sounds, numbered menu). Detail pages unchanged.
+- Status: waiting for Tim to confirm.
+
 ## v39 (2026-12-26)
 - Opening waits for one touch (TOUCH ANYWHERE TO BEGIN), then spin, sounds and animation play from the start. Phones block sound before a touch.
 - Big SOUND button (left, top of chapter) and SCROLL button beside it.
