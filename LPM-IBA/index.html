@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v28</title>
+<title>LPM-IBA New Beginnings v29</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -115,7 +115,8 @@ a.btn{text-decoration:none;color:inherit}
 #fbar .snb,#fbar .scb{flex:1;max-width:220px;min-height:52px;font:900 18px Georgia,serif;color:#fff;border:3px solid #140a02}
 #fbar .snb{background:#b3261e}#fbar .snb.lon{background:#1f7a3f}
 #fbar .scb{background:#6b2f8f}#fbar .scb.son{background:#1554b0}
-.rd p.act{margin-top:66px}
+#fbar{top:auto!important;bottom:calc(28px + env(safe-area-inset-bottom));justify-content:center}
+.rd{padding-bottom:100px}
 
 .doc .stop b,.doc .stop small,.doc .stop .sn::before,.doc .stop::after{color:#000;font-weight:900}
 .doc .stop.c1 .sn{counter-increment:none}.doc .stop.c1 .sn::before{content:"\25B6"}
@@ -411,8 +412,6 @@ function placeBar(){
   var f=document.getElementById('fbar');if(!f)return;
   if(V.name!=='reader'||!V.a){f.style.display='none';return;}
   f.style.display='flex';
-  var p=document.getElementById('v'+(V.a.act||1)),min=rbarBot()+4,max=window.innerHeight-66,y=p?p.getBoundingClientRect().top-60:min;
-  f.style.top=Math.max(min,Math.min(max,y))+'px';
 }
 function placeSnd(){
   if(!V.a)return;var o=document.querySelector('.rd p.act');if(o)o.classList.remove('act');
@@ -427,7 +426,7 @@ function vReader(a){
   var h='<div class="rbar"><button class="chip" data-act="prev">&larr; Prev</button><button class="chip" data-act="next">Next &rarr;</button><button class="chip" data-act="fs" data-p="-2">A&minus;</button><button class="chip" data-act="fs" data-p="2">A+</button><button class="chip'+(bmk?' sel':'')+'" data-act="bm">'+(bmk?'Bookmarked':'Bookmark')+'</button></div>';
   h+='<h1>'+esc(a.book)+' '+a.ch+'</h1>';
   h+='<div>'+verChips()+'<span class="note"> '+esc(VN[ST.ver])+'</span></div>';
-  h+='<p class="note">Tap any verse to move the Listen button to it. Tap a verse number to highlight it.</p><div class="rd">';
+  h+='<p class="note">Tap any verse to choose where the voice starts. Tap a verse number to highlight it.</p><div class="rd">';
   if(!a.act)a.act=a.verse||1;
   ver.forEach(function(t,i){var n=i+1,hl=ST.hl[a.book+'|'+a.ch+'|'+n],mn=missNote(a.book,a.ch,n,t);if(mn){h+='<p id="v'+n+'" class="miss">'+mn+'</p>';return;}h+='<p id="v'+n+'" data-act="vtap" data-p="'+n+'" class="'+(hl?'hl':'')+(a.act===n?' act':'')+'"><button class="vn" data-act="vh" data-p="'+n+'">'+n+'</button>'+(t?esc(t):'<i class="note">(This verse is not in this version.)</i>')+'</p>';});
   h+='</div><div class="pn"><button class="btn" data-act="prev">&larr; Previous chapter</button><button class="btn" data-act="next">Next chapter &rarr;</button></div>';
@@ -452,7 +451,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v28 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v29 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
@@ -489,7 +488,6 @@ function scrollLoop(ts){
 function toggleScroll(){
   if(SC.on){stopScroll();return;}
   SC.on=1;SC.pause=false;clearTimeout(SC.pt);SC.key=V.a.book+'|'+V.a.ch;SC.last=0;SC.acc=0;
-  var el=document.getElementById('v'+(V.a.act||1));if(el)window.scrollBy(0,el.getBoundingClientRect().top-readLine());
   syncBar();SC.raf=requestAnimationFrame(scrollLoop);
 }
 function stopSpeak(){SP.on=false;VOD.snd=0;try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}var s=document.querySelector('.rd p.spk');if(s)s.classList.remove('spk');var b=document.querySelector('[data-act=listen]');if(b){b.innerHTML=sndLbl(false);b.classList.remove('lon');}}
