@@ -1,5 +1,11 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v39 (2026-12-26)
+- Opening waits for one touch (TOUCH ANYWHERE TO BEGIN), then spin, sounds and animation play from the start. Phones block sound before a touch.
+- Big SOUND button (left, top of chapter) and SCROLL button beside it.
+- Voice no longer moves the page; Scroll is its own switch.
+- Status: waiting for Tim to confirm.
+
 ## v38 (2026-12-26)
 - Change: always opens in English. A saved Spanish (RV) choice is no longer restored at start; tapping RV still works.
 - Status: waiting for Tim to confirm.
