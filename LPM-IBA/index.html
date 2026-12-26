@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v22</title>
+<title>LPM-IBA New Beginnings v23</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -134,7 +134,7 @@ a.btn{text-decoration:none;color:inherit}
 #intro .qrl{margin-top:auto;display:block;padding:4px;line-height:0}
 #intro .qr{width:calc(min(44vw,22vh)/3);border-radius:4px}
 #intro .it{background:#0b4d24;border-color:#d4af37;color:#fff}
-#intro .bk{margin:14px 0 22px}#intro .ih,#intro .is,#intro .qrl{flex:none;position:relative;z-index:60}#intro .qr{aspect-ratio:1;height:auto}
+#intro .bk{margin:14px 0 22px;height:48vh}#intro .ih,#intro .is,#intro .qrl{flex:none;position:relative;z-index:60}#intro .qr{aspect-ratio:1;height:auto}
 
 #intro .qrl{margin-top:0}
 #intro .qr{width:calc(min(44vw,22vh)/2)}
@@ -143,6 +143,33 @@ a.btn{text-decoration:none;color:inherit}
 .top:not(.hm){flex-wrap:wrap;justify-content:center;gap:6px 24px;padding:6px 8px 8px}
 .top:not(.hm) .ttl{order:-1;flex:0 0 100%;font-size:19px}
 .top:not(.hm) .tb{min-width:128px!important;font-size:19px;font-weight:900}
+
+/* ===== v23 Extra Bright & Clear ===== */
+.vis{width:min(92%,460px);margin:6px auto;padding:8px 10px;background:#fff;border:3px solid #000;border-radius:14px;font:900 20px/1.2 Arial,Helvetica,sans-serif;color:#000;text-align:center;position:relative;z-index:70;flex:none;cursor:default}
+.vis .vsw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;padding:6px 12px;background:#ffd400;border:3px solid #000;border-radius:30px;font:900 21px Arial,Helvetica,sans-serif;color:#000}
+.vis .vst{flex:none;min-width:70px;padding:8px;border-radius:22px;background:#000;color:#fff}
+.vis .vsw[aria-checked=true] .vst{background:#0a6b1f}
+.vis .vsl{display:none;margin-top:8px}.vis .vsl.on{display:block}
+.vis input{width:100%;height:44px;margin:2px 0;accent-color:#000}
+.vis .vends{display:flex;justify-content:space-between;font-size:17px}
+html.hi{--bg:#fff;--ink:#000}
+html.hi body,html.hi .wrap{font-weight:800}
+html.hi .wrap,html.hi .wrap p,html.hi .wrap small,html.hi .note,html.hi .care,html.hi .ft,html.hi .sig,html.hi .rd p,html.hi .vs,html.hi summary{color:#000!important;font-weight:800!important}
+html.hi .note{font-style:normal}
+html.hi .card,html.hi .vs,html.hi .try,html.hi .doc,html.hi .setdoc,html.hi .kgc,html.hi .vodp,html.hi details,html.hi .rd p.miss{background:#fff;border-color:#000;box-shadow:none}
+html.hi .doc .stop,html.hi .setdoc .stop{border-bottom:4px solid #000;color:#000}
+html.hi .doc .stop.setst{background:#fff;border:4px solid #000}
+html.hi .doc .stop b,html.hi .setdoc .stop b{font-size:26px;color:#000}
+html.hi .doc .stop small,html.hi .setdoc .stop small{font-size:20px;color:#000}
+html.hi .top{background:#000;border-bottom-color:#ffd400}
+html.hi .ttl{color:#ffe600;text-shadow:none}
+html.hi .top .tb{background:#ffd400;color:#000;border-color:#fff}
+html.hi .rd p.hl{background:#ffe600}html.hi .rd p.act{background:#cfe6ff}
+html.hi .ref{color:#6b0000}
+html.hi #intro{background:#fff}
+html.hi #intro .bk{height:40vh}
+html.hi #intro .pg{color:#000;font-weight:900;font-size:calc(var(--w)*.085);line-height:1.3}html.hi #intro .pg i{display:none}
+html.hi #intro .ih,html.hi #intro .is{color:#000;text-shadow:none}
 </style></head>
 <body>
 <div id="app"></div>
@@ -233,7 +260,14 @@ var TP=[
 var ST=(function(){var d={ver:'WEB',fs:22,book:'John',ch:1,read:0,bm:[],hl:{},steps:{}};try{var j=JSON.parse(localStorage.getItem('nb_state_v1')||'null');if(j)for(var k in j)d[k]=j[k];}catch(e){}return d;})();
 function save(){try{localStorage.setItem('nb_state_v1',JSON.stringify(ST));}catch(e){}}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-document.documentElement.style.setProperty('--fs',ST.fs+'px');
+
+/* ===== v23 Extra Bright & Clear ===== */
+function applyVis(){var r=document.documentElement,on=!!ST.hi,br=ST.br||115;r.classList.toggle('hi',on);r.style.filter=on&&br!==100?'brightness('+br+'%)':'';r.style.setProperty('--fs',(on?Math.max(ST.fs,28):ST.fs)+'px');
+  [].forEach.call(document.querySelectorAll('.vis'),function(v){var b=v.querySelector('.vsw');b.setAttribute('aria-checked',on);v.querySelector('.vst').textContent=on?'ON':'OFF';v.querySelector('.vsl').classList.toggle('on',on);v.querySelector('input').value=br;});}
+function visPanel(){var on=!!ST.hi;return '<div class="vis"><button type="button" class="vsw" role="switch" aria-checked="'+on+'"><span>Extra Bright &amp; Clear</span><span class="vst">'+(on?'ON':'OFF')+'</span></button><div class="vsl'+(on?' on':'')+'"><input type="range" min="60" max="150" step="5" value="'+(ST.br||115)+'" aria-label="Brightness"><div class="vends"><span>Softer</span><span>Brighter</span></div></div></div>';}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.vsw')){ST.hi=ST.hi?0:1;save();applyVis();}},true);
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.vis')){ST.br=+e.target.value;save();applyVis();}});
+applyVis();
 
 /* ===== Bible text ===== */
 var DATA={},LOADING={};
@@ -283,7 +317,7 @@ function vHome(){
   return h;
 }
 function vSettings(){
-  var h='<h1>Bible version and text size</h1><p class="note">You will rarely need this page. Your choices are saved.</p>';
+  var h='<h1>Bible version and text size</h1><p class="note">You will rarely need this page. Your choices are saved.</p>'+visPanel();
   h+='<div class="card"><b>Bible version</b><div>'+verChips()+'</div><p class="note" style="margin:6px 0 0">'+esc(VN[ST.ver])+'</p></div>';
   h+='<div class="card"><b>Text size</b><div><button class="chip" data-act="fs" data-p="-2">A&minus; Smaller</button><button class="chip" data-act="fs" data-p="2">A+ Larger</button></div><p style="font-size:var(--fs);font-weight:400">This is how the Bible text will look.</p></div>';
   h+='<div class="card"><p><b>BBE</b> is the simplest, using only everyday words.</p><p><b>WEB</b> and <b>NHEB</b> are smooth, modern English.</p><p><b>BSB</b> is modern and very careful with the original.</p><p><b>KJV</b> is the classic old style that many people grew up with.</p></div>';
@@ -403,7 +437,7 @@ var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,
 
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v22 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v23 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
   if(V.name==='reader'){placeSnd();syncBar();}else placeBar();
@@ -510,7 +544,7 @@ var ACT={
   ref:function(p){openRef(p);},
   cont:function(){openChapter(ST.book,ST.ch);},
   vh:function(p,t){var k=V.a.book+'|'+V.a.ch+'|'+p;if(ST.hl[k])delete ST.hl[k];else ST.hl[k]=1;save();var e=document.getElementById('v'+p);if(e){e.classList.toggle('hl',!!ST.hl[k]);e.classList.remove('fl');}},
-  fs:function(p){ST.fs=Math.max(18,Math.min(40,ST.fs+(+p)));save();document.documentElement.style.setProperty('--fs',ST.fs+'px');},
+  fs:function(p){ST.fs=Math.max(18,Math.min(40,ST.fs+(+p)));save();applyVis();},
   ver:function(p){if(ST.ver===p)return;stopSpeak();ST.ver=p;save();var a=V.a,rd=V.name==='reader'&&a;if(rd){a.err=0;a.done=1;}var y=window.scrollY;render();window.scrollTo(0,y);loadVer(p).then(function(){var yy=window.scrollY;render();window.scrollTo(0,yy);}).catch(function(){if(rd){a.err=1;render();}});},
   listen:listen,scroll:toggleScroll,vtap:function(p){tapVerse(p);},
   prev:function(){stopSpeak();step(-1);},next:function(){stopSpeak();step(1);},
@@ -533,7 +567,7 @@ render();
 (function(){
   var o=document.createElement('div');o.id='intro';o.setAttribute('aria-label','Opening the Bible. Tap to skip.');
   var lines='<i></i><i></i><i></i><i></i><i></i>';
-  var h='<div class="ih">God\'s Word.<br>Our Guide</div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>New Beginnings</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
+  var h='<div class="ih">God\'s Word.<br>Our Guide</div>'+visPanel()+'<div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>New Beginnings</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
   var i;for(i=0;i<7;i++)h+='<div class="lf f" style="animation-delay:'+(0.15+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
   for(i=0;i<7;i++)h+='<div class="lf b" style="animation-delay:'+(0.85+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
   o.innerHTML=h+'<div class="spine"></div><div class="ribbon"></div><button class="it" type="button">Tap</button></div><div class="is">Living Pages Ministry</div><a class="qrl" href="https://form.jotform.com/263223127721045" target="_blank" rel="noopener"><img class="qr" alt="QR code: open the response form" src="qr.png"></a>';
@@ -559,6 +593,7 @@ render();
   var done=0,started=0;
   function finish(){if(done)return;done=1;setTimeout(ensureText,600);church();document.documentElement.style.overflow='';o.classList.add('out');app.classList.add('opening');setTimeout(function(){o.remove();},500);setTimeout(function(){app.classList.remove('opening');},1100);}
   function start(){if(started)return;started=1;o.classList.remove('wait');o.classList.add('go');if(ax&&ax.state==='running'){whoosh(ax.currentTime+.05);whoosh(ax.currentTime+.8);}setTimeout(finish,1700);}
+  o.querySelector('.vis').addEventListener('click',function(e){e.stopPropagation();});
   o.querySelector('.qrl').addEventListener('click',function(e){e.stopPropagation();});
   o.addEventListener('click',function(){
     if(started){finish();return;}
