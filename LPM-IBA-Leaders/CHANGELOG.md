@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v43 (2026-12-27)
+- Dark red replaced everywhere: buttons and labels are now medium brown with bold gold lettering; dark red lettering on cream is now medium brown.
+- SOUND OFF stays bright red.
+- Status: waiting for Tim to confirm.
+
 ## v42 (2026-12-26)
 - All print darker and bolder (near-black brown, heavy lettering).
 - Menu page top: SOUND, Extra Bright, Bible version, settings, then the choices.
