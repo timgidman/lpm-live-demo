@@ -11,6 +11,12 @@
 | v23-v24 | Extra Bright mode and highlight fix. | Highlight fix requested after v23 |
 | v12-v22 | Earlier versions. Voice moved the page even with Scroll OFF. v17 put the buttons above the current verse. | |
 
+## v35 (2026-12-27) NO MORE DEAD ENDS
+- HOME made large and yellow like BACK.
+- The phone's own Back key now goes up one level instead of leaving the Bible.
+- Tested by automated tapping of 220 buttons per copy (not every single verse or chapter).
+- Status: waiting for Tim to confirm.
+
 ## v34 (2026-12-27) TAPS AND BACK
 - Tim: taps did nothing and Back not seen on Read the Bible; his picture looks zoomed in.
 - Pinch zoom and sideways drift turned off; spare BACK button if a phone zooms anyway.

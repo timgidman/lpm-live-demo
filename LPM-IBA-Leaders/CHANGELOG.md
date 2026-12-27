@@ -1,5 +1,11 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v55 and v55 No Voice (2026-12-27) NO MORE DEAD ENDS
+- HOME added at top right beside BACK on every screen below the first menu; title, voice button and X moved under them.
+- The phone's own Back key now goes up one level instead of leaving the Bible.
+- Tested by automated tapping of 220 buttons per copy (not every single verse or chapter).
+- Status: waiting for Tim to confirm.
+
 ## v54 and v54 No Voice (2026-12-27) TAPS AND BACK
 - Tim: taps did nothing and Back not seen on Read the Bible; his picture looks zoomed in.
 - Pinch zoom and sideways drift turned off; spare BACK button if a phone zooms anyway.

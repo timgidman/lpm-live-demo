@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v34</title>
+<title>LPM-IBA New Beginnings v35</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -531,7 +531,7 @@ var VIEWS={gift:vGift,home:vHome,start:vStart,know:vKnow,settings:vSettings,topi
 var fbEl;
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v34 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v35 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var fbr=document.getElementById('fbar')||fbEl;if(fbr&&V.name==='reader'){app.querySelector('.top').appendChild(fbr);fbr.style.display='flex';}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
@@ -718,5 +718,25 @@ html,body{touch-action:pan-x pan-y!important;overscroll-behavior-x:none}
 b.onclick=function(e){e.stopPropagation();var t=document.querySelector('[data-act="back"]');if(t)t.click();};
 function p(){var on=v.scale>1.02&&!!(document.querySelector('[data-act="back"]'));b.style.display=on?'block':'none';if(on){b.style.left=(v.offsetLeft+6/v.scale)+'px';b.style.top=(v.offsetTop+6/v.scale)+'px';b.style.transform='scale('+1/v.scale+')';}}
 v.addEventListener('resize',p);v.addEventListener('scroll',p);setInterval(p,400);})();
+</script>
+<style>/* v35 Back and Home, both large, on every page below the front page */
+.top .tb[data-act=back],.top .tb[data-act=home]{min-width:104px!important;min-height:54px;background:#ffd400!important;color:#000!important;border:3px solid #000!important;border-radius:14px;font:900 20px/1 Arial,Helvetica,sans-serif!important;text-shadow:none}
+.top:has(#spt) .tb[data-act]{min-width:0!important;padding-left:12px;padding-right:12px}
+</style>
+<script>/* v35 */
+(function(){
+var app=document.getElementById('app');
+function q(s){return app.querySelector(s);}
+function atHome(){return !q('.top')||!!q('.top.hm');}
+function here(){var w=q('.wrap'),t=w&&w.querySelector('h1,h2,h3');return (atHome()?'home':'in')+'|'+(t?t.textContent:'');}
+function goUp(){var b=q('[data-act=back]');if(b)b.click();}
+/* the phone's own Back key goes up one level too */
+var was=here();
+document.addEventListener('click',function(e){if(!e.isTrusted)return;setTimeout(function(){var n=here();if(n!==was&&!atHome())history.pushState({lpm:1},'');was=n;},350);},true);
+window.addEventListener('popstate',function(e){
+ if(!atHome()){goUp();setTimeout(function(){was=here();},400);}
+ else if(e.state&&e.state.lpm)history.back();
+});
+})();
 </script>
 </body></html>

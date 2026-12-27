@@ -2,7 +2,7 @@
 (function(){var n=function(){};try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:n,cancel:n,pause:n,resume:n,getVoices:function(){return [];},addEventListener:n,speaking:false,pending:false,paused:false}});}catch(e){}})();</script>
 <style>.bb39,.ibfb-snd,.bar41 .s41,.s42,#spt36,.iba-tab,.lbar,#lsn,[data-v45]{display:none!important}</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v54 No Voice</title>
+<title>Interactive Bibles Come Alive v55 No Voice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -333,7 +333,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 54 No Voice &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 55 No Voice &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2023,7 +2023,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v54 No Voice &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v55 No Voice &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2568,5 +2568,43 @@ html,body{touch-action:pan-x pan-y!important;overscroll-behavior-x:none}
 b.onclick=function(e){e.stopPropagation();var t=document.querySelector('#bk50');if(t)t.click();};
 function p(){var on=v.scale>1.02&&!!(document.documentElement.classList.contains('bk50'));b.style.display=on?'block':'none';if(on){b.style.left=(v.offsetLeft+6/v.scale)+'px';b.style.top=(v.offsetTop+6/v.scale)+'px';b.style.transform='scale('+1/v.scale+')';}}
 v.addEventListener('resize',p);v.addEventListener('scroll',p);setInterval(p,400);})();
+</script>
+<style>/* v55 HOME beside BACK on every screen below the first menu */
+#hm53{position:fixed;right:6px;top:8px;z-index:2147483000;display:none;width:104px;height:54px;padding:0;border:3px solid #000;border-radius:14px;background:#ffd400;color:#000;font:900 20px/1 Arial,Helvetica,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation}
+#bk50{z-index:2147483000!important}
+html.bk50 #hm53{display:block}
+/* Back and Home get their own top row; the title, voice tab and X sit under them */
+html.bk50 header{padding-top:72px!important}
+html.bk50 .menu.menu.menu{padding-top:62px!important;box-sizing:border-box}
+html.bk50 .menu.menu.menu #menuTitle{padding-left:8px!important;padding-right:8px!important;min-height:52px}
+html.bk50 .menu.menu.menu>.mclose{top:69px!important}
+html.bk50 .menu.menu.menu>.iba-tab{top:71px!important}
+</style>
+<script>/* v55 */
+(function(){
+var view=document.getElementById('view'),menu=document.getElementById('menu'),kg=document.getElementById('kgo'),T=document.getElementById('menuTitle');
+var h=document.createElement('button');h.type='button';h.id='hm53';h.textContent='\u2302 HOME';document.body.appendChild(h);
+function goHome(){
+ if(window.ibaStop)try{window.ibaStop();}catch(x){}
+ if(kg&&kg.classList.contains('on'))document.getElementById('kgclose').click();
+ var sp=document.getElementById('spp36');if(sp&&sp.classList.contains('open')){var t=document.getElementById('spt36');if(t)t.click();else sp.classList.remove('open');}
+ var tab=document.querySelector('.iba-tab.open');if(tab)tab.click();
+ var w=document.getElementById('wpbox');if(w)w.remove();
+ menu.classList.add('on');
+ var y=document.createElement('button');y.setAttribute('data-back','home');y.hidden=true;view.appendChild(y);y.click();y.remove();
+ view.scrollTop=0;
+}
+h.onclick=function(e){e.stopPropagation();goHome();};
+function atHome(){return !document.documentElement.classList.contains('bk50');}
+function here(){return T.textContent+'|'+menu.classList.contains('on')+'|'+(kg&&kg.classList.contains('on'));}
+function goUp(){document.getElementById('bk50').click();}
+/* the phone's own Back key goes up one level too */
+var was=here();
+document.addEventListener('click',function(e){if(!e.isTrusted)return;setTimeout(function(){var n=here();if(n!==was&&!atHome())history.pushState({lpm:1},'');was=n;},350);},true);
+window.addEventListener('popstate',function(e){
+ if(!atHome()){goUp();setTimeout(function(){was=here();},400);}
+ else if(e.state&&e.state.lpm)history.back();
+});
+})();
 </script>
 </body></html>
