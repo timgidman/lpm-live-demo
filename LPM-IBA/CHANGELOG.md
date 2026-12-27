@@ -11,6 +11,10 @@
 | v23-v24 | Extra Bright mode and highlight fix. | Highlight fix requested after v23 |
 | v12-v22 | Earlier versions. Voice moved the page even with Scroll OFF. v17 put the buttons above the current verse. | |
 
+## v33 (2026-12-27) GIFT PAGE
+- Free Gift Page added to the first menu, after Know God personally.
+- Status: waiting for Tim to confirm.
+
 ## v32 (2026-12-27) ACTIVE VERSE
 - The verse being scrolled, read or tapped is light green with black bold print, in every translation.
 - Status: waiting for Tim to confirm.

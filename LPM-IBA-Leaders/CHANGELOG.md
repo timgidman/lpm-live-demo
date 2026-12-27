@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v53 and v53 No Voice (2026-12-27) SHARE & TEACH
+- Gift Page moved out of the add-on section (free, part of the Bible). Heading renamed Share & Teach.
+- Status: waiting for Tim to confirm.
+
 ## v52 and v52 No Voice (2026-12-27) ACTIVE VERSE
 - The verse being scrolled, read or tapped is light green with black bold print, in every translation.
 - Status: waiting for Tim to confirm.

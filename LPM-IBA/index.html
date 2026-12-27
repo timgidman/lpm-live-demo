@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v32</title>
+<title>LPM-IBA New Beginnings v33</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -328,6 +328,7 @@ function vHome(){
     h+='<button class="stop c1" data-act="cont"><span class="sn">1</span><span class="st"><b>Continue reading</b><small>'+esc(ST.book)+' chapter '+ST.ch+'</small></span></button>';++n;
   h+=stop('c3','go','topics','What am I going through?','Touch Points: '+TP.length+' everyday topics',++n);
   h+=stop('c7','go','know','Know God personally','The most important step',++n);
+  h+=stop('c6','go','gift','Gift Page','Make a free gift picture to send or print',++n);
   h+='<button class="stop setst" data-act="go" data-p="settings"><span class="sn">&#9881;</span><span><b>Bible Versions &amp; Settings</b><small>Choose your Bible version and text size</small></span></button>';
   h+='</div><div class="qr2"><a href="https://form.jotform.com/263223127721045" target="_blank" rel="noopener"><img src="qr.png" alt="QR code: open the response form"></a></div>';
   return h;
@@ -447,12 +448,90 @@ function vMine(){
   return h;
 }
 function ensureMine(){loadVer(ST.ver).then(function(){if(V.name==='mine')render();}).catch(function(){});}
-var VIEWS={home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,topic:vTopic,books:vBooks,chapters:vChapters,reader:vReader,find:vFind,mine:vMine};
+/* ===== v33 Gift Page (free) ===== */
+/* LPM scene art - drawn by code, no outside images, free of copyright */
+var LPMART=(function(){
+  function rng(s){return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
+  function sky(g,W,H,a,b,c){var q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,a);q.addColorStop(.6,b);q.addColorStop(1,c);g.fillStyle=q;g.fillRect(0,0,W,H);}
+  function sun(g,x,y,r,col){var q=g.createRadialGradient(x,y,r*.2,x,y,r*3.2);q.addColorStop(0,col);q.addColorStop(.3,col.replace('1)','.35)'));q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.beginPath();g.arc(x,y,r*3.2,0,7);g.fill();g.fillStyle='#fff7d6';g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  function hills(g,W,H,y0,col,amp,seed,n){var r=rng(seed),ph=r()*6,f=2+r()*2;g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(var x=0;x<=W;x+=W/60){g.lineTo(x,y0+Math.sin(x/W*f*3.14+ph)*amp+Math.sin(x/W*f*7+ph*2)*amp*.3);}g.lineTo(W,H);g.closePath();g.fill();}
+  function peaks(g,W,H,y0,col,hgt,seed,n){var r=rng(seed);g.fillStyle=col;g.beginPath();g.moveTo(0,H);var x=-W*.05;g.lineTo(x,y0);while(x<W*1.05){var px=x+W/n*(.5+r()*.6),py=y0-hgt*(.45+r()*.55);g.lineTo(px,py);x=px+W/n*(.5+r()*.6);g.lineTo(x,y0-hgt*(0.05+r()*.25));}g.lineTo(W,H);g.closePath();g.fill();}
+  function stars(g,W,H,n,seed,lim){var r=rng(seed);for(var i=0;i<n;i++){g.fillStyle='rgba(255,255,240,'+(.4+r()*.6)+')';var s=.8+r()*2.2;g.beginPath();g.arc(r()*W,r()*H*lim,s*(W/1080+.5),0,7);g.fill();}}
+  function cloud(g,x,y,s,a){g.fillStyle='rgba(255,255,255,'+a+')';[[0,0,1],[.9,-.25,.9],[1.8,0,1.1],[.9,.2,1.2]].forEach(function(p){g.beginPath();g.ellipse(x+p[0]*s,y+p[1]*s,s*p[2]*.9,s*p[2]*.45,0,0,7);g.fill();});}
+  function waves(g,W,H,y0,cols){cols.forEach(function(c,i){g.fillStyle=c;g.beginPath();g.moveTo(0,H);var yy=y0+i*(H-y0)/cols.length;for(var x=0;x<=W;x+=8){g.lineTo(x,yy+Math.sin(x/W*14+i*1.7)*(5+i*3));}g.lineTo(W,H);g.closePath();g.fill();});}
+  function tree(g,x,y,s,col,trunk){g.fillStyle=trunk;g.fillRect(x-s*.05,y-s*.5,s*.1,s*.5);g.fillStyle=col;g.beginPath();g.ellipse(x,y-s*.7,s*.38,s*.42,0,0,7);g.fill();}
+  function crossAt(g,x,y,s,col){g.fillStyle=col;g.fillRect(x-s*.04,y-s,s*.08,s);g.fillRect(x-s*.25,y-s*.82,s*.5,s*.07);}
+  var S={
+    sunrise:function(g,W,H){sky(g,W,H,'#2f4f8f','#f0a35e','#ffd98a');sun(g,W*.5,H*.62,H*.07,'rgba(255,214,120,1)');cloud(g,W*.2,H*.28,H*.07,.5);cloud(g,W*.78,H*.2,H*.06,.4);hills(g,W,H,H*.7,'#6b7f4b',H*.03,3);hills(g,W,H,H*.8,'#3f5a35',H*.035,8);hills(g,W,H,H*.9,'#27402a',H*.03,15);},
+    mountains:function(g,W,H){sky(g,W,H,'#4b78b8','#a9c7e6','#eef3f7');cloud(g,W*.25,H*.2,H*.06,.8);cloud(g,W*.7,H*.3,H*.05,.7);peaks(g,W,H,H*.72,'#8da3bd',H*.5,5,5);peaks(g,W,H,H*.82,'#587390',H*.45,9,6);hills(g,W,H,H*.9,'#2f4a37',H*.02,21);},
+    sea:function(g,W,H){sky(g,W,H,'#3a6ea5','#9cc3df','#e8f1f5');cloud(g,W*.3,H*.22,H*.06,.8);cloud(g,W*.75,H*.15,H*.05,.7);waves(g,W,H,H*.55,['#2d6a8f','#245d80','#1c4d6e','#143f5c']);g.fillStyle='#2b1a10';var bx=W*.62,by=H*.6,u=H*.09;g.beginPath();g.moveTo(bx-u,by);g.lineTo(bx+u,by);g.lineTo(bx+u*.6,by+u*.35);g.lineTo(bx-u*.7,by+u*.35);g.closePath();g.fill();g.fillRect(bx-u*.04,by-u*1.3,u*.08,u*1.3);g.fillStyle='#f3ead4';g.beginPath();g.moveTo(bx+u*.08,by-u*1.25);g.lineTo(bx+u*.8,by-u*.15);g.lineTo(bx+u*.08,by-u*.15);g.fill();},
+    desert:function(g,W,H){sky(g,W,H,'#d77b3a','#f4b96b','#fbe3a8');sun(g,W*.75,H*.4,H*.06,'rgba(255,230,150,1)');hills(g,W,H,H*.7,'#c98d4c',H*.04,4);hills(g,W,H,H*.8,'#b3753a',H*.05,9);hills(g,W,H,H*.92,'#8f5a2b',H*.04,13);},
+    night:function(g,W,H){sky(g,W,H,'#0b1231','#1a2a5c','#324a86');stars(g,W,H,Math.round(W/6),7,.75);g.fillStyle='#f6efcf';g.beginPath();g.arc(W*.78,H*.2,H*.06,0,7);g.fill();g.fillStyle='#1a2a5c';g.beginPath();g.arc(W*.78+H*.025,H*.2-H*.01,H*.055,0,7);g.fill();hills(g,W,H,H*.8,'#0e1a34',H*.04,6);hills(g,W,H,H*.9,'#070d1e',H*.03,12);},
+    field:function(g,W,H){sky(g,W,H,'#5a97d6','#bcdcf0','#eef6e6');cloud(g,W*.2,H*.22,H*.06,.85);cloud(g,W*.68,H*.3,H*.05,.75);hills(g,W,H,H*.6,'#7fb05a',H*.04,2);hills(g,W,H,H*.72,'#5f9a45',H*.05,6);hills(g,W,H,H*.86,'#437a35',H*.04,10);var r=rng(5);for(var i=0;i<18;i++){tree(g,r()*W,H*(.6+r()*.1),H*.12*(.5+r()*.5),'#3d7a3a','#5a3a1e');}},
+    cross:function(g,W,H){sky(g,W,H,'#3b2a5a','#c4583c','#f7b45e');sun(g,W*.5,H*.58,H*.06,'rgba(255,200,110,1)');hills(g,W,H,H*.78,'#2a1a2a',H*.025,4);var cx=W*.5,u=H*.4,base=H*.8;crossAt(g,cx,base-H*.02,u,'#120a12');crossAt(g,cx-u*.6,base+H*.02,u*.72,'#120a12');crossAt(g,cx+u*.6,base+H*.02,u*.72,'#120a12');g.fillStyle='#120a12';g.fillRect(0,base+H*.02,W,H);},
+    garden:function(g,W,H){sky(g,W,H,'#7fb6d9','#d9ecd0','#f3f6dc');sun(g,W*.2,H*.22,H*.05,'rgba(255,240,170,1)');hills(g,W,H,H*.62,'#8ec06a',H*.03,3);var r=rng(11);for(var i=0;i<9;i++){tree(g,W*(.05+i*.11),H*(.66+r()*.06),H*(.26+r()*.14),i%2?'#4f8f3f':'#3d7a3a','#5b3b20');}hills(g,W,H,H*.82,'#5e9a46',H*.03,8);g.fillStyle='#e9d6a0';g.beginPath();g.moveTo(W*.45,H);g.quadraticCurveTo(W*.5,H*.88,W*.58,H*.78);g.lineTo(W*.6,H*.78);g.quadraticCurveTo(W*.58,H*.9,W*.7,H);g.closePath();g.fill();var f=rng(4);for(var j=0;j<40;j++){g.fillStyle=['#e86a8a','#f2c14e','#fff'][j%3];g.beginPath();g.arc(f()*W,H*(.84+f()*.14),3+f()*3,0,7);g.fill();}},
+    city:function(g,W,H){sky(g,W,H,'#5a74a8','#e0b88a','#f7dcaa');sun(g,W*.3,H*.5,H*.05,'rgba(255,220,150,1)');hills(g,W,H,H*.74,'#b99467',H*.03,4);g.fillStyle='#7a5a3a';var r=rng(9),x=0;while(x<W){var bw=W/22*(.7+r()*.8),bh=H*(.12+r()*.2);g.fillRect(x,H*.8-bh,bw,bh+H);if(r()>.5){g.fillRect(x+bw*.1,H*.8-bh-H*.03,bw*.15,H*.03);g.fillRect(x+bw*.45,H*.8-bh-H*.03,bw*.15,H*.03);g.fillRect(x+bw*.8,H*.8-bh-H*.03,bw*.12,H*.03);}x+=bw+3;}g.fillStyle='#4a3420';g.fillRect(0,H*.9,W,H);},
+    scroll:function(g,W,H){var q=g.createLinearGradient(0,0,W,H);q.addColorStop(0,'#f8eed3');q.addColorStop(1,'#e4cf9c');g.fillStyle=q;g.fillRect(0,0,W,H);g.strokeStyle='#d1a94e';g.lineWidth=Math.max(3,W/110);g.strokeRect(W*.03,H*.03,W*.94,H*.94);g.lineWidth=1.5;g.strokeRect(W*.05,H*.05,W*.9,H*.9);}
+  };
+  var NAMES=[['sunrise','Sunrise'],['mountains','Mountains'],['sea','Sea'],['desert','Desert'],['night','Night'],['field','Field'],['cross','Cross'],['garden','Garden'],['city','City'],['scroll','Parchment']];
+  function draw(g,name,W,H){(S[name]||S.scroll)(g,W,H);}
+  var BK={Genesis:'sunrise',Exodus:'sea',Leviticus:'desert',Numbers:'desert',Deuteronomy:'mountains',Joshua:'city',Judges:'mountains',Ruth:'field','1 Samuel':'field','2 Samuel':'field','1 Kings':'city','2 Kings':'city','1 Chronicles':'city','2 Chronicles':'city',Ezra:'city',Nehemiah:'city',Esther:'night',Job:'night',Psalms:'field',Proverbs:'sunrise',Ecclesiastes:'sea','Song of Solomon':'garden',Isaiah:'mountains',Jeremiah:'desert',Lamentations:'night',Ezekiel:'desert',Daniel:'night',Hosea:'field',Joel:'field',Amos:'field',Obadiah:'mountains',Jonah:'sea',Micah:'mountains',Nahum:'city',Habakkuk:'night',Zephaniah:'desert',Haggai:'city',Zechariah:'night',Malachi:'sunrise',Matthew:'mountains',Mark:'sea',Luke:'field',John:'sunrise',Acts:'sea',Romans:'city','1 Corinthians':'city','2 Corinthians':'city',Galatians:'mountains',Ephesians:'sunrise',Philippians:'garden',Colossians:'field','1 Thessalonians':'sunrise','2 Thessalonians':'sunrise','1 Timothy':'scroll','2 Timothy':'scroll',Titus:'sea',Philemon:'garden',Hebrews:'mountains',James:'field','1 Peter':'mountains','2 Peter':'night','1 John':'garden','2 John':'garden','3 John':'garden',Jude:'night',Revelation:'night'};
+  var CROSS={Matthew:27,Mark:15,Luke:23,John:19},RISEN={Matthew:28,Mark:16,Luke:24,John:20};
+  function sceneFor(book,ch){if(CROSS[book]===ch)return 'cross';if(RISEN[book]===ch)return 'garden';if(book==='Genesis'&&ch===1)return 'sunrise';if(book==='Genesis'&&(ch===2||ch===3))return 'garden';if(book==='Psalms'&&ch===23)return 'field';return BK[book]||'scroll';}
+  var cache={};
+  function banner(name){if(cache[name])return cache[name];var c=document.createElement('canvas');c.width=1200;c.height=300;draw(c.getContext('2d'),name,1200,300);return cache[name]=c.toDataURL('image/jpeg',.82);}
+  return {names:NAMES,draw:draw,sceneFor:sceneFor,banner:banner};
+})();
+  function wrapLines(g,text,maxW){var w=text.split(/\s+/),lines=[],l='';w.forEach(function(x){var t=l?l+' '+x:x;if(g.measureText(t).width>maxW&&l){lines.push(l);l=x;}else l=t;});if(l)lines.push(l);return lines;}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+var GF={to:'',from:'',msg:'',ref:'John 3:16',scene:'sunrise'},GFILE=null;
+function vGift(){
+  var chips=LPMART.names.map(function(s){return '<button class="chip'+(s[0]===GF.scene?' sel':'')+'" type="button" data-gf="scene" data-gfs="'+s[0]+'">'+s[1]+'</button>';}).join('');
+  function inp(id,lab,val,ph){return '<p><b>'+lab+'</b><input type="text" id="'+id+'" maxlength="60" value="'+esc(val)+'" placeholder="'+ph+'"></p>';}
+  return '<h1>Gift Page</h1><p>Make a free gift picture to send or print.</p>'+inp('gto','For',GF.to,'their name')+inp('gfr','From',GF.from,'your name')+inp('gref','Verse',GF.ref,'John 3:16')+inp('gmsg','A few words (optional)',GF.msg,'your message')+'<p><b>Picture</b></p><div>'+chips+'</div><button class="btn o" type="button" data-gf="make">Make my gift picture</button><div id="gout"></div>';
+}
+function giftRead(){function g(i){var e=document.getElementById(i);return e?e.value.trim():'';}GF.to=g('gto');GF.from=g('gfr');GF.ref=g('gref')||'John 3:16';GF.msg=g('gmsg');}
+function giftMake(){
+  var out=document.getElementById('gout');out.innerHTML='<p class="note">Making your picture&hellip;</p>';
+  loadVer(ST.ver).then(function(){
+    var p=parseRef(GF.ref),text=p?refText(GF.ref):'';
+    if(!text){out.innerHTML='<p class="note">That verse was not found. Try a name like John 3:16.</p>';return;}
+    var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');LPMART.draw(g,GF.scene,W,H);
+    var bandH=140,pw=W-120,px=60,iw=pw-110,blocks=[];
+    function blk(t,font,col,lh,gap){g.font=font;blocks.push({lines:wrapLines(g,t,iw),font:font,col:col,lh:lh,gap:gap});}
+    blk("A Gift of God's Word",'bold 52px Georgia, serif','#7a4f26',64,18);
+    if(GF.to)blk('For '+GF.to,'italic 40px Georgia, serif','#1c120a',52,26);
+    var vt='\u201C'+text+'\u201D',fs=44;for(;fs>24;fs-=2){g.font='italic '+fs+'px Georgia, serif';if(wrapLines(g,vt,iw).length*fs*1.35<=430)break;}
+    blk(vt,'italic '+fs+'px Georgia, serif','#1c120a',fs*1.35,12);
+    blk(p.book+' '+p.ch+':'+p.a+(p.z>p.a?'-'+p.z:'')+' ('+ST.ver+')','bold 38px Georgia, serif','#7a4f26',48,22);
+    if(GF.msg)blk(GF.msg,'28px Georgia, serif','#3a2a18',38,18);
+    if(GF.from)blk('With love, '+GF.from,'italic 36px Georgia, serif','#1c120a',46,0);
+    var tot=60;blocks.forEach(function(b){tot+=b.lines.length*b.lh+b.gap;});
+    var py=Math.max(30,(H-bandH-tot)/2);
+    g.fillStyle='rgba(255,250,236,.92)';rrect(g,px,py,pw,tot,28);g.fill();g.strokeStyle='#c9a24a';g.lineWidth=4;rrect(g,px+10,py+10,pw-20,tot-20,22);g.stroke();
+    g.textAlign='center';g.textBaseline='top';var y=py+30;
+    blocks.forEach(function(b){g.font=b.font;g.fillStyle=b.col;b.lines.forEach(function(l,i){g.fillText(l,W/2,y+i*b.lh);});y+=b.lines.length*b.lh+b.gap;});
+    g.fillStyle='rgba(20,12,6,.85)';g.fillRect(0,H-bandH,W,bandH);g.fillStyle='#fff';g.font='bold 40px Georgia, serif';g.fillText('Living Pages Ministry',W/2,H-bandH+48);
+    var url=c.toDataURL('image/png'),fn='Gift-'+(GF.to||'Bible').replace(/[^A-Za-z0-9]+/g,'-')+'.png';
+    GFILE=null;c.toBlob(function(bl){try{var f=new File([bl],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){GFILE=f;var s=document.getElementById('gshare');if(s)s.style.display='block';}}catch(e){}});
+    out.innerHTML='<img src="'+url+'" alt="Gift picture" style="display:block;width:100%;border-radius:10px;margin:10px 0"><button class="btn t" type="button" id="gshare" data-gf="share" style="display:none">Send it</button><a class="btn" href="'+url+'" download="'+fn+'">Save picture</a>';
+    out.scrollIntoView();
+  }).catch(function(){out.innerHTML='<p class="note">The Bible text did not load. Please try again.</p>';});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-gf]');if(!b)return;var a=b.getAttribute('data-gf');
+  if(a==='scene'){GF.scene=b.getAttribute('data-gfs');[].forEach.call(document.querySelectorAll('[data-gf="scene"]'),function(x){x.classList.toggle('sel',x===b);});}
+  else if(a==='make'){giftRead();giftMake();}
+  else if(a==='share'&&GFILE)navigator.share({files:[GFILE]}).catch(function(){});
+});
+document.addEventListener('input',function(e){if(/^g(to|fr|ref|msg)$/.test(e.target.id))giftRead();});
+
+var VIEWS={gift:vGift,home:vHome,start:vStart,know:vKnow,settings:vSettings,topics:vTopics,topic:vTopic,books:vBooks,chapters:vChapters,reader:vReader,find:vFind,mine:vMine};
 
 var fbEl;
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v32 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v33 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var fbr=document.getElementById('fbar')||fbEl;if(fbr&&V.name==='reader'){app.querySelector('.top').appendChild(fbr);fbr.style.display='flex';}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
