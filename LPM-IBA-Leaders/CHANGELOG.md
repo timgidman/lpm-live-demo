@@ -1,5 +1,11 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v47 No Voice (quiet.html) and v48 (2026-12-27) TAP TO SELECT
+- Problem: tapping a verse did not select it; only the Verse drop-down moved the highlight.
+- Fix: a tap on a verse highlights it, sets the Verse box and moves the star to it.
+- Chapter title no longer breaks a book name in two.
+- Status: waiting for Tim to confirm.
+
 ## v46 (2026-12-27)
 - Voice never starts by itself; it waits for SOUND. Scroll waits for SCROLL.
 - With sound on, tapping another verse or paragraph reads from there.
