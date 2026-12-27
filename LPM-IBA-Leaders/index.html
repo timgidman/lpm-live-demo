@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v44</title>
+<title>Interactive Bibles Come Alive v46</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -330,7 +330,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 44 &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 46 &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -437,6 +437,7 @@ function step(g){
   var p=ps[S.idx];markSpk(p);aim(p);
   speakChunks(chunks(cleanText(p)),0,g,function(){S.idx++;step(g);});
 }
+window.ibaPlayAt=function(p){var i=versesEls().indexOf(p);if(S.playing&&i>=0&&i!==S.idx)playFrom(i);};
 window.ibaStop=function(){stopSpeech();clearSpk();refreshUI();};
 window.ibaSpeed=function(r){if(r){P.rate=r;saveP();if(S.playing)playFrom(S.idx);}return P.rate;};
 function pauseSpeech(){var keep=S.idx;stopSpeech();S.idx=keep;refreshUI();}
@@ -2018,7 +2019,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v44 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v46 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2260,6 +2261,12 @@ function title(){return document.getElementById('menuTitle').textContent;}
 function home(){return !!view.querySelector('.choices');}
 function chapter(){return !!(view.querySelector('.rnav')&&view.querySelector('.read p.v'));}
 function quiet(){gen++;talking=false;try{if(window.ibaStop)window.ibaStop();else if(ss)ss.cancel();}catch(e){}paint();}
+function fromHere(root,hit){var out=[];[].forEach.call(root.querySelectorAll('h2,h3,h4,p,li,.kgc div'),function(x){if(x.closest('.bar41')||x.offsetParent===null)return;if(x===hit||x.contains(hit)||(hit.compareDocumentPosition(x)&4)){var t=x.textContent.replace(/\s+/g,' ').trim();if(t&&out.join(' ').indexOf(t)<0)out.push(t);}});return out.join('. ').slice(0,3500);}
+view.addEventListener('click',function(e){
+ if(e.target.closest('button,a,input,select,summary,label'))return;
+ var v=e.target.closest('.read p.v');if(v){if(window.ibaPlayAt)window.ibaPlayAt(v);return;}
+ var x=e.target.closest('h2,h3,h4,p,li');if(x&&talking)say(fromHere(view,x));
+});
 function pageText(el){
  var out=[title()];
  [].forEach.call(el.querySelectorAll('h2,h3,h4,p,li,.note,summary,.nbdoc button,.kgc div'),function(x){if(x.offsetParent===null||x.closest('.bar41')||x.classList.contains('back'))return;var t=x.textContent.replace(/\s+/g,' ').trim();if(t&&out.indexOf(t)<0)out.push(t);});
@@ -2289,7 +2296,7 @@ function changed(){
  var k=home()?'home':title()+(chapter()?'|ch':'');
  if(k===key)return;key=k;clearTimeout(timer);quiet();
  if(k==='home')return;
- timer=setTimeout(function(){if(chapter())sayChapter();else say(pageText(view));},350);
+ /* v46: voice waits for the SOUND button */
 }
 new MutationObserver(changed).observe(view,{childList:true,subtree:true});
 /* remember when the reader turns sound off on a chapter */
@@ -2300,7 +2307,8 @@ if(kg){
  var kt=function(){return [].map.call(kg.querySelectorAll('h2,h3,.kgc p,.kgc div'),function(x){return x.textContent.trim();}).join('. ').slice(0,3500);};
  kb.children[0].onclick=function(){if(talking){muted=true;quiet();}else{muted=false;say(kt());}};
  kb.children[1].onclick=function(){document.getElementById('kgclose').click();};
- new MutationObserver(function(){clearTimeout(timer);if(kg.classList.contains('on'))timer=setTimeout(function(){say(kt());paint();},350);else quiet();}).observe(kg,{attributes:true,attributeFilter:['class']});
+ kg.addEventListener('click',function(e){if(!talking||e.target.closest('button,a,input,label'))return;var x=e.target.closest('h2,h3,p,.kgc div,.kgc');if(x)say(fromHere(kg,x));});
+ new MutationObserver(function(){clearTimeout(timer);if(kg.classList.contains('on'))paint();else quiet();}).observe(kg,{attributes:true,attributeFilter:['class']});
 }
 var x=document.getElementById('mclose');if(x)x.addEventListener('click',quiet);
 })();
@@ -2370,6 +2378,20 @@ function pass(){queued=false;
 function queue(){if(!queued){queued=true;requestAnimationFrame(pass);}}
 new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open']});
 queue();
+})();
+</script>
+<style>/* v46 */
+.menu .view .rnav .bb39 button{height:50px!important;font-size:17px!important}
+.view>.bar41 button,#kgo .bar41 button{min-height:48px!important;font-size:17px!important}
+.menu.nb39 .view>.s42{min-height:50px;font-size:18px}
+#kgo{overflow-x:hidden}#kgo .kgc,#kgo .kgw{box-sizing:border-box;max-width:min(720px,100%);overflow-wrap:break-word}
+html.wide46{--vw42:100%!important}
+</style>
+<script>/* v46 */
+(function(){
+function wide(){var h=document.documentElement,w=window.innerWidth,t=(navigator.maxTouchPoints||0)>0;
+ if(!h.classList.contains('wide46')){if(t&&w>=800&&window.innerHeight/w>1.75){h.style.zoom=(w/412).toFixed(2);h.classList.add('wide46');}}}
+wide();window.addEventListener('resize',wide);
 })();
 </script>
 </body></html>

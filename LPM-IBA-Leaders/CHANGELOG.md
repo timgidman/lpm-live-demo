@@ -1,5 +1,16 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v46 (2026-12-27)
+- Voice never starts by itself; it waits for SOUND. Scroll waits for SCROLL.
+- With sound on, tapping another verse or paragraph reads from there.
+- Smaller SOUND / SCROLL buttons.
+- Know God cards held to the screen; a phone stuck in wide desktop layout is scaled back.
+- Status: waiting for Tim to confirm.
+
+## v45 No Voice (2026-12-27, file quiet.html)
+- Same Bible as v46 with no voice, no SOUND, no SCROLL, no Speed.
+- Status: waiting for Tim to confirm.
+
 ## v44 (2026-12-27) SCROLL FIX
 - CAUSE: the v40 opening page added a second function named start() in the same script as Scroll's start(). The second one replaced the first, so SCROLL did nothing in v40 to v43.
 - FIX: Scroll's functions renamed scStart() / scStop(). Touch pause now 1.5 seconds, the same as New Beginnings v30.
