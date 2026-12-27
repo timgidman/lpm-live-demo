@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v58 and v58 No Voice (2026-12-27) YLT IS A REGULAR BIBLE
+- Tim: YLT should be listed and work like the other versions. It is now in the version buttons and Compare; removed from the Share & Teach menu.
+- Fixed: Compare now loads whichever versions are picked (BBE, NHEB, YLT could fail before).
+- Status: waiting for Tim to confirm.
+
 ## v57 and v57 No Voice (2026-12-27) SEE YOUR BIBLE CHOICE
 - Tim: touching a Bible version did nothing. Test taps did switch it, but no change showed on screen.
 - A large pop-up now names the Bible and shows John 3:16 in it. New Beginnings reader also moves to the verses.
