@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v60 (2026-12-27)
+- Tim: v59 maps still did not show on his phone. Maps are now picture files (maps/*.png) at the top of each map screen, fit to width, with a button to enlarge. Index and No Voice.
+- Waiting for Tim to confirm.
+
 ## v59 (2026-12-27)
 - Maps: map pictures were squashed to a thin line on phones; now full height. Index and No Voice.
 - Waiting for Tim to confirm.

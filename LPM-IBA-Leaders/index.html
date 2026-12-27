@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v59</title>
+<title>Interactive Bibles Come Alive v60</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -197,6 +197,11 @@ mark{background:rgba(209,169,78,.55);color:var(--ink);padding:0 2px;border-radiu
 .refbtn.inl{display:inline-block;margin:0 12px 8px 0;font-size:16px}
 .w{border-bottom:2px dotted var(--ribbon);cursor:pointer}
 .wpbox{position:sticky;top:0;z-index:2;background:#fff3cf;border:1px solid var(--gold);border-radius:4px;padding:8px 10px;margin:4px 0 8px;font-size:17px}
+.mapimg{flex:0 0 auto;display:block;width:100%;height:auto;border:2px solid #3b1f0b;margin:4px 0}
+.mapbig{flex:0 0 auto;display:block;width:100%;padding:12px;margin:4px 0 8px;font:700 18px Georgia,serif;background:#ffd400;color:#000;border:3px solid #000;border-radius:12px}
+#mapzoom{position:fixed;inset:0;z-index:2147483647;background:#000;overflow:auto;-webkit-overflow-scrolling:touch}
+#mapzoom img{display:block;width:170%;max-width:none;height:auto;margin-top:76px}
+#mapzoom button{position:fixed;top:8px;left:8px;right:8px;padding:16px;font:700 22px Arial,sans-serif;background:#ffd400;color:#000;border:4px solid #000;border-radius:14px}
 .mapwrap{flex:0 0 auto;overflow-x:auto;border:1px solid var(--parch-edge);border-radius:4px;margin:6px 0}
 .gk{font-weight:700;margin-right:8px;font-family:var(--f-disp);font-weight:400;color:var(--ribbon)}
 .form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
@@ -1531,9 +1536,11 @@ var MAPS=[
     view.scrollTop=0;
   }
   function showMap(id){
-    var m=MAPS.filter(function(x){return x.id===id;})[0],svg=drawMap(m);title.textContent=m.title;
-    view.innerHTML=backBtn('Back to maps','maps')+'<p class="role">'+m.years+'</p><p class="tv">'+m.desc+'</p>'+
-      '<div class="mapwrap">'+svg+'</div>'+(svg.indexOf('width="100%"')<0&&svg.indexOf('width:100%')<0?'<p class="note">Swipe the map sideways to see all of it.</p>':'')+
+    var m=MAPS.filter(function(x){return x.id===id;})[0];title.textContent=m.title;
+    view.innerHTML=backBtn('Back to maps','maps')+
+      '<img class="mapimg" src="maps/'+m.id+'.png?v=60" alt="'+m.title+' map">'+
+      '<button type="button" class="mapbig">\ud83d\udd0d TAP TO MAKE MAP BIGGER</button>'+
+      '<p class="role">'+m.years+'</p><p class="tv">'+m.desc+'</p>'+
       (m.route?'<p class="note">Red dashes show the route.</p>':'')+
       '<p class="note">Read about it</p><div>'+m.read.map(function(r){var q=verseText(r);return '<button class="refbtn inl" type="button" data-book="'+q.b+'" data-ch="'+q.c+'" data-vs="'+q.v+'">'+r+'</button>';}).join('')+'</div>'+
       '<p class="note">A simplified map, not to scale. Places and routes are approximate.</p>';
@@ -2021,7 +2028,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v59 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v60 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2625,5 +2632,19 @@ document.addEventListener('click',function(e){
   setTimeout(function(){var r=document.querySelector('.rd');if(r&&r.getClientRects().length&&t.getAttribute('data-act')==='ver')window.scrollBy(0,r.getBoundingClientRect().top-230);},900);
 },true);
 })();
+</script>
+<script>
+/* map zoom */
+document.addEventListener('click',function(e){
+  var t=e.target,z=document.getElementById('mapzoom');
+  if(z){if(t.tagName==='BUTTON'&&z.contains(t)){e.preventDefault();e.stopPropagation();z.remove();}return;}
+  if(!t.closest||!t.closest('.mapimg,.mapbig'))return;
+  e.preventDefault();e.stopPropagation();
+  var img=document.querySelector('.mapimg');if(!img)return;
+  z=document.createElement('div');z.id='mapzoom';
+  z.innerHTML='<img src="'+img.getAttribute('src')+'" alt="'+img.alt+'"><button type="button">\u2715 CLOSE MAP</button>';
+  document.body.appendChild(z);
+  var im=z.querySelector('img');function mid(){z.scrollLeft=(z.scrollWidth-z.clientWidth)/2;}if(im.complete)mid();else im.onload=mid;
+},true);
 </script>
 </body></html>
