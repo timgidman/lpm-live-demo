@@ -2,7 +2,7 @@
 (function(){var n=function(){};try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:n,cancel:n,pause:n,resume:n,getVoices:function(){return [];},addEventListener:n,speaking:false,pending:false,paused:false}});}catch(e){}})();</script>
 <style>.bb39,.ibfb-snd,.bar41 .s41,.s42,#spt36,.iba-tab,.lbar,#lsn,[data-v45]{display:none!important}</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v55 No Voice</title>
+<title>Interactive Bibles Come Alive v56 No Voice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -333,7 +333,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 55 No Voice &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 56 No Voice &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -700,12 +700,13 @@ new MutationObserver(fix).observe(v,{childList:true,subtree:true});})();</script
 
   function home(){
     title.textContent='Choose Where to Begin';
-    var items=['#Start Here','New to the Bible? Start here','Scripture Look Up','What I Am Going Through','Know God','#Read and Explore','Topic Look Up','Old Testament','New Testament','Word Power','Commentary','Maps','Heroes of the Bible','#Study Tools','Search the Bible','Chain Reference','Touch Points','Bible Dictionary','#My Bible','Bible Notes','Bookmarks','Favorites','Reading Plans','Daily Devotional','Verse Memory','Prayer Journal','Backup','Gift Page','#Share & Teach','Share Pack',"Pastor's Helps",'Sermon Builder',"Teacher's Lesson Plan"];
+    var items=['#Start Here','New to the Bible? Start here','Scripture Look Up','What I Am Going Through','Know God','#Read and Explore','Topic Look Up','Old Testament','New Testament','Word Power','Commentary','Maps','Heroes of the Bible','#Study Tools','Search the Bible','Chain Reference','Touch Points','Bible Dictionary','#My Bible','Bible Notes','Bookmarks','Favorites','Reading Plans','Daily Devotional','Verse Memory','Prayer Journal','Backup','Gift Page','#Share & Teach','Share Pack',"Pastor's Helps",'Sermon Builder',"Teacher's Lesson Plan","Young's Literal Translation (YLT)"];
     view.innerHTML=verBar('home')+plusBar()+contCard()+votdCard()+'<div class="choices">'+items.map(function(n){return n.charAt(0)==='#'?'<h3 class="choiceh">'+n.slice(1)+'</h3>':'<button class="choice" type="button" data-n="'+n.replace(/"/g,'&quot;')+'">'+n+'</button>';}).join('')+'</div>';
   }
   var BIBLE={};KJV_RAW.forEach(function(x){BIBLE[x[0]]=x[1];});
   var VERS={KJV:{n:'King James Version',note:'King James Version (public domain)',d:BIBLE},BSB:{n:'Berean Standard Bible',note:'Berean Standard Bible (public domain)',f:'bsb.json',d:null},WEB:{n:'World English Bible',note:'World English Bible (public domain)',f:'web.json',d:null},RV:{n:'Reina-Valera 1909 (Spanish)',note:'La Santa Biblia, Reina-Valera 1909 (public domain)',f:'rv.json',d:null}};
   VERS.BBE={n:'Bible in Basic English',note:'Bible in Basic English (public domain)',f:'bbe.json',d:null};VERS.NHEB={n:'New Heart English Bible',note:'New Heart English Bible (public domain)',f:'nheb.json',d:null};
+  VERS.YLT={n:"Young's Literal Translation",note:"Young's Literal Translation, 1898 (public domain)",f:'ylt.json',d:null};
   var VLIST=['KJV','BSB','WEB','BBE','NHEB','RV'];
   var VER='KJV';
   var PL={font:'',size:0,scr:''},PLF=[['','Standard'],['Georgia, serif','Georgia (serif)'],['\'Times New Roman\', Times, serif','Times'],['Arial, Helvetica, sans-serif','Arial'],['Verdana, Geneva, sans-serif','Verdana (wide, easy to read)'],['\'Trebuchet MS\', sans-serif','Trebuchet'],['Tahoma, sans-serif','Tahoma'],['\'Courier New\', monospace','Courier (typewriter)']];
@@ -1234,7 +1235,7 @@ var LPMART=(function(){
     view.querySelectorAll('[data-pl^="scr:"]').forEach(function(b){var on=b.dataset.pl==='scr:'+PL.scr;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});
   }
 
-  function verBar(from){return '<div class="verbar"><span class="vl">Bible version</span>'+VLIST.map(function(k){return '<button data-vk="VK-CHIP@1" class="chip'+(VER===k?' sel':'')+'" type="button" data-ver="'+k+'" data-from="'+from+'" aria-pressed="'+(VER===k)+'" title="'+VERS[k].n+'">'+k+'</button>';}).join('')+'<span class="vlong" id="vermsg">'+VERS[VER].n+'</span></div>';}
+  function verBar(from){return '<div class="verbar"><span class="vl">Bible version</span>'+VLIST.concat(VER==='YLT'?['YLT']:[]).map(function(k){return '<button data-vk="VK-CHIP@1" class="chip'+(VER===k?' sel':'')+'" type="button" data-ver="'+k+'" data-from="'+from+'" aria-pressed="'+(VER===k)+'" title="'+VERS[k].n+'">'+k+'</button>';}).join('')+'<span class="vlong" id="vermsg">'+VERS[VER].n+'</span></div>';}
   function setVer(v,from,quiet){
     if(!VERS[v])return;
     var done=function(){
@@ -1780,6 +1781,7 @@ var MAPS=[
     var snw=e.target.closest('.sn');if(snw&&LEX){stShow(snw.dataset.sn);return;}
     var t=e.target.closest('button');if(!t||t.disabled)return;
     var d=t.dataset;
+    if(d.n==="Young's Literal Translation (YLT)"){setVer('YLT','home');return;}
     if(SP.on&&d.spk===undefined&&d.vsel===undefined&&d.hl===undefined){stopSpk();}
     if(d.pl){plusDo(d.pl);return;}
     if(d.cmp){showCompare(cur.book,cur.ch);return;}
@@ -2023,7 +2025,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v55 No Voice &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v56 No Voice &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>

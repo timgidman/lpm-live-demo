@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v56 and v56 No Voice (2026-12-27) YLT IN SHARE & TEACH
+- Added Young's Literal Translation (1898, public domain) as a button in the Share & Teach add-on section.
+- Status: waiting for Tim to confirm.
+
 ## v55 and v55 No Voice (2026-12-27) NO MORE DEAD ENDS
 - HOME added at top right beside BACK on every screen below the first menu; title, voice button and X moved under them.
 - The phone's own Back key now goes up one level instead of leaving the Bible.
