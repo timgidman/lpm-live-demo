@@ -2,7 +2,7 @@
 (function(){var n=function(){};try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:n,cancel:n,pause:n,resume:n,getVoices:function(){return [];},addEventListener:n,speaking:false,pending:false,paused:false}});}catch(e){}})();</script>
 <style>.bb39,.ibfb-snd,.bar41 .s41,.s42,#spt36,.iba-tab,.lbar,#lsn,[data-v45]{display:none!important}</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v47 No Voice</title>
+<title>Interactive Bibles Come Alive v49 No Voice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -333,7 +333,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 47 No Voice &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 49 No Voice &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2023,7 +2023,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v47 No Voice &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v49 No Voice &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2133,7 +2133,7 @@ var AC=window.AudioContext||window.webkitAudioContext,ax=null,used=0;
     o2.connect(g);g.connect(ax.destination);o2.start(at);o2.stop(at+len+.05);
   }
   function church(){
-    if(!ax||ax.state!=='running')return;var t=ax.currentTime+.02;
+    if(window.SND49===false||!ax||ax.state!=='running')return;var t=ax.currentTime+.02;
     [130.81,261.63,329.63,392,523.25].forEach(function(f){note(f,t,.07,.25,3.2);note(f*2,t,.018,.25,2.8);});
     [0,.55].forEach(function(w,j){var b=j?392:523.25;[[1,.14],[2,.07],[2.4,.045],[3,.03],[4.2,.02]].forEach(function(h){note(b*h[0],t+w,h[1],.008,2.6/Math.sqrt(h[0]));});});
   }
@@ -2221,14 +2221,14 @@ var AC=window.AudioContext||window.webkitAudioContext,ax=null;try{ax=AC?new AC()
     o2.connect(g);g.connect(ax.destination);o2.start(at);o2.stop(at+len+.05);
   }
   function church(){
-    if(!ax||ax.state!=='running')return;var t=ax.currentTime+.02;
+    if(window.SND49===false||!ax||ax.state!=='running')return;var t=ax.currentTime+.02;
     [130.81,261.63,329.63,392,523.25].forEach(function(f){note(f,t,.07,.25,3.2);note(f*2,t,.018,.25,2.8);});
     [0,.55].forEach(function(w,j){var b=j?392:523.25;[[1,.14],[2,.07],[2.4,.045],[3,.03],[4.2,.02]].forEach(function(h){note(b*h[0],t+w,h[1],.008,2.6/Math.sqrt(h[0]));});});
   }
   
 var done=0,started=0;
 function finish(){if(done)return;done=1;church();document.getElementById('skip').click();o.classList.add('out');setTimeout(function(){host.remove();},500);}
-function start(){if(started)return;started=1;o.classList.remove('wait');o.classList.add('go');if(ax&&ax.state==='running'){whoosh(ax.currentTime+.05);whoosh(ax.currentTime+.8);}setTimeout(finish,1700);}
+function start(){if(started)return;started=1;o.classList.remove('wait');o.classList.add('go');if(window.SND49!==false&&ax&&ax.state==='running'){whoosh(ax.currentTime+.05);whoosh(ax.currentTime+.8);}setTimeout(finish,1700);}
 o.addEventListener('click',function(){
  window.used39=1;
  if(started){finish();return;}
@@ -2259,7 +2259,7 @@ new MutationObserver(skin).observe(view,{childList:true});skin();
 </style>
 <script>/* v41: every page after the menu opens with sound */
 (function(){
-var view=document.getElementById('view'),ss=window.speechSynthesis,muted=false,talking=false,gen=0,key='',timer=0;
+var view=document.getElementById('view'),ss=window.speechSynthesis,talking=false,gen=0,key='',timer=0;
 try{localStorage.setItem('iba_vs_done_v1','1');}catch(e){}
 function title(){return document.getElementById('menuTitle').textContent;}
 function home(){return !!view.querySelector('.choices');}
@@ -2284,19 +2284,19 @@ function pageText(el){
  return out.join('. ').slice(0,3500);
 }
 function say(text){
- quiet();if(muted||!ss||!window.SpeechSynthesisUtterance)return;
+ quiet();if(window.SND49===false||!ss||!window.SpeechSynthesisUtterance)return;
  var g=gen,bits=text.match(/[^.!?;]{1,180}[.!?;]*\s*|\S+/g)||[],vs=ss.getVoices(),v=vs.filter(function(x){return /en[-_]US/i.test(x.lang);})[0];
  talking=true;
  bits.forEach(function(b,i){var u=new SpeechSynthesisUtterance(b);if(v)u.voice=v;u.lang='en-US';u.rate=window.ibaSpeed?window.ibaSpeed():1;if(i===bits.length-1)u.onend=function(){if(g===gen){talking=false;paint();}};ss.speak(u);});
  paint();
 }
-function sayChapter(){var b=view.querySelector('.ibfb-snd');if(!muted&&b&&!b.classList.contains('on'))b.click();}
+function sayChapter(){var b=view.querySelector('.ibfb-snd');if(window.SND49!==false&&b&&!b.classList.contains('on'))b.click();}
 function paint(){var t=talking?'\uD83D\uDD0A SOUND ON':'\uD83D\uDD08 SOUND OFF';[].forEach.call(document.querySelectorAll('.bar41 .s41'),function(b){if(b.textContent!==t){b.textContent=t;b.classList.toggle('on',talking);}});}
 function bar(){
  if(home()||chapter()||view.querySelector('.rnav')||view.querySelector('.bar41'))return;
  var d=document.createElement('div');d.className='bar41';d.innerHTML='<button type="button" class="s41"></button><button type="button" class="b41">\u2190 BACK</button><button type="button" class="m41">MENU</button>';
  view.insertBefore(d,view.firstChild);
- d.querySelector('.s41').onclick=function(e){e.stopPropagation();if(talking){muted=true;quiet();}else{muted=false;say(pageText(view));}};
+ d.querySelector('.s41').onclick=function(e){e.stopPropagation();if(talking){window.SND49=false;quiet();}else{window.SND49=true;say(pageText(view));}};
  d.querySelector('.b41').onclick=function(e){e.stopPropagation();var x=view.querySelector('button.back');if(x)x.click();};
  d.querySelector('.m41').onclick=function(e){e.stopPropagation();var x=document.createElement('button');x.setAttribute('data-back','home');x.hidden=true;view.appendChild(x);x.click();x.remove();};
  paint();
@@ -2306,19 +2306,19 @@ function changed(){
  var k=home()?'home':title()+(chapter()?'|ch':'');
  if(k===key)return;key=k;clearTimeout(timer);quiet();
  if(k==='home')return;
- /* v46: voice waits for the SOUND button */
+ if(window.SND49!==false&&!window.QUIET)timer=setTimeout(function(){if(chapter())sayChapter();else if(!view.querySelector('.rnav'))say(pageText(view));},600);
 }
 new MutationObserver(changed).observe(view,{childList:true,subtree:true});
 /* remember when the reader turns sound off on a chapter */
-view.addEventListener('click',function(e){var b=e.target.closest('#snd39,.ibfb-snd');if(b&&e.isTrusted){var x=view.querySelector('.ibfb-snd');setTimeout(function(){muted=!(x&&x.classList.contains('on'));},60);}},true);
+view.addEventListener('click',function(e){var b=e.target.closest('#snd39,.ibfb-snd');if(b&&e.isTrusted){var x=view.querySelector('.ibfb-snd');setTimeout(function(){window.SND49=!!(x&&x.classList.contains('on'));},60);}},true);
 var kg=document.getElementById('kgo');
 if(kg){
  var kw=kg.querySelector('.kgw'),kb=document.createElement('div');kb.className='bar41';kb.innerHTML='<button type="button" class="s41"></button><button type="button">\u2190 BACK</button>';kw.insertBefore(kb,kw.firstChild);
  var kt=function(){return [].map.call(kg.querySelectorAll('h2,h3,.kgc p,.kgc div'),function(x){return x.textContent.trim();}).join('. ').slice(0,3500);};
- kb.children[0].onclick=function(){if(talking){muted=true;quiet();}else{muted=false;say(kt());}};
+ kb.children[0].onclick=function(){if(talking){window.SND49=false;quiet();}else{window.SND49=true;say(kt());}};
  kb.children[1].onclick=function(){document.getElementById('kgclose').click();};
  kg.addEventListener('click',function(e){if(!talking||e.target.closest('button,a,input,label'))return;var x=e.target.closest('h2,h3,p,.kgc div,.kgc');if(x)say(fromHere(kg,x));});
- new MutationObserver(function(){clearTimeout(timer);if(kg.classList.contains('on'))paint();else quiet();}).observe(kg,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(function(){clearTimeout(timer);if(kg.classList.contains('on')){paint();if(window.SND49!==false&&!window.QUIET)timer=setTimeout(function(){say(kt());},600);}else quiet();}).observe(kg,{attributes:true,attributeFilter:['class']});
 }
 var x=document.getElementById('mclose');if(x)x.addEventListener('click',quiet);
 })();
@@ -2355,11 +2355,12 @@ fit();window.addEventListener('resize',fit);window.addEventListener('orientation
 function top(){
  if(!view.querySelector('.choices'))return;
  var s=view.querySelector(':scope>.s42'),v=view.querySelector(':scope>.vis36'),b=view.querySelector(':scope>.verbar');
- if(!s){s=document.createElement('button');s.type='button';s.className='s42';s.textContent='\uD83D\uDD08 SOUND OFF';
+ if(!s){s=document.createElement('button');s.type='button';s.className='s42';s.textContent=window.SND49!==false?'\uD83D\uDD0A SOUND ON':'\uD83D\uDD08 SOUND OFF';s.classList.toggle('on',window.SND49!==false);
   s.onclick=function(e){e.stopPropagation();if(!ss)return;
-   if(s.classList.contains('on')){ss.cancel();set(false);return;}
+   if(s.classList.contains('on')){ss.cancel();window.SND49=false;set(false);return;}
+   window.SND49=true;
    ss.cancel();var t=['God\'s Word. Our Guide.'].concat([].map.call(view.querySelectorAll('.choices .choice'),function(c){return (c.getAttribute('data-n')||c.textContent).trim()+'.';}));
-   var u=new SpeechSynthesisUtterance(t.join(' '));u.lang='en-US';u.rate=window.ibaSpeed?window.ibaSpeed():1;u.onend=function(){set(false);};ss.speak(u);set(true);};
+   var u=new SpeechSynthesisUtterance(t.join(' '));u.lang='en-US';u.rate=window.ibaSpeed?window.ibaSpeed():1;ss.speak(u);set(true);};
   view.insertBefore(s,view.firstChild);}
  function set(on){s.classList.toggle('on',on);s.textContent=on?'\uD83D\uDD0A SOUND ON':'\uD83D\uDD08 SOUND OFF';}
  /* order on screen: sound, bright, version */
@@ -2407,9 +2408,31 @@ wide();window.addEventListener('resize',wide);
 <style>/* v48 chapter title: never break a book name in the middle */
 .menu.iba-rd #menuTitle{padding-left:8px!important;word-break:keep-all;overflow-wrap:normal;font-size:min(5vw,22px)!important}
 </style>
+<script>/* v49 opening screen: fits every phone; SOUND (on at start) and OPEN at the top */
+(function(){
+var host=document.getElementById('go39');if(!host||!host.shadowRoot)return;
+var root=host.shadowRoot,o=root.getElementById('intro'),it=o.querySelector('.it');
+var sn=document.createElement('button');sn.type='button';sn.className='snd49';
+function lab(){var on=window.SND49!==false;sn.textContent=on?'\uD83D\uDD0A SOUND ON':'\uD83D\uDD08 SOUND OFF';sn.classList.toggle('off',!on);}
+sn.onclick=function(e){e.stopPropagation();window.SND49=window.SND49===false;lab();};lab();
+it.textContent='TAP TO OPEN';o.insertBefore(it,o.firstChild);o.insertBefore(sn,it);
+if(window.QUIET)sn.style.display='none';
+var st=document.createElement('style');st.textContent="#intro{right:auto!important;bottom:auto!important;transform-origin:0 0;justify-content:flex-start!important;gap:10px!important;padding:12px 0!important}"
++"#intro .snd49{flex:none;width:92%;height:70px;border-radius:36px;border:4px solid #fff;background:#1f7a3a;color:#fff;font:900 30px Arial,Helvetica,sans-serif;position:relative;z-index:70;cursor:pointer}#intro .snd49.off{background:#b3261e}"
++"#intro .it{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;flex:none;width:92%;height:88px!important;font:900 34px Arial,Helvetica,sans-serif!important;z-index:70}"
++"#intro .vis{margin:0 auto;font-size:18px}#intro .ih{font-size:26px!important}#intro .is{font-size:24px!important}"
++"#intro .bk{--w:120px;height:170px!important;margin:10px 0 16px!important;flex:0 1 auto!important;min-height:0}#intro .pg{font-size:7.5px}"
++"#intro .qr{width:76px!important}";root.appendChild(st);
+function fit(){
+ var w=window.innerWidth,h=window.innerHeight,k=Math.min(w/412,h/640),z=parseFloat(document.documentElement.style.zoom)||1;
+ host.style.zoom=1/z;o.style.width=(w/k)+'px';o.style.height=(h/k)+'px';o.style.transform='scale('+k+')';
+}
+fit();window.addEventListener('resize',function(){setTimeout(fit,0);});
+})();
+</script>
 <script>/* v45: hide anything else that talks */
 (function(){function h(){[].forEach.call(document.querySelectorAll('button:not([data-v45])'),function(b){var t=b.textContent+' '+(b.getAttribute('aria-label')||'');if(/read aloud|listen|\bsound\b|hear (it|this)|voice|scroll|\ud83d\udd0a|\ud83d\udd08/i.test(t))b.setAttribute('data-v45','');});}
 new MutationObserver(h).observe(document.body,{childList:true,subtree:true});h();})();
 </script>
-<style>.menu.iba-rd.on #menuTitle{padding-right:40px!important;padding-left:40px!important}</style>
+<style>.menu.iba-rd #menuTitle{padding-right:40px!important;padding-left:40px!important}</style>
 </body></html>

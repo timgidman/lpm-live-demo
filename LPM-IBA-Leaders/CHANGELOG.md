@@ -1,5 +1,11 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v49 and v49 No Voice (2026-12-27) OPENING SCREEN AND SOUND
+- Problem: in the phone's wide layout the v46 enlargement pushed the green open button off the screen.
+- Fix: opening screen scales to fit; SOUND and TAP TO OPEN are at the top.
+- Sound is ON at start: swishes on the opening tap, pages read themselves until SOUND is tapped off. Scroll is separate.
+- Status: waiting for Tim to confirm.
+
 ## v47 No Voice (quiet.html) and v48 (2026-12-27) TAP TO SELECT
 - Problem: tapping a verse did not select it; only the Verse drop-down moved the highlight.
 - Fix: a tap on a verse highlights it, sets the Verse box and moves the star to it.
