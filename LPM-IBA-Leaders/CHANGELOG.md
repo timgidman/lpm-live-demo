@@ -1,5 +1,12 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v41 (2026-12-26)
+- Third page and beyond open with sound (chapters read from verse 1; other pages read aloud).
+- Detail pages: solid cream background, dark bold brown lettering.
+- SOUND, BACK, MENU at the top of each detail page; on the menu page, Extra Bright, Bible version and settings moved to the top.
+- First-time Voice box no longer pops up by itself (still under the Aa button).
+- Status: waiting for Tim to confirm.
+
 ## v40 (2026-12-26)
 - Opening page and first menu page now use the New Beginnings colors and styling (open book, Tap button, page flip and sounds, numbered menu). Detail pages unchanged.
 - Status: waiting for Tim to confirm.
