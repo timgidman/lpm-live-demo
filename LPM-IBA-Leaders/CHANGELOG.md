@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v52 and v52 No Voice (2026-12-27) ACTIVE VERSE
+- The verse being scrolled, read or tapped is light green with black bold print, in every translation.
+- Status: waiting for Tim to confirm.
+
 ## v51 and v51 No Voice (2026-12-27) LIGHTING, BIBLES, FONTS
 - First menu: brightness, Bible version and font choices are under one short button that opens and closes.
 - Status: waiting for Tim to confirm.

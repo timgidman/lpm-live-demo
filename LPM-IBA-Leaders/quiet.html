@@ -2,7 +2,7 @@
 (function(){var n=function(){};try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:n,cancel:n,pause:n,resume:n,getVoices:function(){return [];},addEventListener:n,speaking:false,pending:false,paused:false}});}catch(e){}})();</script>
 <style>.bb39,.ibfb-snd,.bar41 .s41,.s42,#spt36,.iba-tab,.lbar,#lsn,[data-v45]{display:none!important}</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v51 No Voice</title>
+<title>Interactive Bibles Come Alive v52 No Voice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -333,7 +333,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 51 No Voice &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 52 No Voice &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2023,7 +2023,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v51 No Voice &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v52 No Voice &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2524,6 +2524,40 @@ function paint(){
 }
 new MutationObserver(paint).observe(view,{childList:true});
 paint();
+})();
+</script>
+<style>/* v52 the active verse: light green, black bold; only one at a time */
+#view .read p.v.hit:not(.act52),#view .read p.v.iba-spk:not(.act52){background:transparent!important;box-shadow:none!important}
+#view .read p.v.act52{background:#bdf2b4!important;box-shadow:inset 7px 0 0 #1f7a3a!important;border-radius:6px}
+#view .read p.v.act52,#view .read p.v.act52 *:not(button){color:#000!important;font-weight:900!important;text-shadow:none!important}
+</style>
+<script>/* v52 */
+(function(){
+var view=document.getElementById('view'),act=null,hit=null,hold=0;
+function set(p){
+ [].forEach.call(view.querySelectorAll('.read p.act52'),function(x){if(x!==p)x.classList.remove('act52');});
+ act=p;if(p&&!p.classList.contains('act52'))p.classList.add('act52');
+}
+function atLine(){
+ var ps=view.querySelectorAll('.read p.v');if(!ps.length)return null;
+ var vr=view.getBoundingClientRect(),nav=view.querySelector('.rnav'),top=nav?Math.max(vr.top,nav.getBoundingClientRect().bottom):vr.top;
+ var line=top+(vr.bottom-top)*0.25,left=view.scrollHeight-view.clientHeight-view.scrollTop;
+ if(view.scrollTop>0&&left<view.clientHeight)line+=(vr.bottom-10-line)*(1-Math.max(0,left)/view.clientHeight);
+ for(var i=0;i<ps.length;i++)if(ps[i].getBoundingClientRect().bottom>line)return ps[i];
+ return ps[ps.length-1];
+}
+function reading(){return view.querySelector('.ibfb-snd.on')?view.querySelector('.read p.iba-spk'):null;}
+function sync(){
+ var spk=reading(),h=view.querySelector('.read p.hit');
+ if(spk){hit=h;set(spk);return;}
+ if(h&&h!==hit){hit=h;hold=Date.now()+1200;set(h);return;}
+ hit=h;
+ if(!act||!act.isConnected||!view.contains(act))set(h||view.querySelector('.read p.v'));else set(act);
+}
+view.addEventListener('click',function(e){var p=e.target.closest('.read p.v');if(p){hold=Date.now()+700;set(p);}},true);
+view.addEventListener('scroll',function(){if(Date.now()>hold&&!reading())set(atLine());},{passive:true});
+new MutationObserver(sync).observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+sync();
 })();
 </script>
 </body></html>
