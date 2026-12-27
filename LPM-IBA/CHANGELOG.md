@@ -2,6 +2,7 @@
 
 | Version | Change | Result |
 |---|---|---|
+| v38 | New section Try What's New (two Bibles, book overviews, videos, key words). | Waiting for Tim to confirm |
 | v30 | Sound and Scroll moved into the top bar. | WORKING - Tim confirmed 2026-12-26 that Scroll ON/OFF is fixed |
 | v29 | Buttons fixed at bottom; Scroll ON starts from current spot. | Tim: buttons not seen there |
 | v28 | Scroll made separate from voice. | Tim: Scroll OFF still failed. Button moved with the verse and Scroll ON jumped to verse 1 |

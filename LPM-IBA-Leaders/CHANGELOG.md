@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v61 and v61 No Voice (2026-12-27) TRY WHAT'S NEW
+- Tim: add a new section with two Bibles side by side, one-minute book overviews, free book videos, and tap-a-verse key words with related verses.
+- Added as whats-new.js (in LPM-IBA-Leaders, shared by all three pages). Videos are links to BibleProject.
+- Status: waiting for Tim to confirm.
+
 ## v60 (2026-12-27)
 - Tim: v59 maps still did not show on his phone. Maps are now picture files (maps/*.png) at the top of each map screen, fit to width, with a button to enlarge. Index and No Voice.
 - Waiting for Tim to confirm.
