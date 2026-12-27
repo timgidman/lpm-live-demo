@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v51 and v51 No Voice (2026-12-27) LIGHTING, BIBLES, FONTS
+- First menu: brightness, Bible version and font choices are under one short button that opens and closes.
+- Status: waiting for Tim to confirm.
+
 ## v50 and v50 No Voice (2026-12-27) BACK BUTTON
 - One large yellow BACK button, top left, on every screen below the first menu; goes up one level.
 - Chain buttons were black on black; now gold on brown.

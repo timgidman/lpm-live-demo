@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v50</title>
+<title>Interactive Bibles Come Alive v51</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -330,7 +330,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 50 &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 51 &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2020,7 +2020,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v50 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v51 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2488,4 +2488,34 @@ setInterval(paint,250);
 <style>/* v50 chain button readable */
 #view button.chainbtn{color:#ffe9a0!important;background:#7a4f26!important;font-weight:900!important}
 </style>
+<style>/* v51 one short button for Lighting, Bibles, Fonts */
+#lbf{display:block;box-sizing:border-box;width:100%;max-width:460px;height:56px;margin:8px auto;padding:0 8px;border:3px solid #000;border-radius:14px;background:#ffd400;color:#000;font:900 21px/1 Arial,Helvetica,sans-serif;cursor:pointer;touch-action:manipulation}
+#lbfbox[hidden]{display:none!important}
+.menu.nb39 .view>#lbf,.menu.nb39 .view>#lbfbox{order:0!important;flex:none}
+</style>
+<script>/* v51 */
+(function(){
+var view=document.getElementById('view'),open=false;
+function paint(){
+ var btn=view.querySelector('#lbf'),box=view.querySelector('#lbfbox');
+ if(!view.querySelector('.choices')){open=false;return;}
+ var items=view.querySelectorAll(':scope>.vis36,:scope>.verbar,:scope>.vername,:scope>details.lset');
+ if(!btn){
+  if(!items.length)return;
+  btn=document.createElement('button');btn.type='button';btn.id='lbf';box=document.createElement('div');box.id='lbfbox';
+  btn.onclick=function(e){e.stopPropagation();open=!open;paint();};
+  var s=view.querySelector(':scope>.s42');view.insertBefore(btn,s?s.nextSibling:view.firstChild);view.insertBefore(box,btn.nextSibling);
+ }
+ [].forEach.call(items,function(x){box.appendChild(x);});
+ var d=box.querySelector('details.lset');if(d&&!d.open)d.open=true;
+ /* keep SOUND first, then this button, then its box */
+ var s=view.querySelector(':scope>.s42');if(s&&s.nextElementSibling!==btn){view.insertBefore(btn,s.nextSibling);view.insertBefore(box,btn.nextSibling);}
+ var t='Lighting, Bibles, Fonts '+(open?'\u25B2':'\u25BC');if(btn.textContent!==t)btn.textContent=t;
+ if(box.hidden===open)box.hidden=!open;
+ btn.setAttribute('aria-expanded',open);
+}
+new MutationObserver(paint).observe(view,{childList:true});
+paint();
+})();
+</script>
 </body></html>
