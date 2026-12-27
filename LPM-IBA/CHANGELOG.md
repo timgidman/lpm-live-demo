@@ -11,6 +11,11 @@
 | v23-v24 | Extra Bright mode and highlight fix. | Highlight fix requested after v23 |
 | v12-v22 | Earlier versions. Voice moved the page even with Scroll OFF. v17 put the buttons above the current verse. | |
 
+## v36 (2026-12-27) TWO MORE BIBLES
+- Added American Standard Version (ASV, 1901) and Spanish Reina-Valera 1909 (button says Español). Both public domain.
+- Spanish verses are read with a Spanish voice; menus stay English.
+- Status: waiting for Tim to confirm.
+
 ## v35 (2026-12-27) NO MORE DEAD ENDS
 - HOME made large and yellow like BACK.
 - The phone's own Back key now goes up one level instead of leaving the Bible.
