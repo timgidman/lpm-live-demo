@@ -11,6 +11,11 @@
 | v23-v24 | Extra Bright mode and highlight fix. | Highlight fix requested after v23 |
 | v12-v22 | Earlier versions. Voice moved the page even with Scroll OFF. v17 put the buttons above the current verse. | |
 
+## v37 (2026-12-27) SEE YOUR BIBLE CHOICE
+- Tim: touching a Bible version did nothing. Test taps did switch it, but no change showed on screen.
+- A large pop-up now names the Bible and shows John 3:16 in it. New Beginnings reader also moves to the verses.
+- Status: waiting for Tim to confirm.
+
 ## v36 (2026-12-27) TWO MORE BIBLES
 - Added American Standard Version (ASV, 1901) and Spanish Reina-Valera 1909 (button says Español). Both public domain.
 - Spanish verses are read with a Spanish voice; menus stay English.

@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v57 and v57 No Voice (2026-12-27) SEE YOUR BIBLE CHOICE
+- Tim: touching a Bible version did nothing. Test taps did switch it, but no change showed on screen.
+- A large pop-up now names the Bible and shows John 3:16 in it. New Beginnings reader also moves to the verses.
+- Status: waiting for Tim to confirm.
+
 ## v56 and v56 No Voice (2026-12-27) YLT IN SHARE & TEACH
 - Added Young's Literal Translation (1898, public domain) as a button in the Share & Teach add-on section.
 - Status: waiting for Tim to confirm.
