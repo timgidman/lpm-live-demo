@@ -1,5 +1,12 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v44 (2026-12-27) SCROLL FIX
+- CAUSE: the v40 opening page added a second function named start() in the same script as Scroll's start(). The second one replaced the first, so SCROLL did nothing in v40 to v43.
+- FIX: Scroll's functions renamed scStart() / scStop(). Touch pause now 1.5 seconds, the same as New Beginnings v30.
+- TEST: with a stand-in voice that really "speaks": sound on + scroll off holds still; scroll on moves; scroll off stops.
+- RULE: test SOUND and SCROLL both ways on every new version.
+- Status: waiting for Tim to confirm.
+
 ## v43 (2026-12-27)
 - Dark red replaced everywhere: buttons and labels are now medium brown with bold gold lettering; dark red lettering on cream is now medium brown.
 - SOUND OFF stays bright red.

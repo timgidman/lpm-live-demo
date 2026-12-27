@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v43</title>
+<title>Interactive Bibles Come Alive v44</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -330,7 +330,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 43 &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 44 &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2018,7 +2018,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v43 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v44 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2163,27 +2163,27 @@ var view=document.getElementById('view'),on=false,raf=0,last=0,acc=0,hold=0,wher
 function title(){var t=document.getElementById('menuTitle');return t?t.textContent:'';}
 function snd(){return view.querySelector('.ibfb-snd');}
 function paint(){
- var nav=view.querySelector('.rnav');if(!nav){stop();return;}
+ var nav=view.querySelector('.rnav');if(!nav){scStop();return;}
  var bar=nav.querySelector('.bb39');
  if(!bar){bar=document.createElement('div');bar.className='bb39';bar.innerHTML='<button type="button" id="snd39"></button><button type="button" id="scr39"></button>';nav.insertBefore(bar,nav.firstChild);
   bar.querySelector('#snd39').onclick=function(e){e.stopPropagation();var b=snd();if(b)b.click();setTimeout(paint,50);};
-  bar.querySelector('#scr39').onclick=function(e){e.stopPropagation();if(on)stop();else start();};}
+  bar.querySelector('#scr39').onclick=function(e){e.stopPropagation();if(on)scStop();else scStart();};}
  var b=snd(),playing=!!(b&&b.classList.contains('on'));
  set(bar.querySelector('#snd39'),playing,playing?'\uD83D\uDD0A SOUND ON':'\uD83D\uDD08 SOUND OFF');
  set(bar.querySelector('#scr39'),on,on?'\u21D5 SCROLL ON':'\u21D5 SCROLL OFF');
 }
 function set(el,state,text){if(el.textContent!==text)el.textContent=text;if(el.classList.contains('on')!==state)el.classList.toggle('on',state);}
-function start(){on=true;hold=0;where=title();last=0;acc=0;raf=requestAnimationFrame(loop);paint();}
-function stop(){if(!on)return;on=false;cancelAnimationFrame(raf);paint();}
+function scStart(){on=true;hold=0;where=title();last=0;acc=0;raf=requestAnimationFrame(loop);paint();}
+function scStop(){if(!on)return;on=false;cancelAnimationFrame(raf);paint();}
 function loop(t){
- if(!on)return;if(title()!==where){stop();return;}
+ if(!on)return;if(title()!==where){scStop();return;}
  var dt=last?Math.min(t-last,100):16;last=t;
  if(Date.now()>hold){var v=view.querySelector('.read p.v'),px=v?parseFloat(getComputedStyle(v).fontSize):19;acc+=px*1.4*dt/1000;var d=Math.floor(acc);
-  if(d>=1){acc-=d;var before=view.scrollTop;view.scrollTop=before+d;if(view.scrollTop===before&&view.scrollTop+view.clientHeight>=view.scrollHeight-2){stop();return;}}}
+  if(d>=1){acc-=d;var before=view.scrollTop;view.scrollTop=before+d;if(view.scrollTop===before&&view.scrollTop+view.clientHeight>=view.scrollHeight-2){scStop();return;}}}
  raf=requestAnimationFrame(loop);
 }
-view.addEventListener('touchstart',function(e){if(!e.target.closest('.rnav'))hold=Date.now()+4000;},{passive:true});
-view.addEventListener('click',function(e){if(e.target.closest('.read p.v')&&!e.target.closest('button'))stop();});
+view.addEventListener('touchstart',function(e){if(!e.target.closest('.rnav'))hold=Date.now()+1500;},{passive:true});
+view.addEventListener('click',function(e){if(e.target.closest('.read p.v')&&!e.target.closest('button'))scStop();});
 new MutationObserver(paint).observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 /* v40: New Beginnings style opening; the Tap also lets the phone play sound */
 var host=document.createElement('div');host.id='go39';host.style.cssText='position:fixed;inset:0;z-index:100000';
