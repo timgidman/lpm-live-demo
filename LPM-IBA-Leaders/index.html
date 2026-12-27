@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v49</title>
+<title>Interactive Bibles Come Alive v50</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -330,7 +330,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 49 &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 50 &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2020,7 +2020,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v49 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v50 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2427,4 +2427,65 @@ function fit(){
 fit();window.addEventListener('resize',function(){setTimeout(fit,0);});
 })();
 </script>
+<style>/* v50 one clear BACK button on every screen below the first menu */
+#bk50{position:fixed;left:6px;top:8px;z-index:99000;display:none;width:104px;height:54px;padding:0;border:3px solid #000;border-radius:14px;background:#ffd400;color:#000;font:900 20px/1 Arial,Helvetica,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation}
+html.bk50 #bk50{display:block}
+html.bk50 .menu.menu.menu #menuTitle{padding-left:112px!important;min-height:54px}
+html.bk50 #kgo .kgw{padding-top:70px!important}
+.menu .view button.back,.bar41 .b41,#kgo .bar41 button:nth-child(2){display:none!important}
+</style>
+<script>/* v50 */
+(function(){
+var view=document.getElementById('view'),menu=document.getElementById('menu'),kg=document.getElementById('kgo');
+var b=document.createElement('button');b.type='button';b.id='bk50';b.textContent='\u2190 BACK';document.body.appendChild(b);
+function paint(){
+ var on=!document.getElementById('go39')&&((kg&&kg.classList.contains('on'))||!menu.classList.contains('on')||!view.querySelector('.choices'));
+ var h=document.documentElement;if(h.classList.contains('bk50')!==on)h.classList.toggle('bk50',on);
+}
+/* v50: remember the screens visited, so BACK returns to the one before */
+var T=document.getElementById('menuTitle'),trail=[],sig=null,busy=false;
+function home(){return !!view.querySelector('.choices');}
+function goHome(){var y=document.createElement('button');y.setAttribute('data-back','home');y.hidden=true;view.appendChild(y);y.click();y.remove();}
+function data(x){return JSON.stringify([].filter.call(x.attributes,function(a){return /^data-(?!v(k)?$)/.test(a.name);}).map(function(a){return a.name+'='+a.value;}).sort());}
+function text(x){return x.textContent.replace(/\s+/g,' ').trim();}
+view.addEventListener('click',function(e){if(busy)return;var x=e.target.closest('button,a,[data-n],[data-book],[data-ref],summary,li');if(x&&view.contains(x))sig={tag:x.tagName,d:data(x),x:text(x)};},true);
+function seen(){
+ if(busy)return;
+ if(home()){trail=[];return;}
+ var t=T.textContent,i,ch=!!view.querySelector('.rnav');
+ for(i=trail.length-1;i>=0;i--)if(trail[i].t===t){trail.length=i+1;return;}
+ var last=trail[trail.length-1];
+ if(last&&last.ch&&ch){last.t=t;return;}
+ trail.push({t:t,ch:ch,s:sig});
+}
+new MutationObserver(seen).observe(T,{childList:true,characterData:true,subtree:true});
+new MutationObserver(function(){if(!busy&&home())trail=[];}).observe(view,{childList:true});
+function find(s){var a=[].slice.call(view.querySelectorAll(s.tag));return a.filter(function(x){return data(x)===s.d&&text(x)===s.x;})[0]||(s.d!=='[]'?a.filter(function(x){return data(x)===s.d;})[0]:null);}
+function replay(steps){
+ busy=true;goHome();var i=0,tries=0;
+ (function next(){
+  if(i>=steps.length){busy=false;view.scrollTop=0;return;}
+  var x=steps[i].s&&find(steps[i].s);
+  if(x){x.click();i++;tries=0;setTimeout(next,40);return;}
+  if(++tries>60){trail.length=i;busy=false;return;}
+  setTimeout(next,50);
+ })();
+}
+function up(){
+ if(busy)return;
+ if(kg&&kg.classList.contains('on')){document.getElementById('kgclose').click();return;}
+ var sp=document.getElementById('spp36');if(sp&&sp.classList.contains('open')){var t=document.getElementById('spt36');if(t){t.click();return;}sp.classList.remove('open');return;}
+ var tab=document.querySelector('.iba-tab.open');if(tab){tab.click();return;}
+ var w=document.getElementById('wpbox');if(w){w.remove();return;}
+ if(!menu.classList.contains('on')){menu.classList.add('on');return;}
+ if(trail.length>1){trail.pop();replay(trail.slice());return;}
+ trail=[];goHome();
+}
+b.onclick=function(e){e.stopPropagation();up();setTimeout(paint,30);};
+setInterval(paint,250);
+})();
+</script>
+<style>/* v50 chain button readable */
+#view button.chainbtn{color:#ffe9a0!important;background:#7a4f26!important;font-weight:900!important}
+</style>
 </body></html>

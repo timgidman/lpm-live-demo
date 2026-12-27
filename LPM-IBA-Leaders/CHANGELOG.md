@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v50 and v50 No Voice (2026-12-27) BACK BUTTON
+- One large yellow BACK button, top left, on every screen below the first menu; goes up one level.
+- Chain buttons were black on black; now gold on brown.
+- Status: waiting for Tim to confirm.
+
 ## v49 and v49 No Voice (2026-12-27) OPENING SCREEN AND SOUND
 - Problem: in the phone's wide layout the v46 enlargement pushed the green open button off the screen.
 - Fix: opening screen scales to fit; SOUND and TAP TO OPEN are at the top.
