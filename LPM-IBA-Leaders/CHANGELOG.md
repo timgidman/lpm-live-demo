@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v54 and v54 No Voice (2026-12-27) TAPS AND BACK
+- Tim: taps did nothing and Back not seen on Read the Bible; his picture looks zoomed in.
+- Pinch zoom and sideways drift turned off; spare BACK button if a phone zooms anyway.
+- Taps not reproduced failing in test browser. Status: waiting for Tim to confirm.
+
 ## v53 and v53 No Voice (2026-12-27) SHARE & TEACH
 - Gift Page moved out of the add-on section (free, part of the Bible). Heading renamed Share & Teach.
 - Status: waiting for Tim to confirm.

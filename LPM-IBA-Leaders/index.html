@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v53</title>
+<title>Interactive Bibles Come Alive v54</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -330,7 +330,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
     <button class="ctl" id="skip" type="button">Skip opening</button>
     <button class="ctl" id="replay" type="button">Replay opening</button>
   </div>
-  <div class="ver">LPM-IBA &middot; Version 53 &middot; Voice Studio</div>
+  <div class="ver">LPM-IBA &middot; Version 54 &middot; Voice Studio</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -883,7 +883,7 @@ var LPMART=(function(){
     var tpn=document.getElementById('shtp').value,msg=document.getElementById('shm').value.trim(),wn=document.getElementById('shn').checked,wp=document.getElementById('shp').checked;
     SHP={book:b,from:f,to:t,topic:tpn,msg:msg,notes:wn,pic:wp};
     var HC=['','#fff3a0','#c8f0c0','#bfe0ff','#ffd0e0'],ttl=b+' '+f+(t>f?'-'+t:'');
-    var h='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"><title>'+esc(ttl)+' - Living Pages Ministry</title><style>'+
+    var h='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><title>'+esc(ttl)+' - Living Pages Ministry</title><style>'+
       ':root{--bg:#f8eed3;--fg:#1c120a;--acc:#7a4f26;--mut:#5a4a35}@media (prefers-color-scheme:dark){:root{--bg:#17110a;--fg:#f3e7cc;--acc:#e0a050;--mut:#bfae90}}'+
       'body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.55 Georgia,"Times New Roman",serif}.w{max-width:40em;margin:0 auto;padding:12px 16px 40px}img{display:block;width:100%;border-radius:8px}h1{color:var(--acc);font-size:1.5em;margin:.6em 0 .2em}h2{color:var(--acc);font-size:1.2em;margin:1.4em 0 .3em}p{margin:.5em 0}sup{font-weight:bold;color:var(--acc);margin-right:2px;font-size:.7em}.m{background:rgba(201,162,74,.22);border-left:5px solid #c9a24a;padding:10px 12px;border-radius:6px;white-space:pre-wrap}.n{font-size:.85em;color:var(--mut);font-style:italic;margin:0 0 .6em 1.2em}.f{margin-top:2em;padding-top:10px;border-top:2px solid #c9a24a;color:var(--mut);font-size:.8em;text-align:center}'+
       '</style></head><body><div class="w">';
@@ -2020,7 +2020,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v53 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v54 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2518,12 +2518,12 @@ new MutationObserver(paint).observe(view,{childList:true});
 paint();
 })();
 </script>
-<style>/* v53 the active verse: light green, black bold; only one at a time */
+<style>/* v54 the active verse: light green, black bold; only one at a time */
 #view .read p.v.hit:not(.act52),#view .read p.v.iba-spk:not(.act52){background:transparent!important;box-shadow:none!important}
 #view .read p.v.act52{background:#bdf2b4!important;box-shadow:inset 7px 0 0 #1f7a3a!important;border-radius:6px}
 #view .read p.v.act52,#view .read p.v.act52 *:not(button){color:#000!important;font-weight:900!important;text-shadow:none!important}
 </style>
-<script>/* v53 */
+<script>/* v54 */
 (function(){
 var view=document.getElementById('view'),act=null,hit=null,hold=0;
 function set(p){
@@ -2551,5 +2551,14 @@ view.addEventListener('scroll',function(){if(Date.now()>hold&&!reading())set(atL
 new MutationObserver(sync).observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 sync();
 })();
+</script>
+<style>/* no pinch zoom, no sideways drift: taps stay taps, BACK stays on screen */
+html,body{touch-action:pan-x pan-y!important;overscroll-behavior-x:none}
+#zbk{position:fixed;z-index:2147483000;display:none;min-width:110px;height:54px;border:3px solid #000;border-radius:14px;background:#ffd400;color:#000;font:900 20px Arial,Helvetica,sans-serif;transform-origin:0 0}</style>
+<script>/* if a phone zooms anyway, keep a BACK button in view */
+(function(){var v=window.visualViewport;if(!v)return;var b=document.createElement('button');b.type='button';b.id='zbk';b.textContent='\u2190 BACK';document.body.appendChild(b);
+b.onclick=function(e){e.stopPropagation();var t=document.querySelector('#bk50');if(t)t.click();};
+function p(){var on=v.scale>1.02&&!!(document.documentElement.classList.contains('bk50'));b.style.display=on?'block':'none';if(on){b.style.left=(v.offsetLeft+6/v.scale)+'px';b.style.top=(v.offsetTop+6/v.scale)+'px';b.style.transform='scale('+1/v.scale+')';}}
+v.addEventListener('resize',p);v.addEventListener('scroll',p);setInterval(p,400);})();
 </script>
 </body></html>

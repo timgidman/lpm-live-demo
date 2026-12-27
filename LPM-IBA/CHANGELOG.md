@@ -11,6 +11,11 @@
 | v23-v24 | Extra Bright mode and highlight fix. | Highlight fix requested after v23 |
 | v12-v22 | Earlier versions. Voice moved the page even with Scroll OFF. v17 put the buttons above the current verse. | |
 
+## v34 (2026-12-27) TAPS AND BACK
+- Tim: taps did nothing and Back not seen on Read the Bible; his picture looks zoomed in.
+- Pinch zoom and sideways drift turned off; spare BACK button if a phone zooms anyway.
+- Taps not reproduced failing in test browser. Status: waiting for Tim to confirm.
+
 ## v33 (2026-12-27) GIFT PAGE
 - Free Gift Page added to the first menu, after Know God personally.
 - Status: waiting for Tim to confirm.
