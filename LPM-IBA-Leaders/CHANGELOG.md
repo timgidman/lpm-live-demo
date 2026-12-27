@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v59 (2026-12-27)
+- Maps: map pictures were squashed to a thin line on phones; now full height. Index and No Voice.
+- Waiting for Tim to confirm.
+
 ## v58 and v58 No Voice (2026-12-27) YLT IS A REGULAR BIBLE
 - Tim: YLT should be listed and work like the other versions. It is now in the version buttons and Compare; removed from the Share & Teach menu.
 - Fixed: Compare now loads whichever versions are picked (BBE, NHEB, YLT could fail before).
