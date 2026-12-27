@@ -1,5 +1,11 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v42 (2026-12-26)
+- All print darker and bolder (near-black brown, heavy lettering).
+- Menu page top: SOUND, Extra Bright, Bible version, settings, then the choices.
+- Page held to the width of the phone (Tim's screen showed it cut off on the right; cause not reproduced in testing).
+- Status: waiting for Tim to confirm.
+
 ## v41 (2026-12-26)
 - Third page and beyond open with sound (chapters read from verse 1; other pages read aloud).
 - Detail pages: solid cream background, dark bold brown lettering.
