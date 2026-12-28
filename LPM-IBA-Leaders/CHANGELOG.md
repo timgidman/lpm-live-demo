@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v62 and v62 No Voice (2026-12-27) TAP A VERSE MOVED
+- Tim: Tap a Verse goes to Share & Teach; Try What's New keeps items 1-3.
+- Try What's New screens now fit when the phone is zoomed in (Tim's picture showed them running off both sides).
+- Status: waiting for Tim to confirm.
+
 ## v61 and v61 No Voice (2026-12-27) TRY WHAT'S NEW
 - Tim: add a new section with two Bibles side by side, one-minute book overviews, free book videos, and tap-a-verse key words with related verses.
 - Added as whats-new.js (in LPM-IBA-Leaders, shared by all three pages). Videos are links to BibleProject.

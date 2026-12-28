@@ -19,14 +19,16 @@ var css='#lpmwn{position:fixed;inset:0;z-index:2147483000;background:#F9F5EC;col
 '#lpmwn .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#lpmwn .two div{padding:8px 0;border-bottom:3px solid #6b4a17;overflow-wrap:anywhere}#lpmwn .two .hd{background:#ecd9a8;text-align:center;border-bottom:4px solid #000}'+
 '#lpmwn .vs{display:block;width:100%;text-align:left;margin:8px 0;font-weight:700}#lpmwn .card{background:#fff;border:3px solid #000;border-radius:12px;padding:12px;margin:10px 0}#lpmwn .sm{font-size:16px}'+
 '.lpmwn-ov{display:block;width:100%;min-height:54px;margin:8px 0;padding:8px;background:#ffd400;color:#000;border:3px solid #000;border-radius:12px;font:900 20px/1.25 Georgia,serif}';
+function fit(){var v=window.visualViewport;if(!ov||!v)return;var s=v.scale||1,z=s>1.01;ov.style.left=z?v.offsetLeft+'px':'0';ov.style.top=z?v.offsetTop+'px':'0';ov.style.right=ov.style.bottom=z?'auto':'0';ov.style.width=z?(v.width*s)+'px':'';ov.style.height=z?(v.height*s)+'px':'';ov.style.transformOrigin='0 0';ov.style.transform=z?'scale('+(1/s)+')':'';}
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
 function build(){if(ov)return;var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);ov=document.createElement('div');ov.id='lpmwn';document.body.appendChild(ov);
 ov.addEventListener('click',function(e){e.stopPropagation();var t=e.target.closest('[data-w]');if(!t)return;act(t.getAttribute('data-w'),t.getAttribute('data-p'));});
 ov.addEventListener('change',function(e){var k=e.target.getAttribute('data-s');if(!k)return;S[k]=k==='c'?+e.target.value:e.target.value;if(k==='b')S.c=1;hush();draw();});}
-function show(tool){build();if(!open){open=true;history.pushState({lpmwn:1},'');}hush();S.tool=tool;ov.style.display='block';draw();}
+function show(tool){build();if(!open){open=true;history.pushState({lpmwn:1},'');}hush();S.tool=tool;ov.style.display='block';fit();draw();}
 function hide(){open=false;hush();if(ov)ov.style.display='none';}
 function act(a,p){
  if(a==='home'){history.back();return;}
- if(a==='back'){hush();if(S.tool==='menu'){history.back();return;}S.tool=S.tool==='word'?'tap':'menu';draw();return;}
+ if(a==='back'){hush();if(S.tool==='menu'||S.tool==='tap'){history.back();return;}S.tool=S.tool==='word'?'tap':'menu';draw();return;}
  if(a==='go'){S.tool=p;draw();if(p==='over')speakOv();return;}
  if(a==='next'){S.c+=+p;draw();return;}
  if(a==='verse'){S.v=+p;S.tool='word';draw();return;}
@@ -39,13 +41,13 @@ function speakOv(){say(S.b+'. '+OV[S.b][1]);}
 function opts(list,sel){return list.map(function(k){var v=String(k);return '<option value="'+esc(v)+'"'+(v===String(sel)?' selected':'')+'>'+esc(v==='RV'?'Spanish':v)+'</option>';}).join('');}
 function bookSel(){return '<select data-s="b" aria-label="Book">'+opts(BOOKS,S.b)+'</select>';}
 function chSel(n){var l=[];for(var i=1;i<=n;i++)l.push(i);return '<select data-s="c" aria-label="Chapter">'+opts(l,S.c)+'</select>';}
-function frame(title,body){ov.innerHTML='<div class="h"><b>'+title+'</b><button type="button" data-w="back">&larr; Back</button><button type="button" data-w="home">Home</button></div><div class="w">'+body+'<p class="sm">Living Pages Ministry &middot; Try What\'s New &middot; v1</p></div>';ov.scrollTop=0;}
+function frame(title,body){ov.innerHTML='<div class="h"><b>'+title+'</b><button type="button" data-w="back">&larr; Back</button><button type="button" data-w="home">Home</button></div><div class="w">'+body+'<p class="sm">Living Pages Ministry &middot; v2</p></div>';ov.scrollTop=0;}
 function sizer(){return '<div class="row"><button type="button" data-w="fs" data-p="-2">A&minus; Smaller</button><button type="button" data-w="fs" data-p="2">A+ Bigger</button></div>';}
 function pager(n){return '<div class="row">'+(S.c>1?'<button type="button" data-w="next" data-p="-1">&larr; Chapter</button>':'<span></span>')+(S.c<n?'<button type="button" data-w="next" data-p="1">Chapter &rarr;</button>':'<span></span>')+'</div>';}
 function fail(){frame("Try What's New",'<p>Could not load. Check your connection, tap Back and try again.</p>');}
 var seq=0;
 function draw(){var me=++seq,t=S.tool;
- if(t==='menu'){frame("Try What's New",'<button type="button" class="big" style="background:#a9dcef" data-w="go" data-p="two">1. Two Bibles side by side</button><button type="button" class="big" style="background:#ffe08a" data-w="go" data-p="over">2. One-minute book overview</button><button type="button" class="big" style="background:#d9c6f0" data-w="go" data-p="vid">3. Free book videos</button><button type="button" class="big" style="background:#bfe3b4" data-w="go" data-p="tap">4. Tap a verse: key words and related verses</button>');return;}
+ if(t==='menu'){frame("Try What's New",'<button type="button" class="big" style="background:#a9dcef" data-w="go" data-p="two">1. Two Bibles side by side</button><button type="button" class="big" style="background:#ffe08a" data-w="go" data-p="over">2. One-minute book overview</button><button type="button" class="big" style="background:#d9c6f0" data-w="go" data-p="vid">3. Free book videos</button>');return;}
  if(t==='vid'){frame('Free Book Videos','<p>Videos by BibleProject, a free outside website. They open in a new tab and need the internet.</p>'+BOOKS.map(function(b){return '<a class="big" target="_blank" rel="noopener" href="https://bibleproject.com/guides/'+slug(b)+'/">&#9654; '+b+'</a>';}).join(''));return;}
  if(t==='over'){bible('KJV').then(function(k){if(me!==seq)return;var o=OV[S.b],r=o[0].split(':');
    frame('Book Overview','<div class="row">'+bookSel()+'</div>'+sizer()+'<div class="card" style="font-size:'+S.fs+'px"><h2>'+S.b+'</h2><p>'+esc(o[1])+'</p><p>Key verse, '+S.b+' '+o[0]+' (KJV): &ldquo;'+esc(clean(k[S.b][r[0]-1][r[1]-1]))+'&rdquo;</p></div>'+(window.QUIET?'':'<div class="row"><button type="button" data-w="say">&#128266; Read again</button><button type="button" data-w="hush">Stop voice</button></div>')+'<a class="big" target="_blank" rel="noopener" href="https://bibleproject.com/guides/'+slug(S.b)+'/" style="background:#d9c6f0">&#9654; Watch the free video (BibleProject)</a>');}).catch(fail);return;}
@@ -68,9 +70,9 @@ function place(){
  /* menu entry near the end of the main offerings */
  if(!document.getElementById('lpmwn-go')){
   var set=document.querySelector('.doc .setst');
-  if(set){var s=mk('button','stop c3','<span class="sn">&#9733;</span><span class="st"><b>Try What\'s New</b><small>Two Bibles, book overviews, videos, key words</small></span>');s.id='lpmwn-go';onTap(s,function(){show('menu');});set.parentNode.insertBefore(s,set);}
+  if(set){var s=mk('button','stop c3','<span class="sn">&#9733;</span><span class="st"><b>Try What\'s New</b><small>Two Bibles, book overviews, videos</small></span>');s.id='lpmwn-go';onTap(s,function(){show('menu');});set.parentNode.insertBefore(s,set);}
   var hs=[].filter.call(document.querySelectorAll('.choices h3'),function(h){return /Share/.test(h.textContent);})[0];
-  if(hs){var h3=mk('h3','choiceh',"Try What's New"),c=mk('button','choice',"Try What's New");c.id='lpmwn-go';onTap(c,function(){show('menu');});hs.parentNode.insertBefore(h3,hs);hs.parentNode.insertBefore(c,hs);}
+  if(hs){var h3=mk('h3','choiceh',"Try What's New"),c=mk('button','choice',"Try What's New");c.id='lpmwn-go';onTap(c,function(){show('menu');});hs.parentNode.insertBefore(h3,hs);hs.parentNode.insertBefore(c,hs);var tv=mk('button','choice','Tap a Verse: Key Words');tv.id='lpmwn-tap';onTap(tv,function(){show('tap');});hs.parentNode.appendChild(tv);}
  }
  /* overview button at the start of every book */
  var rd=document.querySelector('.wrap .rd')||document.querySelector('.read');
