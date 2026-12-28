@@ -66,13 +66,18 @@ function draw(){var me=++seq,t=S.tool;
 window.addEventListener('popstate',function(e){if(open){e.stopImmediatePropagation();hide();}},true);
 function mk(tag,cls,html){var b=document.createElement(tag);b.className=cls;if(tag==='button')b.type='button';b.innerHTML=html;return b;}
 function onTap(b,fn){b.addEventListener('click',function(e){e.stopPropagation();fn();});}
+/* More Resources: opens over the Bible so Back returns to the same spot */
+var mf=null;
+function more(){if(mf)return;history.pushState(history.state,'');mf=document.createElement('iframe');mf.title='More Resources';mf.src='more/';mf.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#fffdf6;z-index:2147483647';document.body.appendChild(mf);}
+window.addEventListener('popstate',function(e){if(mf){e.stopImmediatePropagation();mf.remove();mf=null;}},true);
+window.addEventListener('message',function(e){if(mf&&e.origin===location.origin&&e.data==='lpm-more-close')history.back();});
 function place(){
  /* menu entry near the end of the main offerings */
  if(!document.getElementById('lpmwn-go')){
   var set=document.querySelector('.doc .setst');
-  if(set){var s=mk('button','stop c3','<span class="sn">&#9733;</span><span class="st"><b>Try What\'s New</b><small>Two Bibles, book overviews, videos</small></span>');s.id='lpmwn-go';onTap(s,function(){show('menu');});set.parentNode.insertBefore(s,set);}
+  if(set){var s=mk('button','stop c3','<span class="sn">&#9733;</span><span class="st"><b>Try What\'s New</b><small>Two Bibles, book overviews, videos</small></span>');s.id='lpmwn-go';onTap(s,function(){show('menu');});set.parentNode.insertBefore(s,set);var r=mk('button','stop c2','<span class="sn">&#10010;</span><span class="st"><b>More Resources</b><small>Topics and Bible names, A to Z</small></span>');onTap(r,more);set.parentNode.insertBefore(r,set);}
   var hs=[].filter.call(document.querySelectorAll('.choices h3'),function(h){return /Share/.test(h.textContent);})[0];
-  if(hs){var c=mk('button','choice',"Try What's New");c.id='lpmwn-go';onTap(c,function(){show('menu');});hs.parentNode.insertBefore(c,hs);var tv=mk('button','choice','Tap a verse: key words and related verses');tv.id='lpmwn-tap';onTap(tv,function(){show('tap');});hs.parentNode.appendChild(tv);}
+  if(hs){var c=mk('button','choice',"Try What's New");c.id='lpmwn-go';onTap(c,function(){show('menu');});hs.parentNode.insertBefore(c,hs);var mr=mk('button','choice','More Resources: topics, dictionary, commentary');onTap(mr,more);hs.parentNode.insertBefore(mr,hs);var tv=mk('button','choice','Tap a verse: key words and related verses');tv.id='lpmwn-tap';onTap(tv,function(){show('tap');});hs.parentNode.appendChild(tv);}
  }
  /* overview button at the start of every book */
  var rd=document.querySelector('.wrap .rd')||document.querySelector('.read');

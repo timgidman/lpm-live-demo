@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
-<title>LPM-IBA New Beginnings v39</title>
+<title>LPM-IBA New Beginnings v41</title>
 <style>
 :root{--bg:#F9F5EC;--ink:#1c120a;--org:#F28C28;--teal:#4CA8C9;--red:#7d2020;--gold:#c9a24a;--fs:22px}
 *{box-sizing:border-box}
@@ -418,6 +418,7 @@ function placeSnd(){
   if(!V.a)return;var o=document.querySelector('.rd p.act');if(o)o.classList.remove('act');
   var p=document.getElementById('v'+(V.a.act||1));if(p)p.classList.add('act');placeBar();
 }
+function bgRow(b,c,v){return '<div style="border:3px solid #000;border-radius:12px;background:#fff3c4;color:#000;padding:8px;margin:10px 0;font:700 19px Arial,sans-serif;text-align:center">Other versions on Bible Gateway (outside this Bible)<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">'+['NIV','NKJV','NLT','ESV'].map(function(x){return '<a target="_blank" rel="noopener noreferrer" href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(b+' '+c)+'&version='+x+'" style="display:block;padding:12px 0;border:3px solid #000;border-radius:10px;background:#0b3d91;color:#fff;font:700 18px Arial,sans-serif;text-decoration:none">'+x+'</a>';}).join('')+'</div></div>';}
 function vReader(a){
   var d=DATA[ST.ver];
   if(!d){loadVer(ST.ver).then(function(){if(V.name==='reader')render();}).catch(function(){if(V.name==='reader'){V.a.err=1;render();}});
@@ -425,7 +426,7 @@ function vReader(a){
   var chs=d[a.book];if(!chs||!chs[a.ch-1])return '<p>That chapter was not found.</p>';
   var ver=chs[a.ch-1],bmk=ST.bm.indexOf(a.book+'|'+a.ch)>-1;
   var h='<div class="rbar"><button class="chip" data-act="prev">&larr; Prev</button><button class="chip" data-act="next">Next &rarr;</button><button class="chip" data-act="fs" data-p="-2">A&minus;</button><button class="chip" data-act="fs" data-p="2">A+</button><button class="chip'+(bmk?' sel':'')+'" data-act="bm">'+(bmk?'Bookmarked':'Bookmark')+'</button></div>';
-  h+='<h1>'+esc(a.book)+' '+a.ch+'</h1>';
+  h+='<h1>'+esc(a.book)+' '+a.ch+'</h1>';h+=bgRow(a.book,a.ch,40);
   h+='<div>'+verChips()+'<span class="note"> '+esc(VN[ST.ver])+'</span></div>';
   h+='<p class="note">Tap any verse to choose where the voice starts. Tap a verse number to highlight it.</p><div class="rd">';
   if(!a.act)a.act=a.verse||1;
@@ -531,7 +532,7 @@ var VIEWS={gift:vGift,home:vHome,start:vStart,know:vKnow,settings:vSettings,topi
 var fbEl;
 function render(){
   var home=V.name==='home';
-  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v39 &middot; Living Pages Ministry</div></div>';
+  app.innerHTML='<div class="top'+(home?' hm':'')+'">'+(V.name==='reader'?'<button type="button" id="spt" data-act="spd" aria-expanded="false">Speed</button>':'')+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="back">&larr; Back</button>')+'<div class="ttl">God\'s Word. Our Guide</div>'+(home?'<span style="min-width:84px"></span>':'<button class="tb" data-act="home">Home</button>')+'</div><div class="wrap">'+VIEWS[V.name](V.a)+'<div class="ft">LPM-IBA New Beginnings v41 &middot; Living Pages Ministry</div></div>';
   if(SC.on&&(V.name!=='reader'||SC.key!==V.a.book+'|'+V.a.ch)){stopScroll();}
   var fbr=document.getElementById('fbar')||fbEl;if(fbr&&V.name==='reader'){app.querySelector('.top').appendChild(fbr);fbr.style.display='flex';}
   var rb=app.querySelector('.rbar');if(rb)rb.style.top=app.querySelector('.top').offsetHeight+'px';
@@ -766,5 +767,5 @@ document.addEventListener('click',function(e){
 },true);
 })();
 </script>
-<script src="../LPM-IBA-Leaders/whats-new.js?v=2"></script>
+<script src="../LPM-IBA-Leaders/whats-new.js?v=3"></script>
 </body></html>

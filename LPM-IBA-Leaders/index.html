@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v63</title>
+<title>Interactive Bibles Come Alive v65</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
 <style>
@@ -1278,6 +1278,7 @@ var LPMART=(function(){
     for(var i=1;i<=n;i++){h+='<button data-vk="VK-CHIP@1" class="chip num" type="button" data-book="'+book+'" data-ch="'+i+'">'+i+'</button>';}
     view.innerHTML=h+'</div>';view.scrollTop=0;
   }
+  function bgRow(b,c,v){return '<div style="border:3px solid #000;border-radius:12px;background:#fff3c4;color:#000;padding:8px;margin:10px 0;font:700 19px Arial,sans-serif;text-align:center">Other versions on Bible Gateway (outside this Bible)<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">'+['NIV','NKJV','NLT','ESV'].map(function(x){return '<a target="_blank" rel="noopener noreferrer" href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(b+' '+c)+'&version='+x+'" style="display:block;padding:12px 0;border:3px solid #000;border-radius:10px;background:#0b3d91;color:#fff;font:700 18px Arial,sans-serif;text-decoration:none">'+x+'</a>';}).join('')+'</div></div>';}
   function showChapter(book,ch,vs){
     cur.book=book;cur.ch=ch;title.textContent=book+' '+ch;ST.last={b:book,c:ch};try{localStorage.setItem('iba_journal_v1',JSON.stringify(ST));}catch(e){}
     var data=BIBLE[book][ch-1];cur.v=vs||0;var nb='<div class="rnav" role="navigation" aria-label="Chapter and verse navigation"><button type="button" data-go="prev" aria-label="Previous chapter" title="Previous chapter"'+(ch<=1?' disabled':'')+'>&larr; Ch</button><button type="button" data-vstep="prev" aria-label="Previous verse" title="Previous verse">&#9650;</button><select id="vjump" aria-label="Go to verse"><option value="">Verse</option>'+data.map(function(_,i){return '<option value="'+(i+1)+'"'+(vs===i+1?' selected':'')+'>'+(i+1)+'</option>';}).join('')+'</select><button type="button" data-vstep="next" aria-label="Next verse" title="Next verse">&#9660;</button><button type="button" data-go="next" aria-label="Next chapter" title="Next chapter"'+(ch>=BIBLE[book].length?' disabled':'')+'>Ch &rarr;</button><button type="button" class="rhome" data-back="home" aria-label="Back to book choices" title="Back to book choices">Books</button></div>',h=nb+backBtn('Back to chapters','chapters')+'<img class="scene" alt="" src="'+LPMART.banner(LPMART.sceneFor(book,ch))+'">'+verBar('chapter')+plusBar()+studyBar()+'<p class="note hint">Tap a verse number to highlight it or add a note.</p>'+listenBar()+'<div data-vk="VK-READER@1" class="read">';
@@ -1285,7 +1286,7 @@ var LPMART=(function(){
     h+='</div><div class="pn"><button data-vk="VK-CHIP@1" class="chip" type="button" data-go="prev"'+(ch<=1?' disabled':'')+'>&larr; Chapter '+(ch-1)+'</button>'+
        '<button data-vk="VK-CHIP@1" class="chip" type="button" data-go="next"'+(ch>=BIBLE[book].length?' disabled':'')+'>Chapter '+(ch+1)+' &rarr;</button></div><p><button class="refbtn inl" type="button" data-cbook="'+book+'">About this book</button></p><p class="note">'+VERS[VER].note+'</p>';
     view.innerHTML=h;
-    var vj=document.getElementById('vjump');if(vj)vj.onchange=function(){if(vj.value)goVerse(+vj.value);};
+    var rd=view.querySelector('.read');if(rd)rd.insertAdjacentHTML('beforebegin',bgRow(book,ch,64));var vj=document.getElementById('vjump');if(vj)vj.onchange=function(){if(vj.value)goVerse(+vj.value);};
     var hit=document.getElementById('v'+vs);
     if(hit){hit.scrollIntoView({block:'center'});}else{view.scrollTop=0;}
   }
@@ -2028,7 +2029,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v63 &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v65 &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>

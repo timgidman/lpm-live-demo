@@ -1,5 +1,12 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v65 and v65 No Voice (2026-12-27) MORE RESOURCES AND GATEWAY
+- Added More Resources (opens over the Bible; Back returns to your place) and Bible Gateway buttons (NIV, NKJV, NLT, ESV links).
+- Screen sizing checked at phone (390), tablet (820) and desktop (1366) widths on the menu and More Resources: automatic, no sideways overflow.
+- Approved by Tim 2026-12-27 to go public. Waiting for him to check on his phone.
+
+- Menu now has XXXI items; More Resources is XXVI, Tap a verse stays last.
+
 ## v63 and v63 No Voice (2026-12-27) MENU TIDY
 - Removed the Try What's New heading between XXIV and XXV.
 - Last item XXX is now named Tap a verse: key words and related verses.

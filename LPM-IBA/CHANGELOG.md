@@ -2,6 +2,7 @@
 
 | Version | Change | Result |
 |---|---|---|
+| v41 | Added More Resources and Bible Gateway buttons. Screen sizing checked for phone, tablet, desktop. | Waiting for Tim to confirm |
 | v39 | Try What's New holds items 1-3 only (Tap a Verse removed). Screen now fits when the phone is zoomed in. | WORKING PROPERLY, confirmed by Tim 2026-12-27 |
 | v38 | New section Try What's New (two Bibles, book overviews, videos, key words). | Waiting for Tim to confirm |
 | v30 | Sound and Scroll moved into the top bar. | WORKING - Tim confirmed 2026-12-26 that Scroll ON/OFF is fixed |

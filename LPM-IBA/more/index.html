@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New Beginnings More Resources v3</title>
+<style>
+body{margin:0;background:#fffdf6;color:#000;font:700 20px/1.5 Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;background:#3b2410;color:#ffd766;padding:8px 10px;z-index:2}
+h1{font-size:20px;margin:6px 0 0}
+.nav{display:flex;justify-content:space-between}
+button{font:700 20px Arial;border:3px solid #000;border-radius:12px;padding:10px 14px;background:#fff;color:#000;cursor:pointer}
+.nav button{background:#ffd400}
+main{max-width:720px;margin:0 auto;padding:12px}
+.big{display:block;width:100%;text-align:left;margin:0 0 10px;background:#e8f1e0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input{font:700 20px Arial;width:100%;box-sizing:border-box;padding:10px;border:3px solid #000;border-radius:10px}
+.note{background:#ffe9a8;border:2px solid #7a4b00;padding:8px 10px}
+.v{background:#fff;border-left:7px solid #2e6b30;padding:8px 10px;margin:8px 0}
+.ref{font-size:17px;padding:6px 10px;margin:3px}
+h3{color:#5a2d00;margin:18px 0 4px;font-size:21px}
+p{white-space:pre-line}
+</style></head><body>
+<header><div class="nav"><button id="back">&#8592; BACK</button><button id="home">&#8962; HOME</button></div><h1 id="h"></h1></header>
+<main id="m"></main>
+<script>
+const TOOLS=[{"id": "nave", "name": "Topics (Nave's)"}, {"id": "names", "name": "Bible Names"}],m=document.getElementById('m'),H=document.getElementById('h'),C={};
+const get=f=>C[f]||(C[f]=fetch(f==='kjv.json'?'../../LPM-IBA/kjv.json':'data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete C[f];throw e}));
+let stack=[{n:'home'}],seq=0,K=null;
+function el(t,x,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function btn(x,fn,c){const b=el('button',x,c||'big');b.onclick=fn;return b}
+function rich(t){const p=el('p');p.innerHTML=t.replace(/&/g,'&amp;').replace(/<(?!\/?[bi]>)/g,'&lt;');return p}
+const go=v=>{stack[stack.length-1].y=scrollY;stack.push(v);history.pushState({d:stack.length-1},'');draw()};
+const leave=()=>{if(parent!==window)parent.postMessage('lpm-more-close',location.origin);else location.href='../'};
+onpopstate=e=>{stack.length=Math.min(stack.length,((e.state&&e.state.d)||0)+1);draw()};
+document.getElementById('back').onclick=()=>{if(stack.length>1)history.back();else leave()};
+document.getElementById('home').onclick=()=>{if(stack.length>1)history.go(1-stack.length);else leave()};
+const slug=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function verses(ref){const r=ref.match(/^(.+?) (\d+)(?::(.+))?$/);if(!r)return[];let b=r[1].replace(/^III /,'3 ').replace(/^II /,'2 ').replace(/^I /,'1 ');
+ b={Psalm:'Psalms','Song of Songs':'Song of Solomon','Revelation of John':'Revelation'}[b]||b;const c=K[b]&&K[b][r[2]-1];if(!c)return[];
+ if(!r[3])return c.map((t,i)=>[i+1,t]);const o=[];r[3].split(',').forEach(p=>{const [a,z]=p.split('-').map(Number);for(let i=a;i<=(z||a);i++)if(c[i-1])o.push([i,c[i-1]])});return o}
+const refs=a=>{const d=el('div');a.forEach(r=>d.append(btn(r,()=>go({n:'ref',ref:r}),'ref')));return d};
+async function draw(){const v=stack[stack.length-1],my=++seq,box=el('div');
+ const show=()=>{if(my!==seq)return;m.textContent='';m.append(box);scrollTo(0,v.y||0)};
+ 
+ m.textContent='Loading...';
+ try{
+ if(v.n==='home'){H.textContent='More Resources  v3';box.append(el('div','Study helps written by people. They are not Scripture. Check each one against your Bible.','note'));box.append(el('h3','Tap a letter to list every word, name and topic'));const az=el('div',null,'chips');'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l=>az.append(btn(l,()=>go({n:'letter',l}),'ref')));box.append(az,el('h3','Or open one book'));TOOLS.forEach(t=>box.append(btn(t.name,()=>go({n:t.id}))))}
+ else if(v.n==='letter'){H.textContent='Letter '+v.l;const all=[];
+  for(const t of TOOLS){if(t.id==='jfb')continue;
+   if(t.id==='names'){const d=await get('names.json');Object.keys(d).forEach(x=>all.push({x,m:d[x],t}))}
+   else (await get(t.id+'/index.json')).forEach(x=>all.push({x,t}))}
+  const r=all.filter(e=>e.x[0].toUpperCase()===v.l).sort((a,b)=>a.x.localeCompare(b.x,'en',{sensitivity:'base'}));
+  box.append(el('p',r.length?r.length+' found':'Nothing starts with '+v.l+'.'));
+  r.forEach(e=>{if(e.m!=null)box.append(el('div',e.x+' (name): '+e.m,'v'));else box.append(btn(e.x+(e.t.id==='smith'?' (dictionary)':' (topic)'),()=>go({n:e.t.id+'1',t:e.x})))})}
+ else if(v.n==='ref'){H.textContent=v.ref+' (KJV)';if(!K)K=Object.fromEntries(await get('kjv.json'));verses(v.ref).forEach(([n,t])=>box.append(el('div',n+' '+t,'v')))}
+ else if(v.n==='nave'||v.n==='torrey'||v.n==='smith'){const T=TOOLS.find(t=>t.id===v.n);H.textContent=T.name;
+  const all=await get(v.n+'/index.json');list(box,v,all,x=>go({n:v.n+'1',t:x}))}
+ else if(v.n==='nave1'||v.n==='torrey1'){const src=v.n.slice(0,-1),l=/[a-z]/i.test(v.t[0])?v.t[0].toLowerCase():'a',d=(await get(src+'/'+l+'.json'))[v.t];H.textContent=v.t;
+  d.a.forEach(([lab,r])=>box.append(el('h3',lab||'Verses'),refs(r)));
+  if(d.s.length){box.append(el('h3','See also'));const all=await get(src+'/index.json');d.s.forEach(x=>{if(all.includes(x))box.append(btn(x,()=>go({n:v.n,t:x})))})}}
+ else if(v.n==='smith1'){const d=(await get('smith/'+v.t[0].toLowerCase()+'.json'))[v.t];H.textContent=v.t;box.append(el('div',"Smith's dictionary is from the 1860s. Some history is out of date.",'note'),rich(d.t));if(d.r.length)box.append(el('h3','Verses'),refs(d.r))}
+ else if(v.n==='names'){H.textContent="Bible Names";const d=await get('names.json');box.append(el('div','Name meanings come from Hitchcock (1800s). Some are debated.','note'));list(box,v,Object.keys(d).sort(),null,x=>x+' : '+d[x])}
+ else if(v.n==='jfb'){H.textContent='Commentary (1871)';if(!K)K=Object.fromEntries(await get('kjv.json'));const c=el('div',null,'chips');Object.keys(K).forEach(b=>c.append(btn(b,()=>go({n:'jfbb',b}),'ref')));box.append(el('div','Jamieson, Fausset and Brown. Their comments are opinion, not Scripture.','note'),c)}
+ else if(v.n==='jfbb'){H.textContent=v.b+': pick a chapter';const c=el('div',null,'chips');K[v.b].forEach((x,i)=>c.append(btn(i+1,()=>go({n:'jfbc',b:v.b,c:i+1}),'')));box.append(c)}
+ else if(v.n==='jfbc'){H.textContent=v.b+' '+v.c;const d=(await get('jfb/'+slug(v.b)+'.json'))[v.c-1];
+  box.append(btn('Read '+v.b+' '+v.c,()=>go({n:'ref',ref:v.b+' '+v.c})));d.forEach(([lab,t])=>{if(lab)box.append(el('h3',lab));box.append(rich(t))});if(!d.length)box.append(el('p','No comment for this chapter.'))}
+ }catch(e){box.textContent='Could not load. Check your connection, then tap BACK and try again.'}
+ show()}
+function list(box,v,all,open,label){const s=el('input');s.placeholder='Type a word';s.value=v.q||'';const az=el('div',null,'chips'),out=el('div');
+ const run=()=>{const q=(v.q||'').trim().toLowerCase(),L=v.l||'A';let r=q?all.filter(x=>x.toLowerCase().startsWith(q)).concat(all.filter(x=>x.toLowerCase().indexOf(q)>0)):all.filter(x=>x[0].toUpperCase()===L);
+  out.textContent='';out.append(el('p',r.length+' found'));r.forEach(x=>out.append(open?btn(x,()=>open(x)):el('div',label(x),'v')))};
+ s.oninput=()=>{v.q=s.value;run()};'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l=>az.append(btn(l,()=>{v.l=l;v.q=s.value='';run()},'ref')));box.append(s,az,out);run()}
+draw();
+</script></body></html>
