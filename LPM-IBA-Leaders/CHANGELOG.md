@@ -1,5 +1,10 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v63 and v63 No Voice (2026-12-27) MENU TIDY
+- Removed the Try What's New heading between XXIV and XXV.
+- Last item XXX is now named Tap a verse: key words and related verses.
+- Status: waiting for Tim to confirm.
+
 ## v62 and v62 No Voice (2026-12-27) TAP A VERSE MOVED
 - Tim: Tap a Verse goes to Share & Teach; Try What's New keeps items 1-3.
 - Try What's New screens now fit when the phone is zoomed in (Tim's picture showed them running off both sides).
