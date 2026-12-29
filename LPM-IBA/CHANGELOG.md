@@ -1,4 +1,5 @@
 # Interactive Bible New Beginnings - change log (newest first)
+- v47 (2026-12-29): One control bar just above the current verse: Sound left, Iron John / Grace Ann right, gold Spotlight button with the main functions. Other sound buttons and the old voice strip removed. Waiting for Tim.
 - v46 (2026-12-29): Iron John on every opening; reads all books (KJV, recorded audio on the "audio" branch, filling in as recording finishes) and menu words. Grace Ann is a choice for John only. Commentary and study text still use the phone voice. Waiting for Tim.
 - v45 (2026-12-29): Iron John / Grace Ann buttons moved to the top of the screen; on John, Sound now switches to King James and plays the chosen voice (v44 bar was off screen and only worked on KJV). Other books and menu words still use the phone voice. Waiting for Tim.
 
