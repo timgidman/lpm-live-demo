@@ -4,7 +4,7 @@
 var base=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'')+'john-audio/';
 var au=new Audio(),bar=null,key='',starts=[],who='',last=-1;
 var css=document.createElement('style');
-css.textContent='.lpmj{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:8px;background:#fff3cf;border:3px solid #7d2020;border-radius:10px}.lpmj b{width:100%;color:#000;font:800 18px Arial,sans-serif}.lpmj button{flex:1;min-height:52px;border:0;border-radius:10px;font:800 19px Arial,sans-serif;background:#14532d!important;color:#fff!important}.lpmj button.on{background:#c2410c!important}p.lpmj-v,p.lpmj-v *{background:#c9f7c0!important;color:#000!important;font-weight:800!important}';
+css.textContent='.lpmj{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:8px;background:#fff3cf;border:3px solid #7d2020;border-radius:10px}.lpmj b{width:100%;color:#000;font:800 18px Arial,sans-serif}.lpmj button{flex:1;min-height:52px;border:0;border-radius:10px;font:800 19px Arial,sans-serif;background:#14532d!important;color:#fff!important}.lpmj button.on{background:#c2410c!important}.lpmj.live{position:fixed;left:8px;right:8px;bottom:14px;z-index:9999;margin:0 auto;max-width:520px;box-shadow:0 4px 16px rgba(0,0,0,.5)}.lpmj.live b{display:none}p.lpmj-v,p.lpmj-v *{background:#c9f7c0!important;color:#000!important;font-weight:800!important}';
 document.head.appendChild(css);
 function where(){
   var t=document.getElementById('menuTitle'),first=document.querySelector('.read p.v');
@@ -19,7 +19,7 @@ function mark(i){
   if(i<0)return;var p=document.getElementById('v'+(i+1));if(p){p.classList.add('lpmj-v');p.scrollIntoView({block:'center',behavior:'smooth'});}
 }
 function paint(){
-  if(!bar)return;[].forEach.call(bar.querySelectorAll('button[data-w]'),function(b){
+  if(!bar)return;bar.classList.toggle('live',!!who);[].forEach.call(bar.querySelectorAll('button[data-w]'),function(b){
     var w=b.getAttribute('data-w'),on=w===who&&!au.paused;b.classList.toggle('on',on);
     b.textContent=(on?'\u275A\u275A ':'\u25B6 ')+(w==='grace-ann'?'Grace Ann':'Iron John');});
 }
@@ -49,6 +49,6 @@ function check(){
 }
 var t=0;new MutationObserver(function(){if(!t)t=setTimeout(function(){t=0;check();},150);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
 /* stop when the reader is closed or the phone voice is started */
-document.addEventListener('click',function(e){if(who&&e.target.closest&&e.target.closest('[data-spk="play"],[data-iba="snd"],[data-act="vsnd"],#mclose'))stop();},true);
+document.addEventListener('click',function(e){var b=who&&e.target.closest&&e.target.closest('button');if(b&&!b.closest('.lpmj')&&(b.matches('[data-spk="play"],[data-iba="snd"],[data-act="vsnd"],#mclose')||/sound|listen/i.test(b.textContent)))stop();},true);
 document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();});
 })();
