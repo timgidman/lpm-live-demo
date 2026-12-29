@@ -1,0 +1,36 @@
+name: Record John
+on:
+  push:
+    paths: ['tools/record_john.py','.github/workflows/record-john.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        voice: [grace-ann, iron-john]
+        ch: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q kokoro-onnx soundfile
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSLfO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+          mkdir out && python tools/record_john.py ${{ matrix.ch }} ${{ matrix.voice }}
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.voice }}-${{ matrix.ch }}', path: out}
+  publish:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {path: john-audio, merge-multiple: true}
+      - run: |
+          git config user.name "LPM recorder"; git config user.email "actions@github.com"
+          git add john-audio && git commit -m "John KJV recorded: Grace Ann and Iron John" && git pull --rebase && git push
