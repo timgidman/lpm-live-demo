@@ -1,5 +1,8 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v68 and v68 No Voice (2026-12-29) IRON JOHN IS THE DEFAULT
+- Tim: Iron John first, user may change to Grace Ann. Sound buttons on John (KJV) use the chosen voice. Waiting for Tim.
+
 ## v67 and v67 No Voice (2026-12-29) JOHN IN HUMAN VOICES
 - John (King James), all 21 chapters, recorded in Grace Ann and Iron John (john-audio/, lpm-john-audio.js). Waiting for Tim.
 

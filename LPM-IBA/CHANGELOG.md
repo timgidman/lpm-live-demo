@@ -1,5 +1,8 @@
 # Interactive Bible New Beginnings - change log (newest first)
 
+## v44 (2026-12-29) IRON JOHN IS THE DEFAULT
+- Tim: Iron John first, user may change to Grace Ann. Sound buttons on John (KJV) use the chosen voice. Waiting for Tim.
+
 ## v43 (2026-12-29) JOHN IN HUMAN VOICES
 - John (King James), all 21 chapters, recorded in Grace Ann and Iron John (john-audio/, lpm-john-audio.js). Waiting for Tim.
 
