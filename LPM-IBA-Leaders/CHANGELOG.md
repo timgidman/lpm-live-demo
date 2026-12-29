@@ -1,4 +1,5 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
+- v70 (2026-12-29): Iron John on every opening; reads all books (KJV, recorded audio on the "audio" branch, filling in as recording finishes) and menu words. Grace Ann is a choice for John only. Commentary and study text still use the phone voice. Waiting for Tim.
 - v69 (2026-12-29): Iron John / Grace Ann buttons moved to the top of the screen; on John, Sound now switches to King James and plays the chosen voice (v44 bar was off screen and only worked on KJV). Other books and menu words still use the phone voice. Waiting for Tim.
 
 ## v68 and v68 No Voice (2026-12-29) IRON JOHN IS THE DEFAULT
