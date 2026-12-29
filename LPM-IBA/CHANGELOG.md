@@ -1,5 +1,8 @@
 # Interactive Bible New Beginnings - change log (newest first)
 
+## v43 (2026-12-29) JOHN IN HUMAN VOICES
+- John (King James), all 21 chapters, recorded in Grace Ann and Iron John (john-audio/, lpm-john-audio.js). Waiting for Tim.
+
 ## v42 (2026-12-29) BETTER VOICE
 - Tim: recent versions used a poor voice. Some Listen buttons skipped the best-voice picker.
 - All speech now goes through lpm-voice-best.js (repo root). Status: waiting for Tim to confirm.
