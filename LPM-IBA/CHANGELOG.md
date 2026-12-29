@@ -1,5 +1,9 @@
 # Interactive Bible New Beginnings - change log (newest first)
 
+## v42 (2026-12-29) BETTER VOICE
+- Tim: recent versions used a poor voice. Some Listen buttons skipped the best-voice picker.
+- All speech now goes through lpm-voice-best.js (repo root). Status: waiting for Tim to confirm.
+
 | Version | Change | Result |
 |---|---|---|
 | v41 | Added More Resources and Bible Gateway buttons. Screen sizing checked for phone, tablet, desktop. | Waiting for Tim to confirm |

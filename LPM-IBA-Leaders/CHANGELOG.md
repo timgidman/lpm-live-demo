@@ -1,5 +1,9 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
 
+## v66 and v66 No Voice (2026-12-29) BETTER VOICE
+- Tim: recent versions used a poor voice. Some Listen buttons skipped the best-voice picker.
+- All speech now goes through lpm-voice-best.js (repo root). Status: waiting for Tim to confirm.
+
 ## v65 and v65 No Voice (2026-12-27) MORE RESOURCES AND GATEWAY
 - Added More Resources (opens over the Bible; Back returns to your place) and Bible Gateway buttons (NIV, NKJV, NLT, ESV links).
 - Screen sizing checked at phone (390), tablet (820) and desktop (1366) widths on the menu and More Resources: automatic, no sideways overflow.
