@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v10 (2026-12-30): Contents page centred with equal margins, pure black heavier print. No action returns to the cover once it has opened.
 - v9 (2026-12-30): Cover and every page share one book shape. Cover turns left straight to Contents (middle-verse opening switched off). Large arrows, Contents button and page numbers at the top.
 - v8 (2026-12-30): Cover 3 seconds, swish open, zoom to right page, Psalm 118:8 expands in yellow, 4 seconds, swish to Contents.
 - v7 (2026-12-30): Opening starts with the closed black front cover, then opens to Psalm 118:8 and spins to Contents.
