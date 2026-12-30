@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v7 (2026-12-30): Opening starts with the closed black front cover, then opens to Psalm 118:8 and spins to Contents.
 - v6 (2026-12-29): A completed lesson opens Amp+ on that Wednesday only. Signing up gives all-week access.
 - v5 (2026-12-29): Light green marks the verse you are on. New My Highlighted Scripture page: 4 colors, comments, share one verse or the whole Highlighted Bible by link.
 - v4 (2026-12-29): New opening: black Bible laid open with red ribbon; Psalm 118:8 expands, holds 7 seconds, then the Bible spins to Contents.
