@@ -1,4 +1,5 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
+- v73 (2026-12-30): wide, dark, always visible scroll bar (arrows on tablet/laptop). Component: ../lpm-scrollbar.css. Waiting for Tim.
 - v72 (2026-12-30): phone, tablet and laptop: voice and Spotlight buttons sit at the top and never float over the page.
 - v71 (2026-12-29): One control bar just above the current verse: Sound left, Iron John / Grace Ann right, gold Spotlight button with the main functions. Other sound buttons and the old voice strip removed. Waiting for Tim.
 - v70 (2026-12-29): Iron John on every opening; reads all books (KJV, recorded audio on the "audio" branch, filling in as recording finishes) and menu words. Grace Ann is a choice for John only. Commentary and study text still use the phone voice. Waiting for Tim.

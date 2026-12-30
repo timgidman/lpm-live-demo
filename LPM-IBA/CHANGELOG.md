@@ -1,4 +1,5 @@
 # Interactive Bible New Beginnings - change log (newest first)
+- v50 (2026-12-30): wide, dark, always visible scroll bar (arrows on tablet/laptop). Component: ../lpm-scrollbar.css. Waiting for Tim.
 - v49 (2026-12-30): Phone, tablet and laptop, every page: controls sit in the top bar and never float over the page. Component: lpm-john-audio.js place(). Waiting for Tim.
 - v48 (2026-12-30): Tablet and laptop, every page: Sound, Iron John, Grace Ann, Spotlight and Scroll are a small strip in the top bar. Phone layout unchanged. Component: lpm-john-audio.js place(). Waiting for Tim.
 - v47 (2026-12-29): One control bar just above the current verse: Sound left, Iron John / Grace Ann right, gold Spotlight button with the main functions. Other sound buttons and the old voice strip removed. Waiting for Tim.

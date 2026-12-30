@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v17 (2026-12-30): wide, dark, always visible scroll bar (arrows on tablet/laptop). Component: ../lpm-scrollbar.css. Waiting for Tim.
 - v16 (2026-12-30): page sized for laptop and tablet (wider, larger). Phone unchanged. Component: fit().
 - v15 (2026-12-30): cover/opening moved to cover.css, cover.js, lectern.jpg; centered two-page flip, full-screen right page, larger key verse.
 - v14 (2026-12-30): added Light Green as 5th highlight color (highlight part only).
