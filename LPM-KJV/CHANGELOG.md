@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v5 (2026-12-29): Light green marks the verse you are on. New My Highlighted Scripture page: 4 colors, comments, share one verse or the whole Highlighted Bible by link.
 - v4 (2026-12-29): New opening: black Bible laid open with red ribbon; Psalm 118:8 expands, holds 7 seconds, then the Bible spins to Contents.
 - v3 (2026-12-29): Leather cover with AMP+ badge. Printed pages with no buttons until Amp+: Contents, Glossary, Concordance, Wednesday Study, extras. Bold Garamond, bold red words of Jesus. Next week opens when the last is checked off.
 - v2 (2026-12-29): First public copy. Tester button removed; saves itself for offline use.
