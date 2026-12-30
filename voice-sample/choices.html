@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LPM Voice Choices v1</title>
+<body style="margin:0 auto;max-width:640px;padding:16px;background:#fbf2dc;color:#1a0a00;font:900 24px Arial,sans-serif;text-align:center">
+<h1>Pick your favorite voices</h1><p>Psalm 23. Press play on each one.</p>
+<p style="margin:18px 0 6px">1. James (American man)</p><audio controls preload="none" style="width:100%;height:60px" src="james.mp3"></audio>
+<p style="margin:18px 0 6px">2. Andrew (American man)</p><audio controls preload="none" style="width:100%;height:60px" src="andrew.mp3"></audio>
+<p style="margin:18px 0 6px">3. Sarah (American woman)</p><audio controls preload="none" style="width:100%;height:60px" src="sarah.mp3"></audio>
+<p style="margin:18px 0 6px">4. Emma (British woman)</p><audio controls preload="none" style="width:100%;height:60px" src="emma.mp3"></audio>
+<p style="margin:18px 0 6px">5. George (British man)</p><audio controls preload="none" style="width:100%;height:60px" src="george.mp3"></audio>
+<p style="margin:18px 0 6px">Now using: Iron John</p><audio controls preload="none" style="width:100%;height:60px" src="iron-john.mp3"></audio>
+<p style="margin:18px 0 6px">Now using: Grace Ann</p><audio controls preload="none" style="width:100%;height:60px" src="grace-ann.mp3"></audio>
+<p style="font-size:15px">LPM Voice Choices v1</p>
+<script>document.addEventListener('play',function(e){[].forEach.call(document.querySelectorAll('audio'),function(a){if(a!==e.target)a.pause();});},true);</script></body></html>
