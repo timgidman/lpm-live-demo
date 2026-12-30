@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v13 (2026-12-30): Title badge under the opening picture (King James Version / red Red Letter Edition) and Amp+ badge lower right.
 - v12 (2026-12-30): New opening. Lectern Bible picture 3s, pages flip, Psalm 118:8 fills half the page for 5s, whoosh, Contents. Black front cover removed.
 - v11 (2026-12-30): Fixed pages sitting left on tablets and large screens (narrow left margin, wide right). Pages now scale with the screen, equal margins.
 - v10 (2026-12-30): Contents page centred with equal margins, pure black heavier print. No action returns to the cover once it has opened.
