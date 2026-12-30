@@ -125,29 +125,15 @@ function place(){
   /* stay out of the way of the small pop-up that asks to be closed */
   bar.style.visibility=[].some.call(document.querySelectorAll('button'),function(b){return b.offsetHeight&&b.textContent.trim()==='Tap here to close';})?'hidden':'';
   if(!host){bar.remove();gap.remove();return;}
-  /* laptop (New Beginnings): small strip up in the top bar, out of the way of the verses */
-  var tp=!m&&!over&&cur&&innerWidth>=900&&innerWidth>innerHeight&&document.querySelector('#app .top');
-  bar.classList.toggle('lap',!!tp);
-  if(tp){
-    if(!document.getElementById('lpmlapcss')){var st=document.createElement('style');st.id='lpmlapcss';st.textContent=
-      '#app .top:has(#lpmbar){flex-wrap:wrap;justify-content:center;gap:4px 8px;padding:4px 8px}#app .top:has(#lpmbar) .ttl{font-size:16px}#app .top:has(#lpmbar) .tb,#app .top:has(#lpmbar) #spt{min-height:34px!important;font-size:15px!important;margin:0;padding:2px 12px}'+
-      '#app .top:has(#lpmbar) #fbar{width:auto;padding:0;flex:0 0 auto}#app .top:has(#lpmbar) #fbar .scb{min-height:34px;min-width:0;font-size:14px;border-width:2px;padding:2px 10px}#app .top:has(#lpmbar) #fbar .snb{display:none}'+
-      '#lpmbar.lap{position:static!important;display:flex!important;flex:0 0 auto;width:auto!important;max-width:none!important;gap:6px;margin:0!important;padding:0!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important}'+
-      '#lpmbar.lap button{flex:0 0 auto;width:auto!important;min-height:34px!important;height:34px;padding:2px 10px!important;margin:0!important;font-size:14px!important;line-height:1!important;border-width:2px!important}#lpmbar.lap small{display:none}#lpmbar.lap b:empty{display:none}';
-      document.head.appendChild(st);}
-    if(bar.parentNode!==tp)tp.appendChild(bar);
-    gap.remove();bar.style.top='';
-    var rb=document.querySelector('#app .rbar');if(rb)rb.style.top=tp.offsetHeight+'px';
-    return;
-  }
-  if(bar.parentNode!==document.body)document.body.appendChild(bar);
-  var v=!over&&cur&&verses(cur),p=v&&(v[at]||v[0]);
-  if(p){if(gap.nextSibling!==p)p.parentNode.insertBefore(gap,p);}
-  else{var h=host.querySelector(':scope>.top,:scope>header');var ref=h?h.nextSibling:host.firstChild;if(gap.parentNode!==host||(ref!==gap&&gap.previousSibling!==h))host.insertBefore(gap,ref);}
-  var bh=bar.offsetHeight,want_=bh+8+'px';if(gap.style.height!==want_)gap.style.height=want_;
-  var min=headerBottom(),y=gap.getBoundingClientRect().top+4;
-  y=Math.max(min,Math.min(y,innerHeight-bh-8));
-  bar.style.top=y+'px';
+  /* every device: the controls live in the top bar, never floating over the page */
+  if(!document.getElementById('lpmdockcss')){var st=document.createElement('style');st.id='lpmdockcss';st.textContent="#lpmbar.dock{position:static!important;display:flex!important;flex-wrap:nowrap!important;justify-content:center;align-items:center;flex:0 0 auto;width:100%!important;max-width:none!important;gap:6px;margin:0!important;padding:3px 4px!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important}#lpmbar.dock button{display:block!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;min-height:36px!important;height:36px!important;padding:2px 9px!important;margin:0!important;font:900 14px/1 Arial,Helvetica,sans-serif!important;border-width:2px!important;border-radius:18px!important;white-space:nowrap}#lpmbar.dock small,#lpmbar.dock b:empty{display:none!important}@media(max-width:599px){#lpmbar.dock{gap:4px}#lpmbar.dock button{font-size:12px!important;padding:2px 7px!important}#lpmbar.dock [data-spot]{font-size:0!important}#lpmbar.dock [data-spot]::after{content:\"\u2605 Find\";font-size:12px}.top:has(#lpmbar){padding:3px 4px!important;gap:4px!important}.top:has(#lpmbar)>.ttl{font-size:15px!important}.top:has(#lpmbar) .tb,.top:has(#lpmbar) #spt,.top:has(#lpmbar) #fbar .scb{min-height:36px!important;font-size:14px!important;padding:2px 8px!important;margin:0!important}}.top:has(#lpmbar){flex-wrap:wrap!important}.top>#lpmbar.dock,header>#lpmbar.dock{order:9;flex:0 0 100%}.top:has(#lpmbar) #fbar{width:auto!important;padding:0!important;flex:0 0 auto}.top:has(#lpmbar) #fbar .snb{display:none}.top:has(#lpmbar) #fbar .scb{min-height:36px!important;font-size:14px!important;padding:2px 12px!important;border-width:2px!important}@media(min-width:900px){.top:has(#lpmbar){justify-content:center!important;column-gap:8px}.top:has(#lpmbar) #lpmbar.dock{flex:0 0 auto;width:auto!important}.top:has(#lpmbar) .tb,.top:has(#lpmbar) #spt{min-height:36px!important;font-size:15px!important;margin:0;padding:2px 12px!important}.top:has(#lpmbar) .ttl{order:-1;flex:0 0 100%;text-align:center;font-size:18px!important}}";document.head.appendChild(st);}
+  gap.remove();bar.classList.add('dock');bar.style.top='';
+  var h=host.querySelector(':scope>.top,:scope>header');
+  if(h){if(bar.parentNode!==h)h.appendChild(bar);}
+  else{var t_=host.querySelector(':scope>#menuTitle');
+    if(t_){if(t_.nextSibling!==bar)host.insertBefore(bar,t_.nextSibling);}
+    else if(host.firstChild!==bar)host.insertBefore(bar,host.firstChild);}
+  var rb=h&&document.querySelector('#app .rbar');if(rb)rb.style.top=h.offsetHeight+'px';
 }
 
 /* ---- Spotlight: one big list of the main functions ---- */
