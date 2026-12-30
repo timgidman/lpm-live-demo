@@ -1,4 +1,5 @@
 # Interactive Bible New Beginnings - change log (newest first)
+- v51 (2026-12-30): Sound and Scroll are separate switches. The voice moves the page only when Scroll is ON. Components: lpm-john-audio.js mark(), scroll loop. Also: scroll pace slowed to about 130 words a minute; yellow Close removed from Spotlight (Home / Go back leave it). Waiting for Tim.
 - v50 (2026-12-30): wide, dark, always visible scroll bar (arrows on tablet/laptop). Component: ../lpm-scrollbar.css. Waiting for Tim.
 - v49 (2026-12-30): Phone, tablet and laptop, every page: controls sit in the top bar and never float over the page. Component: lpm-john-audio.js place(). Waiting for Tim.
 - v48 (2026-12-30): Tablet and laptop, every page: Sound, Iron John, Grace Ann, Spotlight and Scroll are a small strip in the top bar. Phone layout unchanged. Component: lpm-john-audio.js place(). Waiting for Tim.

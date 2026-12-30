@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../lpm-voice-best.js?v=1"></script>
-<script src="../lpm-john-audio.js?v=8" defer></script>
+<script src="../lpm-john-audio.js?v=10" defer></script>
 <script>window.QUIET=1;/* v45 no voice */
 (function(){var n=function(){};try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:n,cancel:n,pause:n,resume:n,getVoices:function(){return [];},addEventListener:n,speaking:false,pending:false,paused:false}});}catch(e){}})();</script>
 <style>.bb39,.ibfb-snd,.bar41 .s41,.s42,#spt36,.iba-tab,.lbar,#lsn,[data-v45]{display:none!important}</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v73 No Voice</title>
+<title>Interactive Bibles Come Alive v74 No Voice</title>
 <link rel="stylesheet" href="../lpm-scrollbar.css?v=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
@@ -456,6 +456,7 @@ function pauseSpeech(){var keep=S.idx;stopSpeech();S.idx=keep;refreshUI();}
 function clearSpk(){[].forEach.call(view.querySelectorAll('.iba-spk'),function(x){x.classList.remove('iba-spk');});}
 function markSpk(p){clearSpk();if(p)p.classList.add('iba-spk');}
 function scrollTo(p){
+  if(!document.querySelector('#scr39.on'))return;
   try{var vr=view.getBoundingClientRect(),pr=p.getBoundingClientRect(),nav=view.querySelector('.rnav'),top=vr.top+(nav?nav.offsetHeight+8:8);
     if(pr.top<top||pr.bottom>vr.bottom-70)view.scrollTop+=pr.top-top-10;}catch(e){}
 }
@@ -1751,7 +1752,7 @@ var MAPS=[
   }
   function spkMark(n){
     var old=document.querySelector('.read p.spk');if(old)old.classList.remove('spk');
-    var p=document.getElementById('v'+n);if(p){p.classList.add('spk');if(p.scrollIntoView)p.scrollIntoView({block:'center',behavior:'smooth'});}
+    var p=document.getElementById('v'+n);if(p){p.classList.add('spk');if(p.scrollIntoView&&document.querySelector('#scr39.on'))p.scrollIntoView({block:'center',behavior:'smooth'});}
   }
   function paintLsn(){var b=document.getElementById('lsn');if(!b)return;var on=SP.on&&!SP.paused;b.innerHTML=on?'&#128266; Sound off':'&#9654; Listen';b.style.background=on?'#2e8b57':'';b.style.color=on?'#fff':'';}
   function stopSpk(){SP.on=false;SP.paused=false;try{if(SPOK)speechSynthesis.cancel();}catch(e){}var old=document.querySelector('.read p.spk');if(old)old.classList.remove('spk');paintLsn();}
@@ -2035,7 +2036,7 @@ var TP=[
 </style>
 <button id="kgb" type="button" aria-label="Know God" title="Know God">&#10013;</button>
 <div id="kgo"><div class="kgw">
-<div style="font-size:18px">Interactive Bibles Come Alive v73 No Voice &middot; Know God section</div>
+<div style="font-size:18px">Interactive Bibles Come Alive v74 No Voice &middot; Know God section</div>
 <h2>How to Know God Personally</h2>
 <div class="kgc"><h3>1. God loves you and made you for Himself</h3>
 <div>&ldquo;For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.&rdquo; John 3:16 (KJV)</div></div>
@@ -2190,12 +2191,13 @@ function paint(){
  set(bar.querySelector('#scr39'),on,on?'\u21D5 SCROLL ON':'\u21D5 SCROLL OFF');
 }
 function set(el,state,text){if(el.textContent!==text)el.textContent=text;if(el.classList.contains('on')!==state)el.classList.toggle('on',state);}
+function pace(px){var ps=view.querySelectorAll('.read p.v');if(!ps.length)return px*.5;var h=0,w=0;[].forEach.call(ps,function(p){h+=p.offsetHeight;w+=p.textContent.split(/\s+/).length;});var r=window.ibaSpeed?window.ibaSpeed():1;return Math.max(4,h/(w/2.2))*r;}
 function scStart(){on=true;hold=0;where=title();last=0;acc=0;raf=requestAnimationFrame(loop);paint();}
 function scStop(){if(!on)return;on=false;cancelAnimationFrame(raf);paint();}
 function loop(t){
  if(!on)return;if(title()!==where){scStop();return;}
  var dt=last?Math.min(t-last,100):16;last=t;
- if(Date.now()>hold){var v=view.querySelector('.read p.v'),px=v?parseFloat(getComputedStyle(v).fontSize):19;acc+=px*1.4*dt/1000;var d=Math.floor(acc);
+ if(Date.now()>hold&&!(window.lpmVoiceOn&&window.lpmVoiceOn())&&!view.querySelector('.ibfb-snd.on')){var v=view.querySelector('.read p.v'),px=v?parseFloat(getComputedStyle(v).fontSize):19;acc+=pace(px)*dt/1000;var d=Math.floor(acc);
   if(d>=1){acc-=d;var before=view.scrollTop;view.scrollTop=before+d;if(view.scrollTop===before&&view.scrollTop+view.clientHeight>=view.scrollHeight-2){scStop();return;}}}
  raf=requestAnimationFrame(loop);
 }

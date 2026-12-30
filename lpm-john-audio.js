@@ -35,10 +35,12 @@ function where(){
 function reader(w){return w.b===42?pref:'iron-john';}
 function file(w){return w.b===42?base+reader(w)+'-'+w.ch:ALL+w.b+'-'+w.ch;}
 function playing(){return !!who&&!au.paused;}
+/* lets the Scroll switch follow the reader without sound ever moving the page on its own */
+window.lpmVoiceOn=function(){return playing()&&starts.length>0;};
 
 function mark(i){
   [].forEach.call(document.querySelectorAll('.lpmj-v'),function(e){e.classList.remove('lpmj-v');});
-  if(i<0||!cur)return;var p=verses(cur)[i];if(!p)return;at=i;p.classList.add('lpmj-v');place();p.scrollIntoView({block:'center',behavior:'smooth'});
+  if(i<0||!cur)return;var p=verses(cur)[i];if(!p)return;at=i;p.classList.add('lpmj-v');place();if(document.querySelector('#scr39.on,#scb.son'))p.scrollIntoView({block:'center',behavior:'smooth'});
 }
 function stop(){au.pause();who='';starts=[];want=-1;last=-1;[].forEach.call(document.querySelectorAll('.lpmj-v'),function(e){e.classList.remove('lpmj-v');});paint();}
 function play(w,from){
@@ -147,7 +149,6 @@ function spotlight(){
     :[['Home',[home]],['Go back',['[data-act="back"]']],['Start here: new to the Bible',go('start')],['Read a Bible book',go('books')],['Look up a verse',go('find')],['What am I going through?',go('topics')],['Know God personally',go('know')],['My bookmarks',go('mine')],['Bigger words',['[data-act="fs"][data-p="2"]']],['Smaller words',['[data-act="fs"][data-p="-2"]']],['Bible versions and settings',go('settings')]];
   var box=document.createElement('div');box.id='lpmspot';box.innerHTML='<h2>\u2605 What do you want?</h2>';
   var add=function(label,fn,cls){var b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=function(e){e.stopPropagation();box.remove();if(fn)fn();};box.appendChild(b);};
-  add('\u2715 Close',null,'x');
   list.forEach(function(x){if(x[1].length===1&&x[1][0]!==home&&!document.querySelector(x[1][0]))return;add(x[0],function(){stop();chain(x[1]);});});
   document.body.appendChild(box);
 }
