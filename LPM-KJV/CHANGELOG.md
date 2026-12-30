@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v15 (2026-12-30): cover/opening moved to cover.css, cover.js, lectern.jpg; centered two-page flip, full-screen right page, larger key verse.
 - v14 (2026-12-30): added Light Green as 5th highlight color (highlight part only).
 - v13 (2026-12-30): Title badge under the opening picture (King James Version / red Red Letter Edition) and Amp+ badge lower right.
 - v12 (2026-12-30): New opening. Lectern Bible picture 3s, pages flip, Psalm 118:8 fills half the page for 5s, whoosh, Contents. Black front cover removed.
