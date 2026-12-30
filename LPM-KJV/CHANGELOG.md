@@ -1,4 +1,5 @@
 # KJV Red Letter - change log
+- v12 (2026-12-30): New opening. Lectern Bible picture 3s, pages flip, Psalm 118:8 fills half the page for 5s, whoosh, Contents. Black front cover removed.
 - v11 (2026-12-30): Fixed pages sitting left on tablets and large screens (narrow left margin, wide right). Pages now scale with the screen, equal margins.
 - v10 (2026-12-30): Contents page centred with equal margins, pure black heavier print. No action returns to the cover once it has opened.
 - v9 (2026-12-30): Cover and every page share one book shape. Cover turns left straight to Contents (middle-verse opening switched off). Large arrows, Contents button and page numbers at the top.
