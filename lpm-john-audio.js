@@ -125,7 +125,22 @@ function place(){
   /* stay out of the way of the small pop-up that asks to be closed */
   bar.style.visibility=[].some.call(document.querySelectorAll('button'),function(b){return b.offsetHeight&&b.textContent.trim()==='Tap here to close';})?'hidden':'';
   if(!host){bar.remove();gap.remove();return;}
-  if(!bar.isConnected)document.body.appendChild(bar);
+  /* laptop (New Beginnings): small strip up in the top bar, out of the way of the verses */
+  var tp=!m&&!over&&cur&&innerWidth>=900&&innerWidth>innerHeight&&document.querySelector('#app .top');
+  bar.classList.toggle('lap',!!tp);
+  if(tp){
+    if(!document.getElementById('lpmlapcss')){var st=document.createElement('style');st.id='lpmlapcss';st.textContent=
+      '#app .top:has(#lpmbar){flex-wrap:wrap;justify-content:center;gap:4px 8px;padding:4px 8px}#app .top:has(#lpmbar) .ttl{font-size:16px}#app .top:has(#lpmbar) .tb,#app .top:has(#lpmbar) #spt{min-height:34px!important;font-size:15px!important;margin:0;padding:2px 12px}'+
+      '#app .top:has(#lpmbar) #fbar{width:auto;padding:0;flex:0 0 auto}#app .top:has(#lpmbar) #fbar .scb{min-height:34px;min-width:0;font-size:14px;border-width:2px;padding:2px 10px}#app .top:has(#lpmbar) #fbar .snb{display:none}'+
+      '#lpmbar.lap{position:static!important;display:flex!important;flex:0 0 auto;width:auto!important;max-width:none!important;gap:6px;margin:0!important;padding:0!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important}'+
+      '#lpmbar.lap button{flex:0 0 auto;width:auto!important;min-height:34px!important;height:34px;padding:2px 10px!important;margin:0!important;font-size:14px!important;line-height:1!important;border-width:2px!important}#lpmbar.lap small{display:none}#lpmbar.lap b:empty{display:none}';
+      document.head.appendChild(st);}
+    if(bar.parentNode!==tp)tp.appendChild(bar);
+    gap.remove();bar.style.top='';
+    var rb=document.querySelector('#app .rbar');if(rb)rb.style.top=tp.offsetHeight+'px';
+    return;
+  }
+  if(bar.parentNode!==document.body)document.body.appendChild(bar);
   var v=!over&&cur&&verses(cur),p=v&&(v[at]||v[0]);
   if(p){if(gap.nextSibling!==p)p.parentNode.insertBefore(gap,p);}
   else{var h=host.querySelector(':scope>.top,:scope>header');var ref=h?h.nextSibling:host.firstChild;if(gap.parentNode!==host||(ref!==gap&&gap.previousSibling!==h))host.insertBefore(gap,ref);}
