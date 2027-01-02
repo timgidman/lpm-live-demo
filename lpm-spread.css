@@ -1,0 +1,20 @@
+/* LPM desktop spread v1 - on a computer every page looks like an open Bible (two pages, spine). Phones/tablets upright unchanged. */
+@media (min-width:700px) and (orientation:landscape){
+/* New Beginnings */
+#app .wrap{max-width:none;width:calc(100vw - 16px);margin:8px auto;padding:10px 3% 40px;column-count:2;column-gap:7%;min-height:calc(100vh - 110px);border:2px solid #7a5a20;border-radius:12px;
+ background:linear-gradient(90deg,#e2d3ac 0,#fbf6e9 3%,#fbf6e9 46.5%,#e9dcb9 49.6%,#d9c99e 50%,#e9dcb9 50.4%,#fbf6e9 53.5%,#fbf6e9 97%,#e2d3ac 100%)}
+#app .wrap .doc{background:none;border:0;box-shadow:none;padding:0;margin:0}
+#app .wrap .stop,#app .wrap p{break-inside:avoid}
+#app .wrap h1,#app .wrap h2,#app .wrap .qr2,#app .wrap .ft{column-span:all}
+/* Leaders Series */
+.menu{max-width:none!important;left:8px!important;right:8px!important;border:2px solid #7a5a20;border-radius:12px;
+ background:linear-gradient(90deg,#e2d3ac 0,#fbf6e9 3%,#fbf6e9 46.5%,#e9dcb9 49.6%,#d9c99e 50%,#e9dcb9 50.4%,#fbf6e9 53.5%,#fbf6e9 97%,#e2d3ac 100%)!important}
+.menu .view{column-count:2;column-gap:7%}
+.menu .view>h3,.menu .view>h2,.menu .view>.sect{column-span:all}
+.menu .view button,.menu .view .choice,.menu .view p,.menu .view .votd{break-inside:avoid}
+}
+@media (min-width:700px) and (orientation:landscape){
+.menu .choices{display:block!important;column-count:2;column-gap:7%}
+.menu .choices>*{break-inside:avoid;width:auto}
+.menu .choices .sect,.menu .choices h3{column-span:all}
+}

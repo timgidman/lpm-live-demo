@@ -1,4 +1,5 @@
 # Interactive Bibles Come Alive (Leaders Series) - change log
+- v78 (2027-01-02): lectern front page, upright Holy Bible opening page, three small buttons lower left, QR 10% larger. Includes v75-v77 changes. quiet.html unchanged.
 - v74 (2026-12-30): Sound and Scroll are separate switches. The voice moves the page only when Scroll is ON. Components: lpm-john-audio.js mark(), scroll loop. Also: scroll pace slowed to about 130 words a minute; yellow Close removed from Spotlight (Home / Go back leave it). Waiting for Tim.
 - v73 (2026-12-30): wide, dark, always visible scroll bar (arrows on tablet/laptop). Component: ../lpm-scrollbar.css. Waiting for Tim.
 - v72 (2026-12-30): phone, tablet and laptop: voice and Spotlight buttons sit at the top and never float over the page.

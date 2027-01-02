@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Interactive Bibles Come Alive v74</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../lpm-spread.css?v=1"><style>.ih2{text-align:center!important;font:800 clamp(24px,4.2vw,40px)/1.2 Georgia,serif!important;color:#ffe9a8!important;margin:2px 0 6px;text-shadow:0 2px 6px rgba(0,0,0,.6)}</style></head><body><script src="../lpm-lectern.js" data-line1="Interactive Bible" data-line2="Leaders Series" data-hold="4500"></script>
+<title>Interactive Bibles Come Alive v78</title>
 <link rel="stylesheet" href="../lpm-scrollbar.css?v=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
@@ -310,7 +310,7 @@ body:has(.menu.on.iba-rd) #snd{display:none!important}
 <button id="snd" class="sndbtn" type="button" aria-pressed="true" aria-label="Sound on or off" title="Sound on/off">&#128266;</button>
 <div class="wrap">
   <header>
-    <div class="brand">LPM-IBA</div>
+    <div class="brand">INTERACTIVE BIBLE &middot; LEADERS SERIES</div>
     <h1>Interactive Bibles Come Alive</h1>
   </header>
   <div class="seek" data-vk="VK-SEEK@1" id="seek" aria-live="polite">Seek</div>
@@ -2207,7 +2207,7 @@ var root=host.attachShadow({mode:'open'});
 var q=document.querySelector('.qr36'),qi=q&&(q.matches('img')?q:q.querySelector('img'));
 var bright=function(){return /brightness/.test(document.documentElement.style.filter);};
 var lines='<i></i><i></i><i></i><i></i><i></i>';
-var h='<div class="ih">God\'s Word.<br>Our Guide</div><div class="vis"><button type="button" class="vsw" role="switch" aria-checked="false"><span>Extra Bright &amp; Clear</span><span class="vst">OFF</span></button></div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>Leaders Series</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
+var h='<div class="ih">God\'s Word.<br>Our Guide</div><div class="ih2">Interactive Bible &middot; Leaders Series</div><div class="vis"><button type="button" class="vsw" role="switch" aria-checked="false"><span>Extra Bright &amp; Clear</span><span class="vst">OFF</span></button></div><div class="bk"><div class="cov"></div><div class="pg l"><b>&#10013;</b>In the beginning, God created the heavens and the earth.<div>Genesis 1:1</div>'+lines+'</div><div class="pg r"><b>Leaders Series</b>For God so loved the world.<div>John 3:16</div>'+lines+'</div>';
 var i;for(i=0;i<7;i++)h+='<div class="lf f" style="animation-delay:'+(0.15+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
 for(i=0;i<7;i++)h+='<div class="lf b" style="animation-delay:'+(0.85+i*0.065).toFixed(2)+'s;z-index:'+(10+i)+'"></div>';
 h+='<div class="spine"></div><div class="ribbon"></div><button class="it" type="button">Tap</button></div><div class="is">Living Pages Ministry</div>';
@@ -2441,6 +2441,40 @@ function fit(){
 fit();window.addEventListener('resize',function(){setTimeout(fit,0);});
 })();
 </script>
+<script>/* v77 opening page only: upright Bible, three small equal buttons lower left */
+(function(){
+var host=document.getElementById('go39');if(!host||!host.shadowRoot)return;
+var root=host.shadowRoot,o=root.getElementById('intro');
+var sn=o.querySelector('.snd49'),it=o.querySelector('.it'),vis=o.querySelector('.vis');
+var dock=document.createElement('div');dock.className='dock77';dock.appendChild(sn);dock.appendChild(it);dock.appendChild(vis);
+vis.querySelector('.vsw>span').textContent='Extra Bright';
+var b=document.createElement('div');b.className='bible77';
+b.innerHTML='<div class="edge"></div><div class="page"><b>Genesis 1:1</b>In the beginning God created the heaven and the earth.</div><div class="lid"><div class="frame"><div class="x">&#10013;</div><div class="t">HOLY<br>BIBLE</div><div class="s">God\u2019s Word. Our Guide</div><div class="n">Interactive Bible<br>Leaders Series</div><div class="m">Living Pages Ministry</div></div></div><div class="rib"></div>';
+o.appendChild(b);o.appendChild(dock);
+var v=document.createElement('div');v.className='ver77';v.textContent='v78';o.appendChild(v);
+var st=document.createElement('style');st.textContent=
+"#intro,#intro.hi{display:block!important;width:100%!important;height:100%!important;transform:none!important;padding:0!important;container-type:size}"
++"#intro>.ih,#intro>.ih2,#intro>.is,#intro>.bk{display:none!important}"
++".bible77{--h:min(calc(100cqh - 136px),calc((100cqw - 28px)*1.5));position:absolute;left:50%;top:10px;height:var(--h);width:calc(var(--h)*.66);transform:translateX(-50%);perspective:1600px;container-type:size;filter:drop-shadow(0 16px 24px rgba(0,0,0,.65))}"
++"@media (orientation:landscape){.bible77{--h:min(calc(100cqh - 30px),calc((100cqw - 380px)*1.5));top:12px}}"
++".bible77 .edge{position:absolute;inset:1.2% -2.6% -1.6% 4%;border-radius:4px 12px 12px 4px;background:repeating-linear-gradient(90deg,#f6dd8e 0 2px,#b8892c 2px 3px);border:3px solid #120b08}"
++".bible77 .page,.bible77 .lid{position:absolute;inset:0;border-radius:6px 12px 12px 6px}"
++".bible77 .page{display:flex;flex-direction:column;justify-content:center;padding:9%;background:linear-gradient(90deg,#d8bf85,#f9efd0 14%,#f6ead0);color:#1c1004;font:700 7.4cqw/1.5 Georgia,serif;text-align:center}.bible77 .page b{color:#b00000;margin-bottom:6%}"
++".bible77 .lid{transform-origin:left center;backface-visibility:hidden;background:linear-gradient(90deg,#050302 0,#3a2a22 5%,#0b0706 9%,#241814 55%,#120b09);border:2px solid #000;padding:6% 6% 6% 11%;transition:transform 1.4s ease-in-out}"
++"#intro.go .bible77 .lid{transform:rotateY(-165deg)}"
++".bible77 .frame{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:3px double #d4af37;border-radius:6px;padding:7% 4%;text-align:center;color:#f6dc8c;font-family:Georgia,serif;text-shadow:0 1px 3px #000}"
++".bible77 .x{font-size:17cqw;line-height:1}.bible77 .t{font-weight:700;font-size:16cqw;line-height:1.1;letter-spacing:.08em}.bible77 .s{font-style:italic;font-size:6.6cqw}.bible77 .n{font-weight:700;font-size:7.4cqw;line-height:1.35}.bible77 .m{font-size:6cqw}"
++"#intro.hi .bible77 .frame{color:#fff;font-weight:900}"
++".bible77 .rib{position:absolute;right:20%;bottom:-16px;width:5%;height:34px;background:#8b1220;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}"
++"#intro .dock77{position:absolute;left:10px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;z-index:70;height:92px}"
++"#intro .dock77 .snd49,#intro .dock77 .it,#intro .dock77 .vsw{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:128px!important;height:28px!important;flex:none;min-height:0!important;margin:0!important;padding:0 6px!important;border:2px solid #fff!important;border-radius:8px!important;box-shadow:none!important;font:900 12px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap;position:static!important;animation:none!important}"
++"#intro.go .dock77 .it{visibility:hidden!important}"
++"#intro .dock77 .vis{all:unset;display:block}#intro .dock77 .vsl{display:none!important}#intro .dock77 .vsw{color:#000!important;cursor:pointer}#intro .dock77 .vst{min-width:0!important;padding:2px 6px!important;font-size:11px}"
++"#intro>.qrl{position:absolute!important;right:10px;bottom:max(10px,env(safe-area-inset-bottom));margin:0!important;padding:0!important}#intro .qr{width:92px!important;height:92px!important}"
++".ver77{position:absolute;right:6px;top:4px;font:13px Arial;color:#c9b98a}#intro.hi .ver77{color:#000}";
+root.appendChild(st);
+})();
+</script>
 <style>/* v50 one clear BACK button on every screen below the first menu */
 #bk50{position:fixed;left:6px;top:8px;z-index:99000;display:none;width:104px;height:54px;padding:0;border:3px solid #000;border-radius:14px;background:#ffd400;color:#000;font:900 20px/1 Arial,Helvetica,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation}
 html.bk50 #bk50{display:block}
@@ -2505,7 +2539,7 @@ setInterval(paint,250);
 <style>/* v51 one short button for Lighting, Bibles, Fonts */
 #lbf{display:block;box-sizing:border-box;width:100%;max-width:460px;height:56px;margin:8px auto;padding:0 8px;border:3px solid #000;border-radius:14px;background:#ffd400;color:#000;font:900 21px/1 Arial,Helvetica,sans-serif;cursor:pointer;touch-action:manipulation}
 #lbfbox[hidden]{display:none!important}
-.menu.nb39 .view>#lbf,.menu.nb39 .view>#lbfbox{order:0!important;flex:none}
+.menu.nb39 .view>#lbf{order:99!important;flex:none;}.menu.nb39 .view>#lbfbox{order:98!important;flex:none}
 </style>
 <script>/* v51 */
 (function(){
@@ -2518,12 +2552,12 @@ function paint(){
   if(!items.length)return;
   btn=document.createElement('button');btn.type='button';btn.id='lbf';box=document.createElement('div');box.id='lbfbox';
   btn.onclick=function(e){e.stopPropagation();open=!open;paint();};
-  var s=view.querySelector(':scope>.s42');view.insertBefore(btn,s?s.nextSibling:view.firstChild);view.insertBefore(box,btn.nextSibling);
+  view.appendChild(box);view.appendChild(btn);
  }
  [].forEach.call(items,function(x){box.appendChild(x);});
  var d=box.querySelector('details.lset');if(d&&!d.open)d.open=true;
  /* keep SOUND first, then this button, then its box */
- var s=view.querySelector(':scope>.s42');if(s&&s.nextElementSibling!==btn){view.insertBefore(btn,s.nextSibling);view.insertBefore(box,btn.nextSibling);}
+ if(view.lastElementChild!==btn){view.appendChild(box);view.appendChild(btn);}
  var t='Lighting, Bibles, Fonts '+(open?'\u25B2':'\u25BC');if(btn.textContent!==t)btn.textContent=t;
  if(box.hidden===open)box.hidden=!open;
  btn.setAttribute('aria-expanded',open);

@@ -1,4 +1,5 @@
 # Interactive Bible New Beginnings - change log (newest first)
+- v53 (2027-01-02): lectern front page, upright Holy Bible opening page, three small buttons lower left, QR lower right and repaired. Includes v52 desktop spread.
 - v51 (2026-12-30): Sound and Scroll are separate switches. The voice moves the page only when Scroll is ON. Components: lpm-john-audio.js mark(), scroll loop. Also: scroll pace slowed to about 130 words a minute; yellow Close removed from Spotlight (Home / Go back leave it). Waiting for Tim.
 - v50 (2026-12-30): wide, dark, always visible scroll bar (arrows on tablet/laptop). Component: ../lpm-scrollbar.css. Waiting for Tim.
 - v49 (2026-12-30): Phone, tablet and laptop, every page: controls sit in the top bar and never float over the page. Component: lpm-john-audio.js place(). Waiting for Tim.

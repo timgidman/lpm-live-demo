@@ -1,0 +1,18 @@
+/* v20 desktop: every page is an open-Bible spread like the swishing pages (two pages, spine, same size). Phones/tablets upright unchanged. */
+@media (min-width:700px) and (orientation:landscape){
+html,body{background:#1b1008}
+#page:not(.cover){display:block;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;border:2px solid #7a5a20;border-radius:12px;box-shadow:none;transform:none;left:8px;top:8px;width:calc(100vw - 16px);height:calc(100vh - 16px);
+ background:linear-gradient(90deg,#e2d3ac 0,#fbf6e9 3%,#fbf6e9 46.5%,#e9dcb9 49.6%,#d9c99e 50%,#e9dcb9 50.4%,#fbf6e9 53.5%,#fbf6e9 97%,#e2d3ac 100%)}
+#page:not(.cover) .nav{position:sticky;top:0;z-index:3;border-bottom:0;padding:8px 3%;background:transparent;align-items:center}
+#page:not(.cover) .nav button,#page:not(.cover) .nav .lbl{min-height:40px;font-size:18px;border-width:1px;border-color:#7a5a20;border-radius:8px}
+#page:not(.cover) .nav .arr{flex:0 0 46px;font-size:32px;background:#3b2a12;padding-bottom:4px}
+#page:not(.cover) .nav .toc{flex:0 0 auto;padding:0 18px;background:#fbf6e9}
+#page:not(.cover) .nav .lbl{flex:1;border-color:transparent}
+#page:not(.cover) .nav .num{font-size:22px}
+#page:not(.cover) .body{display:block;overflow:visible;flex:none;padding:0 3% 60px;column-count:2;column-gap:7%;column-fill:balance;font-size:min(var(--fs),3.3vw,2.6vh);line-height:1.3}
+#page:not(.cover) .body h1,#page:not(.cover) .body .run{column-span:all}
+#page:not(.cover) .body h1{margin:.1em 0 .3em;font-size:1.7em}
+#page:not(.cover) .toc-page .pt{column-span:all;margin-bottom:.8em}
+#page:not(.cover) .toc-page .line{padding:.35em 0;break-inside:avoid}
+#page:not(.cover) .body p,#page:not(.cover) .body .line{break-inside:avoid-column}
+}

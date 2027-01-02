@@ -18,7 +18,7 @@ function openBook(){var x=intro();if(!x||x.dataset.open!=='front')return;stopOpe
   [0,1,2,3,4].forEach(function(k){later(swish,150+k*240)});
   /* pages have landed: bring the right page up to the full screen */
   later(function(){x.querySelectorAll('.leaf').forEach(function(z){z.remove()});x.querySelector('.bk').classList.add('near');swish()},1800);
-  later(function(){var g=x.querySelector('.key'),f=120;g.style.fontSize=f+'px';
+  later(function(){var g=x.querySelector('.key'),f=34;g.style.fontSize=f+'px';
     while(f>14&&(g.scrollHeight>g.clientHeight||g.scrollWidth>g.clientWidth))g.style.fontSize=(--f)+'px';
     g.classList.add('show');swish();later(finish,5600)},2700)}
 function finish(){var x=intro();if(!x||x.classList.contains('leaving'))return;stopOpening();x.classList.add('leaving');swish();
