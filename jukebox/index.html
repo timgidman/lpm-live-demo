@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LPM Jukebox Shelf v7</title>
+<meta name="description" content="Living Pages Ministry jukeboxes: tap a number, then open the jukebox you want.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#3b2a1c,#0d0704 75%);font-family:Arial,Helvetica,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:6px}
+.wrap{width:100%;max-width:440px;position:relative;container-type:inline-size;aspect-ratio:400/676}
+svg.jb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.abs{position:absolute}
+.win{left:15.5%;width:69%;perspective:900px;overflow:hidden;border-radius:2cqw}
+.card{height:100%;background:linear-gradient(#fffaf0,#f6ead0);border:.8cqw solid #7a1510;border-radius:2cqw;padding:2cqw 3cqw;display:flex;flex-direction:column;cursor:pointer;backface-visibility:hidden;box-shadow:inset 0 0 3cqw #b8924a88}
+.card.out{animation:o .28s ease-in forwards}.card.in{animation:i .28s ease-out}
+.card.outr{animation:or .28s ease-in forwards}.card.inr{animation:ir .28s ease-out}
+@keyframes o{to{transform:rotateX(-90deg)}}@keyframes i{from{transform:rotateX(90deg)}}
+@keyframes or{to{transform:rotateX(90deg)}}@keyframes ir{from{transform:rotateX(-90deg)}}
+.no{font:800 3cqw Arial;color:#a3160f;letter-spacing:.3cqw}.tt{font:800 4.2cqw/1.1 Arial;color:#000;margin:.6cqw 0 1.2cqw}
+.ds{font:700 3.3cqw/1.25 Arial;color:#111;flex:1;overflow:hidden}
+.open{display:block;text-align:center;margin-top:1cqw;background:#ffd400;border:.8cqw solid #000;border-radius:2.6cqw;padding:1.4cqw;font:800 4.4cqw Arial;color:#000;text-decoration:none;box-shadow:0 1cqw 0 #0006}
+.lamps{left:15.5%;width:69%;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:10.5cqw;justify-items:center;align-items:center}
+.lamp{width:8cqw;height:8cqw;border-radius:50%;border:.7cqw solid #888;background:radial-gradient(circle at 35% 30%,#fff,#d8d2c0 60%,#8a8470);color:#222;font:800 4.4cqw Arial;cursor:pointer;padding:0;box-shadow:0 .7cqw 0 #0007}
+.lamp.on{background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc62e 55%,#c48500);border-color:#7a5500;box-shadow:0 0 3cqw #ffc62e,0 .7cqw 0 #0007}
+.ft{left:0;right:0;bottom:.4%;text-align:center;color:#e9d9a8;font:700 3.2cqw Arial}
+.tip{left:0;right:0;top:95%;text-align:center;color:#ffe27a;font:700 3.6cqw Arial}
+</style></head><body>
+<div class="wrap" id="wrap">
+<div id="svgbox"></div>
+<div class="abs win"><div class="card" id="card"></div></div>
+<div class="abs lamps" id="lamps"></div>
+<div class="abs ft">LPM Jukebox Shelf v7</div>
+</div>
+<script>
+function buildSvg(H,B,P,G){return `<svg class="jb" viewBox="0 0 400 ${H}" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="chr" x1="0" x2="1"><stop offset="0" stop-color="#6c6c6c"/><stop offset=".18" stop-color="#f7f7f7"/><stop offset=".4" stop-color="#9c9c9c"/><stop offset=".62" stop-color="#ffffff"/><stop offset=".85" stop-color="#8a8a8a"/><stop offset="1" stop-color="#4f4f4f"/></linearGradient>
+<linearGradient id="chrv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#3a0d08"/><stop offset=".25" stop-color="#7a2a14"/><stop offset=".5" stop-color="#5e1c0d"/><stop offset=".75" stop-color="#7a2a14"/><stop offset="1" stop-color="#330a06"/></linearGradient>
+<linearGradient id="tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b2a"/><stop offset=".2" stop-color="#ff9a1f"/><stop offset=".4" stop-color="#ffe23a"/><stop offset=".6" stop-color="#3ddc6a"/><stop offset=".8" stop-color="#3a9bff"/><stop offset="1" stop-color="#b44bff"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#e2a92a"/><stop offset="1" stop-color="#8a5a06"/></linearGradient>
+<linearGradient id="brown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b4a17"/><stop offset="1" stop-color="#4a2209"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd86a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd86a" stop-opacity="0"/></radialGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+<pattern id="grain" width="14" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q4 1 7 3 T14 3" stroke="#00000033" fill="none" stroke-width="1"/></pattern>
+<clipPath id="arch"><path d="M34 ${B} V252 A166 190 0 0 1 366 252 V${B} Z"/></clipPath>
+</defs>
+<ellipse cx="200" cy="${B+28}" rx="185" ry="12" fill="#000" opacity=".55"/>
+<rect x="14" y="${B-7}" width="372" height="34" rx="6" fill="#1a0a05"/><rect x="14" y="${B-7}" width="372" height="8" rx="4" fill="url(#chrv)"/><rect x="24" y="${B+10}" width="352" height="5" fill="#b0892a"/>
+<path d="M18 ${B} V252 A182 206 0 0 1 382 252 V${B} Z" fill="url(#chr)"/>
+<path d="M30 ${B} V252 A170 194 0 0 1 370 252 V${B} Z" fill="#101010"/>
+<path d="M34 ${B} V252 A166 190 0 0 1 366 252 V${B} Z" fill="url(#wood)"/>
+<path d="M34 ${B} V252 A166 190 0 0 1 366 252 V${B} Z" fill="url(#grain)"/>
+<g clip-path="url(#arch)">
+<g filter="url(#blur)" opacity=".9"><path d="M60 215 A140 150 0 0 1 340 215" stroke="#ffb020" stroke-width="10" fill="none"/><path d="M80 215 A120 124 0 0 1 320 215" stroke="#ff4a2a" stroke-width="8" fill="none"/></g>
+<path d="M56 212 A144 154 0 0 1 344 212" stroke="#ffd84a" stroke-width="7" fill="none"/>
+<path d="M72 212 A128 136 0 0 1 328 212" stroke="#ff8a1f" stroke-width="6" fill="none"/>
+<path d="M86 212 A114 120 0 0 1 314 212" stroke="#e02a1a" stroke-width="6" fill="none"/>
+<path d="M100 212 A100 104 0 0 1 300 212" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M108 212 A92 96 0 0 1 292 212 Z" fill="#150a05"/>
+<g stroke="url(#gold)" stroke-width="3"><path d="M118 212 A82 86 0 0 1 282 212"/><path d="M130 212 A70 74 0 0 1 270 212"/><path d="M142 212 A58 62 0 0 1 258 212"/></g>
+<ellipse cx="200" cy="150" rx="70" ry="50" fill="url(#glow)" opacity=".5"/>
+<circle cx="200" cy="150" r="20" fill="url(#gold)" stroke="#5a3a00" stroke-width="2"/><text x="200" y="156" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="#3a2100">LPM</text>
+</g>
+<g>
+<rect x="38" y="236" width="20" height="${B-242}" rx="10" fill="#0a0a0a"/><rect x="41" y="239" width="14" height="${B-248}" rx="7" fill="url(#tube)"/><rect x="43" y="244" width="3" height="${B-258}" rx="2" fill="#fff" opacity=".55"/>
+<rect x="342" y="236" width="20" height="${B-242}" rx="10" fill="#0a0a0a"/><rect x="345" y="239" width="14" height="${B-248}" rx="7" fill="url(#tube)"/><rect x="347" y="244" width="3" height="${B-258}" rx="2" fill="#fff" opacity=".55"/>
+<rect x="36" y="232" width="24" height="8" rx="4" fill="url(#chrv)"/><rect x="340" y="232" width="24" height="8" rx="4" fill="url(#chrv)"/>
+<rect x="36" y="${B-12}" width="24" height="8" rx="4" fill="url(#chrv)"/><rect x="340" y="${B-12}" width="24" height="8" rx="4" fill="url(#chrv)"/>
+</g>
+<rect x="64" y="210" width="272" height="50" rx="10" fill="#e2a92a"/>
+<rect x="67" y="213" width="266" height="44" rx="8" fill="url(#brown)"/>
+<rect x="71" y="217" width="258" height="36" rx="5" fill="none" stroke="#e2a92a" stroke-width="1" opacity=".7"/>
+<text x="200" y="230" text-anchor="middle" font-family="Arial" font-weight="800" font-size="9.5" letter-spacing="3.2" fill="url(#gold)">LIVING PAGES MINISTRY</text>
+<text x="200" y="250" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="22" letter-spacing="3" fill="url(#gold)">Jukebox</text>
+<rect x="56" y="264" width="288" height="200" rx="16" fill="url(#chrv)"/>
+<rect x="62" y="270" width="276" height="188" rx="11" fill="#0b0604"/>
+<rect x="62" y="270" width="276" height="188" rx="11" fill="none" stroke="#000" stroke-width="3"/>
+<path d="M64 272 H200 L150 456 H64 Z" fill="#fff" opacity=".07"/>
+<rect x="50" y="472" width="300" height="${P-472}" rx="14" fill="url(#chrv)"/>
+<rect x="56" y="478" width="288" height="${P-484}" rx="10" fill="#1d0d07"/>
+<text x="200" y="488" text-anchor="middle" font-family="Arial" font-weight="800" font-size="8" letter-spacing="3" fill="#e2a92a">SELECT</text>
+<rect x="56" y="${G}" width="288" height="64" rx="10" fill="#120804"/>
+<g fill="url(#chrv)">${Array.from({length:20},(_,k)=>`<rect x="${66+14*k}" y="${G+6}" width="5" height="52" rx="2"/>`).join("")}</g>
+<g fill="#ddd" stroke="#555"><circle cx="64" cy="272" r="2.5"/><circle cx="336" cy="272" r="2.5"/></g>
+</svg>`}
+
+var B="https://timgidman.github.io/lpm-live-demo/";
+/* TO ADD A JUKEBOX: add one line to the list below. Numbers 8, 9, 10... appear on the next row automatically. */
+var J=[
+["WWN - What's Working Now","Songs about the windshield, the rearview, Dad's windshield and God in the car. Gold cross for Reflections.",B+"wwn/"],
+["Tim's New Year's Music","The share-friendly link for the WWN jukebox, made for posts and messages.",B+"tims-new-years-music/"],
+["HMH + HGH","Hear My Heart and Hear God's Heart: songs and God's-view spoken responses.",B+"music/jukebox/"],
+["God With Us (GWU)","Spoken songs and old country style songs, with a feedback and topic-request form.",B+"gwu/"],
+["LPM-Christmas (CHR)","Christmas jukebox with the right-hand Bible button and drop-down lyrics.",B+"chr/"],
+["Top 50 Bible Topics","Fifty Bible topics in one bold list. Tap a topic to hear its song.",B+"music/t50/"],
+["Basic Bible Topics","A shorter jukebox of the basic Bible topics, same easy tap and play.",B+"music/bbt/"]];
+function layout(){var n=J.length,r=Math.ceil(n/7),P=472+36+42*r,G=P+8,B=G+76,H=B+44;wrap.style.aspectRatio="400/"+H;document.getElementById("svgbox").innerHTML=buildSvg(H,B,P,G);var win=document.querySelector(".win");win.style.top=(270/H*100)+"%";win.style.height=(188/H*100)+"%";lamps.style.top=(494/H*100)+"%";lamps.style.height=((42*r-8)/H*100)+"%"}
+var wrap=document.getElementById("wrap");
+var i=0,busy=false,card=document.getElementById("card"),lamps=document.getElementById("lamps");
+J.forEach(function(_,k){var b=document.createElement("button");b.className="lamp";b.textContent=k+1;b.onclick=function(){go(k)};lamps.appendChild(b)});
+function draw(){var j=J[i];card.innerHTML='<div class="no">JUKEBOX '+(i+1)+' OF '+J.length+'</div><div class="tt"></div><div class="ds"></div><a class="open" target="_blank" rel="noopener">Open this jukebox</a>';
+card.querySelector(".tt").textContent=j[0];card.querySelector(".ds").textContent=j[1];var a=card.querySelector(".open");a.href=j[2];a.onclick=function(e){e.stopPropagation()};
+[].forEach.call(lamps.children,function(l,k){l.classList.toggle("on",k==i)})}
+function go(n){if(busy||n==i)return;busy=true;var back=n<i;card.className="card "+(back?"outr":"out");
+setTimeout(function(){i=(n+J.length)%J.length;draw();card.className="card "+(back?"inr":"in");setTimeout(function(){card.className="card";busy=false},290)},280)}
+card.onclick=function(){go((i+1)%J.length)};
+
+layout();draw();
+</script></body></html>
