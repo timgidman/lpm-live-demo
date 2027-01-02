@@ -1,0 +1,21 @@
+/* v79: slim top, verses first (Bible chapter screens only) */
+html body #menu.menu.iba-rd:has(.read){padding-top:4px!important}
+html body #menu.iba-rd:has(.read) #menuTitle{margin:0 110px!important;padding:0!important;min-height:38px;line-height:38px!important;font-size:20px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:has(#menu.iba-rd .read) #bk50,html body:has(#menu.iba-rd .read) #hm53{height:38px!important;min-height:0!important;width:auto!important;min-width:0!important;padding:0 10px!important;font-size:15px!important;top:4px!important;border-width:2px!important}
+html body #menu.iba-rd:has(.read) #mclose{display:none!important}
+html body #menu.iba-rd:has(.read) #lpmbar.dock{margin:2px 0!important;padding:0!important;gap:5px!important;min-height:0!important}
+html body #menu.iba-rd:has(.read) #lpmbar.dock button{min-height:0!important;height:30px!important;padding:0 9px!important;font-size:13px!important;border-width:1px!important;margin:0!important}
+html body #menu.iba-rd:has(.read) .iba-tab{position:absolute!important;top:50px!important;right:6px!important;height:30px!important;min-height:0!important;padding:0 8px!important}
+html body #menu.iba-rd #view:has(>.read){display:flex!important;flex-direction:column}
+html body #menu.iba-rd #view:has(>.read)>*{order:2}
+html body #menu.iba-rd #view:has(>.read)>.rnav{order:0;display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px!important;padding:3px!important;margin:0 0 4px!important;flex:none}
+html body #menu.iba-rd #view:has(>.read)>.read{order:1;margin-top:0!important}
+html body #menu.iba-rd .rnav .bb39{width:auto!important;flex:0 0 auto!important;margin:0!important;padding:0!important;display:flex!important}
+html body #menu.iba-rd .rnav button,html body #menu.iba-rd .rnav select{min-height:0!important;height:30px!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;font-size:13px!important;line-height:1!important;border-width:1px!important}
+html body #menu.iba-rd .rnav .bb39 button{width:auto!important;padding:0 10px!important;box-shadow:none!important}
+@media (max-width:600px){html body #menu.iba-rd:has(.read) #lpmbar.dock button{padding:0 6px!important;font-size:12px!important}
+html body #menu.iba-rd:has(.read) .iba-tab{position:static!important;display:none!important}}
+html body #menu.menu.iba-rd:has(.read){padding-bottom:42px!important}
+@media (max-width:600px){html body #menu.iba-rd:has(.read) #lpmbar.dock{flex-wrap:wrap!important;justify-content:center}
+html body #menu.iba-rd:has(.read) #lpmbar.dock button{flex:0 0 auto!important;width:auto!important}}
+@media (max-width:599px){html body #menu.iba-rd:has(.read) #lpmbar.dock [data-spot]{font-size:0!important}}
